@@ -7,7 +7,7 @@
 <meta name="description" content="Plain advice on degrees, entry routes and assessment types for neurodivergent students finishing Year 12, from someone who has been through the system. Register your interest.">
 <style>
   :root {
-    --ink:#0b0b0c; --paper:#ffffff; --sun:#ffd400; --soft:#f5f4ef; --line:#dcdad2; --mid:#4a4a48; --ghost:#ecece8;
+    --ink:#0b0b0c; --paper:#ffffff; --sun:#ffd400; --soft:#f5f4ef; --line:#dcdad2; --mid:#2e2e2c; --ghost:#ecece8;
     --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
     --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   }
@@ -33,7 +33,7 @@
   nav a.cta { background:var(--sun); color:var(--ink); font-weight:700; padding:0 1rem; border-radius:4px; border:0; }
 
   .hero { background:var(--ink); color:var(--paper); padding:6rem 0 0; overflow:hidden; }
-  .eyebrow { font-size:.85rem; letter-spacing:.16em; text-transform:uppercase; font-weight:700; color:var(--sun); margin:0 0 1.5rem; }
+  .eyebrow { font-size:1rem; letter-spacing:.16em; text-transform:uppercase; font-weight:700; color:var(--sun); margin:0 0 1.5rem; }
   .hero h1 { font-family:var(--serif); font-weight:600; font-size:clamp(2.8rem,8vw,6rem); line-height:1.02; letter-spacing:-.02em; margin:0 0 2rem; max-width:13ch; }
   .hero h1 em { font-style:normal; box-shadow:inset 0 -.38em 0 var(--sun); color:var(--paper); }
   .hero .intro { display:grid; gap:2rem 4rem; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); align-items:end; padding-bottom:4.5rem; }
@@ -62,9 +62,9 @@
   .service .n { font-family:var(--serif); font-size:2.6rem; line-height:1; font-weight:600; }
   .service h3 { font-size:1.7rem; line-height:1.15; margin:0 0 .5rem; }
   .service p { margin:0; }
-  .service .meta { font-size:.85rem; letter-spacing:.1em; text-transform:uppercase; font-weight:700; color:var(--mid); margin-bottom:.4rem; }
+  .service .meta { font-size:.95rem; letter-spacing:.1em; text-transform:uppercase; font-weight:700; color:var(--mid); margin-bottom:.4rem; }
   .keep { background:var(--soft); border-left:6px solid var(--sun); padding:1rem 1.2rem; font-size:1.05rem; }
-  .keep b { display:block; font-size:.8rem; letter-spacing:.1em; text-transform:uppercase; margin-bottom:.2rem; }
+  .keep b { display:block; font-size:.9rem; letter-spacing:.1em; text-transform:uppercase; margin-bottom:.2rem; }
   @media (max-width:760px){ .service { grid-template-columns:1fr; } }
 
   .band { background:var(--sun); padding:6.5rem 0; }
@@ -102,9 +102,29 @@
   .contact { background:var(--ink); color:var(--paper); padding:7rem 0; }
   .contact h2 { font-size:clamp(2.4rem,6vw,4.5rem); max-width:14ch; }
   .contact p { max-width:54ch; color:var(--ghost); font-size:1.2rem; margin:0 0 2rem; }
-  .contact .small { font-size:1.05rem; color:#bdbdb6; }
-  footer { background:var(--ink); color:#bdbdb6; font-size:1rem; padding:1.6rem 0 2.6rem; border-top:1px solid #333; }
+  .contact .small { font-size:1.05rem; color:#e6e5df; }
+  footer { background:var(--ink); color:#e6e5df; font-size:1rem; padding:1.6rem 0 2.6rem; border-top:1px solid #333; }
   footer p { margin:.3rem 0; max-width:80ch; }
+
+  /* top bar */
+  header.top .wrap { max-width:1320px; }
+  .mark small { display:block; font-family:var(--sans); font-size:.85rem; letter-spacing:.12em; text-transform:uppercase; font-weight:700; color:var(--sun); line-height:1.3; }
+  .mark { line-height:1.25; }
+  .menu-btn { display:none; font:inherit; font-weight:700; min-height:44px; padding:0 .9rem; border:2px solid var(--paper); border-radius:4px; background:transparent; color:var(--paper); cursor:pointer; }
+  @media (max-width:1100px){
+    header.top { position:static; }
+    header.top .wrap { justify-content:flex-start; gap:.6rem .6rem; padding-top:.9rem; padding-bottom:.9rem; }
+    .mark { flex:1 0 100%; }
+    .display { order:1; }
+    .js .menu-btn { display:inline-flex; align-items:center; order:2; }
+    nav { order:5; flex:1 0 100%; }
+    .js nav ul { display:none; flex-direction:column; }
+    .js nav ul.open { display:flex; }
+    .js nav a.cta { margin-top:.4rem; }
+    .panel { left:0; right:auto; }
+    .hero { padding-top:3rem; }
+    section { padding:4rem 0; }
+  }
 
   /* display panel */
   .display { position:relative; }
@@ -138,11 +158,12 @@
   html[data-motion="off"] * { transition:none !important; animation:none !important; }
 
   /* night view */
-  html[data-theme="night"] body { background:#0b0b0c; color:#f2f1ec; }
-  html[data-theme="night"] { --line:#333333; --mid:#c9c8c2; }
-  html[data-theme="night"] .soft { background:#151516; }
-  html[data-theme="night"] .keep { background:#1d1d1f; }
-  html[data-theme="night"] .plain { background:#151516; border-color:#f2f1ec; }
+  html[data-theme="night"] body { background:#0b0b0c; color:#ffffff; }
+  html[data-theme="night"] main > section { border-top:1px solid #3a3a3a; }
+  html[data-theme="night"] { --line:#4a4a4a; --mid:#ebeae4; }
+  html[data-theme="night"] .soft { background:#1c1c1e; }
+  html[data-theme="night"] .keep { background:#2a2a2d; }
+  html[data-theme="night"] .plain { background:#0b0b0c; border-color:#f2f1ec; }
   html[data-theme="night"] .services, html[data-theme="night"] .hidden-list, html[data-theme="night"] .free, html[data-theme="night"] .path { border-top-color:#f2f1ec; }
   html[data-theme="night"] .num::before { background:var(--sun); }
   html[data-theme="night"] .band, html[data-theme="night"] .band p, html[data-theme="night"] .draft, html[data-theme="night"] .why .big mark { color:#0b0b0c; }
@@ -157,9 +178,10 @@
 
 <header class="top">
   <div class="wrap">
-    <div class="mark">Aaron Saint-James<span>/</span>Year 12 to what comes next</div>
+    <div class="mark"><small>Aaron Saint-James</small>Year 12 to what comes next</div>
+    <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-list">Menu</button>
     <nav aria-label="Main">
-      <ul>
+      <ul id="nav-list">
         <li><a href="#checks">What we check</a></li>
         <li><a href="#ways">Ways to get help</a></li>
         <li><a href="#group">Group sessions</a></li>
@@ -452,6 +474,16 @@
       }
       apply();
     });
+  });
+  root.classList.add('js');
+  var menuBtn = document.getElementById('menu-btn');
+  var navList = document.getElementById('nav-list');
+  menuBtn.addEventListener('click', function () {
+    var open = navList.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', String(open));
+  });
+  navList.addEventListener('click', function (e) {
+    if (e.target.closest('a')) { navList.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); }
   });
   var box = document.getElementById('display');
   document.addEventListener('keydown', function (e) {
