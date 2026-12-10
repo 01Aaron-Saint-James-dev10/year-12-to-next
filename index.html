@@ -520,11 +520,12 @@
       <label for="e-help">One thing you would like help with <span class="opt">(optional)</span></label>
       <textarea id="e-help" rows="3"></textarea>
       <p class="small">Please do not include medical or diagnosis details.</p>
-      <button type="button" class="btn sun" id="e-send">Email my interest</button>
+      <button type="button" class="btn sun" id="e-gmail">Send with Gmail</button>
+      <button type="button" class="btn line" id="e-send">Use my email app</button>
       <button type="button" class="btn line" id="e-copy">Copy my answers</button>
       <p id="e-msg" role="status" aria-live="polite"></p>
     </form>
-    <p class="small">Nothing is saved by this page. The button opens your own email app with your answers written in, and you press send. Prefer a blank email? <a href="mailto:aaron@simplifii.com.au?subject=Year%2012%20transition%20advice%3A%20register%20interest&body=Hello%20Aaron%2C%0A%0AI%20am%20a%3A%20(parent%20or%20carer%20%2F%20student%20aged%2018%20or%20over)%0A%0AThe%20student%20is%20in%3A%20(Year%2012%20in%202026%20%2F%20Year%2011%20%2F%20other)%0A%0AState%20or%20territory%3A%0A%0AI%20am%20interested%20in%3A%20(degree%20fit%20report%20%2F%20one-to-one%20session%20%2F%20group%20session)%0A%0AOne%20thing%20we%20would%20like%20help%20with%3A%0A%0A(Please%20do%20not%20send%20medical%20reports%20or%20diagnosis%20details%20by%20email.)%0A">Use this link</a>.</p>
+    <p class="small">Nothing is saved by this page. A button opens Gmail, or your own email app, with your answers written in, and you press send. Prefer a blank email? <a href="mailto:aaron@simplifii.com.au?subject=Year%2012%20transition%20advice%3A%20register%20interest&body=Hello%20Aaron%2C%0A%0AI%20am%20a%3A%20(parent%20or%20carer%20%2F%20student%20aged%2018%20or%20over)%0A%0AThe%20student%20is%20in%3A%20(Year%2012%20in%202026%20%2F%20Year%2011%20%2F%20other)%0A%0AState%20or%20territory%3A%0A%0AI%20am%20interested%20in%3A%20(degree%20fit%20report%20%2F%20one-to-one%20session%20%2F%20group%20session)%0A%0AOne%20thing%20we%20would%20like%20help%20with%3A%0A%0A(Please%20do%20not%20send%20medical%20reports%20or%20diagnosis%20details%20by%20email.)%0A">Use this link</a>.</p>
     <p class="small">Under 18? Please ask a parent or carer to send the email. Please do not send medical reports or diagnosis details. We only need the few lines above.</p>
     <p class="small">What happens to your email: it is used only to reply to you. It is not shared or added to a mailing list. Ask at any time and it is deleted.</p>
   </div>
@@ -592,6 +593,12 @@
     if (h) { L.push('', 'One thing we would like help with:', h); }
     return L.join('\n');
   }
+  document.getElementById('e-gmail').addEventListener('click', function () {
+    var url = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent('aaron@simplifii.com.au') + '&su=' + encodeURIComponent("What's Next: register interest") + '&body=' + encodeURIComponent(eoiText());
+    var w = window.open(url, '_blank', 'noopener');
+    eMsg.textContent = 'Gmail should open in a new tab with your answers written in. Press Send there. If nothing opened, use Copy my answers.';
+    if (w === null) { console.warn('[eoi] the Gmail tab may have been blocked by the browser'); }
+  });
   document.getElementById('e-send').addEventListener('click', function () {
     window.location.href = 'mailto:aaron@simplifii.com.au?subject=' + encodeURIComponent("What's Next: register interest") + '&body=' + encodeURIComponent(eoiText());
     eMsg.textContent = 'Your email app should open with your answers. Press send there. If nothing opened, use Copy my answers.';
