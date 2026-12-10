@@ -154,6 +154,15 @@ section.tint{background:var(--band)}
 .road.bendy li:nth-child(2),.road.bendy li:nth-child(4){margin-left:2.2rem}
 .road.bendy li:nth-child(3){margin-left:4.4rem}
 @media (max-width:900px){.roadgrid{grid-template-columns:1fr}.road.bendy li:nth-child(n){margin-left:0}}
+
+.rules{margin:0}.rules .ttl{font-family:var(--serif);font-weight:700;font-size:1.15rem;margin-bottom:.9rem}
+.rt{display:flex;gap:1rem;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.2rem;margin-bottom:.8rem}
+.rt h3{font-size:1.15rem;margin-bottom:.3rem}.rt p{margin:0 0 .35rem}
+.rt .k{font-size:.9rem;font-weight:700;color:var(--soft);margin:0}
+.rt .says{color:var(--soft)}.rt .means{font-weight:700;margin:0}
+.lt{flex:none;display:inline-flex;width:3rem;height:3rem;border-radius:14px;align-items:center;justify-content:center;font-weight:700;font-size:1.5rem}
+.rt0 .lt{background:var(--ta-bg,#fff1b8);color:var(--ta,#5c4a00)}.rt1 .lt{background:var(--tb-bg,#ffdcec);color:var(--tb,#7a1247)}.rt2 .lt{background:var(--tc-bg,#eadcff);color:var(--tc,#4a1f8a)}
+.rules figcaption{color:var(--soft);font-size:1rem;margin-top:.4rem}
 /* steps */
 .steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:2rem 2.5rem}
 .steps li{counter-increment:s;border-top:2px solid var(--ink);padding-top:.9rem}
@@ -251,14 +260,9 @@ footer p{margin:.3rem 0;max-width:80ch}
     <div class="acts"><a class="btn" href="#register">Register your interest</a><a class="link" href="#ways">See prices</a></div>
     <p class="by">With Aaron Saint-James and Dr Tyler Payne.</p>
   </div>
-  <figure class="sheet">
+  <figure class="rules">
     <p class="ttl">What a course outline says, and what it means</p>
-    <p class="fine">"Assessment 2 is a <mark>hurdle requirement</mark>."</p>
-    <p class="note">Fail this one task and you can fail the whole subject, whatever your other marks.</p>
-    <p class="fine">"Adjustments must be <mark>in place before the exam period</mark>."</p>
-    <p class="note">Register with the disability service early. School support does not carry over.</p>
-    <p class="fine">"Withdrawal <mark>after the census date</mark> incurs fees."</p>
-    <p class="note">There is one day each term when dropping a subject stops being free. Put it in your calendar.</p>
+    <div class="rt rt0"><span class="lt" aria-hidden="true">H</span><div><h3>Hurdle</h3><p class="k">What it says</p><p class="says">"Assessment 2 is a hurdle requirement."</p><p class="k">What it means</p><p class="means">Fail this one task and you can fail the whole subject, whatever your other marks.</p></div></div><div class="rt rt1"><span class="lt" aria-hidden="true">A</span><div><h3>Adjustments</h3><p class="k">What it says</p><p class="says">"Adjustments must be in place before the exam period."</p><p class="k">What it means</p><p class="means">Register with the disability service early. School support does not carry over.</p></div></div><div class="rt rt2"><span class="lt" aria-hidden="true">C</span><div><h3>Census date</h3><p class="k">What it says</p><p class="says">"Withdrawal after the census date incurs fees."</p><p class="k">What it means</p><p class="means">There is one day each term when dropping a subject stops being free. Put it in your calendar.</p></div></div>
     <figcaption>A made-up example. Every institution words its rules differently, and we read the real ones with you.</figcaption>
   </figure>
 </div></div>
