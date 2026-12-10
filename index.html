@@ -2,216 +2,286 @@
 <html lang="en-AU">
 <head>
 <meta charset="utf-8">
+<link rel="canonical" href="https://whatsnext.simplifii.com.au/">
+<meta property="og:url" content="https://whatsnext.simplifii.com.au/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>What's Next, with Aaron Saint-James: guidance for neurodivergent students and their families</title>
-<meta name="description" content="Structure, strategy and clarity for the step after school: university, TAFE or another road. For neurodivergent students and their families.">
+<title>What's Next: Year 12 to university or TAFE, for neurodivergent students and families</title>
+<meta name="description" content="Plain-language transition advice for neurodivergent students finishing Year 12, and their parents and carers, anywhere in Australia. University, TAFE or another road. From A$49.">
 <style>
-  :root {
-    --ink:#0b0b0c; --paper:#ffffff; --sun:#ffd400; --soft:#f5f4ef; --line:#dcdad2; --mid:#2e2e2c; --ghost:#ecece8;
-    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
-    --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  }
-  * { box-sizing:border-box; }
-  html { scroll-behavior:smooth; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } * { transition:none !important; animation:none !important; } }
-  body { margin:0; font-family:var(--sans); font-size:1.125rem; line-height:1.7; color:var(--ink); background:var(--paper); -webkit-font-smoothing:antialiased; }
-  a { color:inherit; }
-  a:focus-visible, button:focus-visible { outline:4px solid var(--sun); outline-offset:3px; box-shadow:0 0 0 7px var(--ink); border-radius:2px; }
-  .skip { position:absolute; left:-999px; top:0; background:var(--sun); color:var(--ink); padding:.7rem 1.1rem; font-weight:700; z-index:20; }
-  .skip:focus { left:0; }
-  .wrap { max-width:1120px; margin:0 auto; padding:0 1.75rem; }
+:root{--bg:#ffffff;--band:#eef2f6;--ink:#14213d;--soft:#44506a;--pen:#1f4fd8;--hl:#ffe14d;--line:#d5dbe3;--card:#ffffff;--btn:#14213d;--btn-t:#ffffff;--deep:#14213d;--deep-t:#ffffff;--logo:#14213d;
+--serif:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+html[data-theme="night"]{--bg:#10151f;--band:#18202e;--ink:#f2f4f8;--soft:#c9d1df;--pen:#a9c0ff;--line:#3a4763;--card:#18202e;--btn:#f2f4f8;--btn-t:#14213d;--deep:#18202e;--deep-t:#f2f4f8;--logo:#3557c9}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+html[data-motion="off"]{scroll-behavior:auto}html[data-motion="off"] *{transition:none!important;animation:none!important}
+html[data-size="2"]{font-size:112.5%}html[data-size="3"]{font-size:125%}
+html[data-space="wide"] body{line-height:2;letter-spacing:.03em;word-spacing:.12em}
+html[data-font="easy"] body,html[data-font="easy"] h1,html[data-font="easy"] h2,html[data-font="easy"] h3,html[data-font="easy"] .logo,html[data-font="easy"] .fine,html[data-font="easy"] .price{font-family:"Atkinson Hyperlegible",Verdana,Tahoma,sans-serif}
+body{margin:0;font-family:var(--sans);font-size:1.125rem;line-height:1.7;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--pen);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:0;background:var(--btn);color:var(--btn-t);padding:.7rem 1.1rem;font-weight:700;z-index:40}.skip:focus{left:0}
+.wrap{max-width:1140px;margin:0 auto;padding:0 1.75rem}
+.draftbar{background:var(--hl);color:#14213d;text-align:center;font-weight:700;padding:.45rem 1rem;font-size:1rem}
+h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(1.9rem,3.6vw,2.7rem);line-height:1.15;max-width:22ch;margin-bottom:1rem}
+h3{font-size:1.35rem;line-height:1.25}
+p{margin:0 0 1rem}
+.lead{font-size:1.2rem;color:var(--soft);max-width:56ch;margin-bottom:2.5rem}
+.link{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:var(--pen)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:.7rem 1.6rem;border-radius:999px;font:inherit;font-weight:700;text-decoration:none;background:var(--btn);color:var(--btn-t);border:2px solid var(--btn);cursor:pointer}
+.btn:hover{opacity:.88}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
 
-  .draft { background:var(--sun); color:var(--ink); font-weight:700; text-align:center; padding:.5rem 1rem; font-size:1rem; }
+/* top bar */
+.top{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.top .wrap{max-width:1320px;display:flex;align-items:center;gap:2.5rem;padding-top:.9rem;padding-bottom:.9rem}
+.logo{display:inline-flex;align-items:center;gap:.7rem;font-family:var(--serif);font-weight:700;font-size:1.55rem;letter-spacing:-.02em;text-decoration:none;white-space:nowrap;min-height:44px}
+.logo svg{flex:none}
+.top nav{margin-left:auto}
+.top nav ul{list-style:none;display:flex;align-items:center;gap:2.2rem;margin:0;padding:0;font-size:1.02rem}
+.top nav a{text-decoration:none;font-weight:600;display:inline-flex;align-items:center;min-height:44px;white-space:nowrap;border-bottom:3px solid transparent}
+.top nav a:hover{border-bottom-color:var(--pen)}
+.top nav a.cta{background:var(--btn);color:var(--btn-t);border:0;border-radius:999px;padding:0 1.3rem}
+.menu-btn{display:none;font:inherit;font-weight:700;min-height:44px;padding:0 1rem;border:2px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer}
+.display{position:relative}
+.display summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;min-height:44px;padding:0 1rem;border:2px solid var(--line);border-radius:999px;font-weight:600;white-space:nowrap}
+.display summary::-webkit-details-marker{display:none}
+.panel{position:absolute;right:0;top:calc(100% + .6rem);width:min(22rem,86vw);background:var(--card);color:var(--ink);border:2px solid var(--ink);border-radius:10px;padding:1.1rem 1.2rem 1.3rem;z-index:30}
+.panel fieldset{border:0;margin:0 0 1rem;padding:0}
+.panel legend{font-weight:700;font-size:.95rem;margin-bottom:.4rem;padding:0}
+.panel .row{display:flex;flex-wrap:wrap;gap:.5rem}
+.panel button{font:inherit;font-size:1rem;min-height:44px;padding:.3rem .9rem;border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;cursor:pointer}
+.panel button[aria-pressed="true"]{background:var(--btn);color:var(--btn-t)}
+.panel button[aria-pressed="true"]::before{content:"\2713\00a0"}
+.panel .hint{font-size:.95rem;color:var(--soft);margin:.4rem 0 0}
+@media (max-width:1180px){
+ .top{position:static}
+ .top .wrap{flex-wrap:wrap;gap:.6rem}
+ .logo{flex:1 1 auto}
+ .js .menu-btn{display:inline-flex;align-items:center}
+ .top nav{order:5;flex:1 0 100%;margin:0}
+ .top nav ul{flex-direction:column;align-items:flex-start;gap:0}
+ .js .top nav ul{display:none}.js .top nav ul.open{display:flex}
+ .top nav a.cta{margin:.5rem 0}
+}
 
-  header.top { background:var(--ink); color:var(--paper); position:sticky; top:0; z-index:10; border-bottom:1px solid #2a2a2a; }
-  header.top .wrap { display:flex; flex-wrap:wrap; gap:.3rem 2rem; align-items:center; justify-content:space-between; padding-top:.7rem; padding-bottom:.7rem; }
-  .mark { font-family:var(--serif); font-size:1.15rem; font-weight:600; }
-  .mark span { color:var(--sun); padding:0 .3em; }
-  nav ul { list-style:none; display:flex; flex-wrap:wrap; gap:0 1.5rem; margin:0; padding:0; font-size:1rem; }
-  nav a { text-decoration:none; display:inline-flex; align-items:center; min-height:44px; border-bottom:3px solid transparent; transition:border-color .15s; }
-  nav a:hover { border-bottom-color:var(--sun); }
-  nav a.cta { background:var(--sun); color:var(--ink); font-weight:700; padding:0 1rem; border-radius:4px; border:0; }
+/* hero */
+.hero{background:var(--band);padding:4.5rem 0 5rem}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3.5rem;align-items:center}
+.hero h1{font-size:clamp(2.5rem,5.4vw,4.3rem);line-height:1.06;letter-spacing:-.025em;margin-bottom:1.4rem;max-width:12ch}
+.hero .aim{font-size:1.3rem;line-height:1.55;max-width:32ch;margin-bottom:2rem}
+.hero .acts{display:flex;flex-wrap:wrap;gap:1rem 1.6rem;align-items:center}
+.hero .by{color:var(--soft);font-size:1rem;margin:1.6rem 0 0}
+.sheet{margin:0;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1.6rem 1.7rem 1.3rem;box-shadow:0 24px 48px -28px rgba(20,33,61,.45);transform:rotate(.6deg)}
+.sheet .ttl{font-family:var(--serif);font-weight:700;font-size:1.05rem;border-bottom:1px solid var(--line);padding-bottom:.6rem;margin-bottom:1rem}
+.sheet .fine{font-family:var(--serif);font-size:1.02rem;line-height:1.6;margin:0 0 .35rem}
+.sheet mark{background:var(--hl);color:#14213d;padding:.05em .2em;border-radius:2px}
+.sheet .note{color:var(--pen);font-weight:600;font-size:1.02rem;line-height:1.5;border-left:3px solid var(--pen);padding-left:.8rem;margin:0 0 1.2rem 1.2rem}
+.sheet figcaption{font-size:.95rem;color:var(--soft);border-top:1px solid var(--line);padding-top:.7rem}
+@media (max-width:900px){.hero{padding:3rem 0 3.5rem}.hero .grid{grid-template-columns:1fr;gap:2.5rem}.sheet{transform:none}}
 
-  .hero { background:var(--ink); color:var(--paper); padding:6rem 0 0; overflow:hidden; }
-  .eyebrow { font-size:1rem; letter-spacing:.16em; text-transform:uppercase; font-weight:700; color:var(--sun); margin:0 0 1.5rem; }
-  .hero h1 { font-family:var(--serif); font-weight:600; font-size:clamp(2.8rem,8vw,6rem); line-height:1.16; letter-spacing:-.02em; margin:.4rem 0 2rem; max-width:13ch; }
-  .hero h1 em { font-style:normal; display:inline-block; line-height:1; background:var(--sun); color:var(--ink); padding:0 .12em .05em; border-radius:4px; }
-  .hero .intro { display:grid; gap:2rem 4rem; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); align-items:end; padding-bottom:4.5rem; }
-  .hero p { margin:0; font-size:1.3rem; line-height:1.6; color:var(--ghost); max-width:34ch; }
-  .btn { display:inline-flex; align-items:center; min-height:52px; padding:.7rem 1.5rem; border-radius:4px; font-weight:700; text-decoration:none; margin:0 .8rem .8rem 0; transition:transform .15s; }
-  .btn:hover { transform:translateY(-2px); }
-  .btn.sun { background:var(--sun); color:var(--ink); }
-  .btn.line { border:2px solid var(--paper); color:var(--paper); }
-  .facts { border-top:1px solid #333; display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); }
-  .facts div { padding:1.6rem 1.5rem 1.8rem 0; font-size:1rem; color:var(--ghost); }
-  .facts b { display:block; font-family:var(--serif); font-size:2.2rem; line-height:1.1; color:var(--sun); font-weight:600; margin-bottom:.3rem; }
+section{padding:5rem 0}
+section.tint{background:var(--band)}
+@media (max-width:900px){section{padding:3.5rem 0}}
 
-  section { padding:6rem 0; }
-  .num { font-family:var(--serif); font-size:1rem; font-weight:600; display:flex; align-items:center; gap:.8rem; margin:0 0 1.2rem; }
-  .num::before { content:""; width:3rem; height:6px; background:var(--sun); display:inline-block; }
-  h2 { font-family:var(--serif); font-weight:600; font-size:clamp(2rem,4.5vw,3.2rem); line-height:1.1; letter-spacing:-.01em; margin:0 0 1.2rem; max-width:20ch; }
-  .lead { max-width:58ch; color:var(--mid); margin:0 0 3rem; font-size:1.2rem; }
-  h3 { font-family:var(--serif); font-weight:600; }
+/* stand for */
+.stand{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:3rem 4rem;align-items:start}
+.stand dl{margin:0}
+.stand dt{font-family:var(--serif);font-weight:700;font-size:1.3rem;margin-top:1.5rem}
+.stand dt:first-child{margin-top:0}
+.stand dd{margin:.2rem 0 0;color:var(--soft)}
+@media (max-width:900px){.stand{grid-template-columns:1fr}}
 
-  .hidden-list { list-style:none; margin:0; padding:0; border-top:2px solid var(--ink); max-width:70ch; }
-  .hidden-list li { padding:1.3rem 0; border-bottom:1px solid var(--line); font-size:1.25rem; }
-  .hidden-list b { font-family:var(--serif); font-weight:600; }
+/* folds */
+.folds{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink);max-width:46rem}
+.folds li{border-bottom:1px solid var(--line)}
+.folds summary,.fold>summary{list-style:none;cursor:pointer;position:relative;padding:1.05rem 2.6rem 1.05rem 0;font-family:var(--serif);font-weight:700;font-size:1.25rem;min-height:44px}
+.folds summary::-webkit-details-marker,.fold>summary::-webkit-details-marker{display:none}
+.folds summary::after,.fold>summary::after{content:"";position:absolute;right:.5rem;top:1.45rem;width:.6rem;height:.6rem;border-right:3px solid var(--pen);border-bottom:3px solid var(--pen);transform:rotate(45deg);transition:transform .15s}
+.folds details[open] summary::after,.fold[open]>summary::after{transform:rotate(-135deg);top:1.7rem}
+.folds details p{margin:0 0 1.2rem;max-width:58ch;color:var(--soft)}
+.fold{border-top:2px solid var(--ink);border-bottom:1px solid var(--line);max-width:46rem;margin:0 0 2rem}
+.fold ul{margin:0 0 1.2rem;padding-left:1.2rem}
 
-  .services { border-top:2px solid var(--ink); }
-  .service { display:grid; grid-template-columns:5rem minmax(0,1fr) minmax(0,1fr); gap:1rem 2.5rem; padding:2.2rem 0; border-bottom:1px solid var(--line); align-items:start; }
-  .service .n { font-family:var(--serif); font-size:2.6rem; line-height:1; font-weight:600; }
-  .service h3 { font-size:1.7rem; line-height:1.15; margin:0 0 .5rem; }
-  .service p { margin:0; }
-  .service .price { font-family:var(--serif); font-size:1.45rem; font-weight:600; margin:0 0 .5rem; }
-  .service .meta { font-size:.95rem; letter-spacing:.1em; text-transform:uppercase; font-weight:700; color:var(--mid); margin-bottom:.4rem; }
-  .keep { background:var(--soft); border-left:6px solid var(--sun); padding:1rem 1.2rem; font-size:1.05rem; }
-  .keep b { display:block; font-size:.9rem; letter-spacing:.1em; text-transform:uppercase; margin-bottom:.2rem; }
-  @media (max-width:760px){ .service { grid-template-columns:1fr; } }
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:2rem 4rem;margin-top:3rem;max-width:60rem}
+.pair ul{margin:.5rem 0 0;padding-left:1.2rem}.pair li{margin-bottom:.4rem}
 
-  .band { background:var(--sun); padding:6.5rem 0; }
-  .band blockquote { margin:0; font-family:var(--serif); font-weight:600; font-size:clamp(2rem,5.5vw,4rem); line-height:1.08; letter-spacing:-.015em; max-width:18ch; }
-  .band p { max-width:52ch; margin:2rem 0 0; font-size:1.2rem; }
+/* prices */
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink)}
+.way{padding:1.8rem 2rem 2rem 0;display:flex;flex-direction:column}
+.way+.way{padding-left:2rem;border-left:1px solid var(--line)}
+.way .how{color:var(--soft);font-size:1rem;margin-bottom:.3rem}
+.way .price{font-family:var(--serif);font-weight:700;font-size:2.1rem;line-height:1.1;margin:.6rem 0 .2rem}
+.way .price small{display:block;font-family:var(--sans);font-weight:400;font-size:1rem;color:var(--soft);margin-top:.3rem}
+.way .keep{border-left:3px solid var(--pen);padding-left:.8rem;margin:1rem 0 1.5rem;font-size:1.02rem}
+.way .btn{margin-top:auto;align-self:flex-start}
+@media (max-width:900px){.ways{grid-template-columns:1fr}.way,.way+.way{padding:1.6rem 0;border-left:0;border-bottom:1px solid var(--line)}}
+.money{margin-top:2.5rem;max-width:46rem;border-left:3px solid var(--pen);padding-left:1.2rem}
 
-  .dark { background:var(--ink); color:var(--paper); }
-  .dark .lead { color:var(--ghost); }
-  .steps { list-style:none; counter-reset:s; padding:0; margin:0; display:grid; gap:2.5rem; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); }
-  .steps li { counter-increment:s; border-top:6px solid var(--sun); padding-top:1rem; }
-  .steps li::before { content:"0" counter(s); display:block; font-family:var(--serif); font-size:2.6rem; line-height:1; font-weight:600; margin-bottom:.6rem; color:var(--sun); }
-  .steps h3 { margin:0 0 .4rem; font-size:1.4rem; }
-  .steps p { margin:0; color:var(--ghost); }
-  .note { border:1px solid #444; padding:1.2rem 1.4rem; margin-top:3rem; max-width:70ch; color:var(--ghost); }
-  .note b { color:var(--sun); }
+.rights{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3rem 4rem}.rights h3{margin-bottom:1rem}.rights .folds summary{font-size:1.12rem}.rights .folds .link{display:block;margin-top:.5rem}@media (max-width:900px){.rights{grid-template-columns:1fr}}
 
-  .soft { background:var(--soft); }
-  .free { list-style:none; margin:0; padding:0; border-top:2px solid var(--ink); max-width:76ch; }
-  .free li { padding:1.2rem 0; border-bottom:1px solid var(--line); }
-  .why a, .hidden-list a { font-weight:700; text-decoration-thickness:3px; text-decoration-color:var(--sun); text-underline-offset:4px; }
-  .free a { font-weight:700; text-decoration-thickness:3px; text-decoration-color:var(--sun); text-underline-offset:4px; }
+.spoons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 3.5rem;border-top:2px solid var(--ink);padding-top:1.6rem}
+.sp ul{list-style:none;margin:1rem 0;padding:0}
+.sp li{display:grid;grid-template-columns:3rem minmax(0,1fr) auto;gap:.8rem;align-items:center;padding:.45rem 0;border-bottom:1px solid var(--line);font-size:1rem}
+.sp .day{font-weight:700}
+.sp .dots{display:flex;flex-wrap:wrap;gap:.28rem}
+.sp .d{width:.8rem;height:.8rem;border-radius:50%;background:var(--ink);display:inline-block}
+.sp .d.e{background:transparent;border:2px solid var(--line)}
+.sp .d.o{background:var(--hl);border:2px solid var(--ink)}
+.sp .cnt{white-space:nowrap;color:var(--soft)}.sp .cnt strong{color:var(--ink)}
+.sp .how{color:var(--soft);font-size:1rem;margin:.2rem 0 0}
+.sp .sum{margin:0}
+@media (max-width:900px){.spoons{grid-template-columns:1fr}.sp li{grid-template-columns:3rem minmax(0,1fr)}.sp .cnt{grid-column:2}}
+.year{margin:0 0 3.5rem}
+.year ol{list-style:none;margin:1.2rem 0 1rem;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:3px solid var(--ink)}
+.year li{position:relative;padding:1.3rem .9rem 0 0;font-size:1rem;line-height:1.45}
+.year li::before{content:"";position:absolute;top:-.55rem;left:0;width:.9rem;height:.9rem;border-radius:50%;background:var(--ink)}
+.year li.miss::before{background:var(--hl);border:3px solid var(--ink);width:1.1rem;height:1.1rem;top:-.7rem}
+.year .when{display:block;font-family:var(--serif);font-weight:700;margin-bottom:.25rem}
+.year mark{background:var(--hl);color:#14213d;padding:.05em .2em;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+@media (max-width:1000px){.year ol{grid-template-columns:1fr;border-top:0;border-left:3px solid var(--ink);margin-left:.5rem}.year li{padding:0 0 1.2rem 1.4rem}.year li::before{left:-.6rem;top:.3rem}.year li.miss::before{left:-.7rem;top:.2rem}}
+.roads{margin-top:3.5rem;border-top:2px solid var(--ink);padding-top:1.6rem}
+.roadgrid{display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr);gap:2rem 4rem;margin-top:1rem}
+.roadgrid .how{color:var(--soft);font-size:1rem;margin-bottom:.8rem}
+.road{list-style:none;margin:0;padding:0}
+.road li{position:relative;border-left:3px solid var(--pen);padding:0 0 1.3rem 1.3rem}
+.road li:last-child{border-left-color:transparent;padding-bottom:0}
+.road li::before{content:"";position:absolute;left:-.6rem;top:.35rem;width:.9rem;height:.9rem;border-radius:50%;background:var(--pen)}
+.road li.end::before{background:var(--hl);border:3px solid var(--ink);width:1.1rem;height:1.1rem;left:-.7rem}
+.road b{font-family:var(--serif);display:block}.road span{color:var(--soft)}
+.road.straight li{border-left-style:dashed;border-left-color:var(--soft)}.road.straight li:last-child{border-left-color:transparent}.road.straight li::before{background:var(--soft)}.road.straight li.end::before{background:var(--hl)}
+.road.bendy li:nth-child(2),.road.bendy li:nth-child(4){margin-left:2.2rem}
+.road.bendy li:nth-child(3){margin-left:4.4rem}
+@media (max-width:900px){.roadgrid{grid-template-columns:1fr}.road.bendy li:nth-child(n){margin-left:0}}
 
-  .two { display:grid; gap:2rem 4rem; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); }
-  .plain { border:2px solid var(--ink); background:var(--paper); padding:1.6rem 1.8rem; }
-  .plain h3 { margin:0 0 .6rem; font-size:1.5rem; }
-  .plain ul { margin:0; padding-left:1.2rem; }
-  .plain li { margin-bottom:.45rem; }
+.rules{margin:0}.rules .ttl{font-family:var(--serif);font-weight:700;font-size:1.15rem;margin-bottom:.9rem}
+.rt{display:flex;gap:1rem;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.2rem;margin-bottom:.8rem}
+.rt h3{font-size:1.15rem;margin-bottom:.3rem}.rt p{margin:0 0 .35rem}
+.rt .k{font-size:.9rem;font-weight:700;color:var(--soft);margin:0}
+.rt .says{color:var(--soft)}.rt .means{font-weight:700;margin:0}
+.lt{flex:none;display:inline-flex;width:3rem;height:3rem;border-radius:14px;align-items:center;justify-content:center;font-weight:700;font-size:1.5rem}
+.rt0 .lt{background:var(--ta-bg,#fff1b8);color:var(--ta,#5c4a00)}.rt1 .lt{background:var(--tb-bg,#ffdcec);color:var(--tb,#7a1247)}.rt2 .lt{background:var(--tc-bg,#eadcff);color:var(--tc,#4a1f8a)}
+.rules figcaption{color:var(--soft);font-size:1rem;margin-top:.4rem}
+#parents{border-top:1px solid var(--line)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem 3rem;margin:0 0 1.5rem;border-top:2px solid var(--ink);padding-top:1.4rem}
+.three dt{font-family:var(--serif);font-weight:700;font-size:1.25rem;margin-bottom:.3rem}.three dd{margin:0;color:var(--soft)}
+.qas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 4rem;border-top:2px solid var(--ink)}
+.qa{padding:1.3rem 0;border-bottom:1px solid var(--line)}.qa h3{font-size:1.2rem;margin-bottom:.4rem}.qa p{margin:0;color:var(--soft)}
+.acts{flex-wrap:wrap}
+@media (max-width:900px){.three,.qas{grid-template-columns:1fr}}
+/* steps */
+.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:2rem 2.5rem}
+.steps li{counter-increment:s;border-top:2px solid var(--ink);padding-top:.9rem}
+.steps li::before{content:counter(s);font-family:var(--serif);font-weight:700;font-size:2rem;color:var(--pen);display:block;line-height:1.1;margin-bottom:.3rem}
+.steps p{margin:.3rem 0 0;color:var(--soft)}
+.aside{margin-top:2.5rem;max-width:46rem;color:var(--soft)}
 
-  .why { display:grid; gap:2rem 5rem; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); align-items:start; }
-  .why .big { font-family:var(--serif); font-size:clamp(1.6rem,3vw,2.2rem); line-height:1.3; margin:0; }
-  .why .big mark { background:var(--sun); color:var(--ink); padding:0 .15em; }
-  .why ul { margin:0; padding-left:1.2rem; }
-  .why li { margin-bottom:.5rem; }
+.links{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink);max-width:46rem}
+.links>li{padding:1.05rem 0;border-bottom:1px solid var(--line)}
+.links .fold{border:0;margin:0}.links .fold>summary{padding-top:0;padding-bottom:0;font-family:var(--sans);font-size:1.125rem}.links .fold>summary::after{top:.35rem}.links .fold[open]>summary::after{top:.6rem}.links .fold ul{margin:1rem 0 0}
 
-  .contact { background:var(--ink); color:var(--paper); padding:7rem 0; }
-  .contact h2 { font-size:clamp(2.4rem,6vw,4.5rem); max-width:14ch; }
-  .contact p { max-width:54ch; color:var(--ghost); font-size:1.2rem; margin:0 0 2rem; }
-  .contact .small { font-size:1.05rem; color:#e6e5df; }
-  footer { background:var(--ink); color:#e6e5df; font-size:1rem; padding:1.6rem 0 2.6rem; border-top:1px solid #333; }
-  footer p { margin:.3rem 0; max-width:80ch; }
+/* who */
+.who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3rem 4rem;margin-top:1rem}
+.who img{width:7.5rem;height:7.5rem;border-radius:50%;object-fit:cover;object-position:50% 20%;display:block;margin-bottom:1rem}
+.who .mono{width:7.5rem;height:7.5rem;border-radius:50%;background:var(--deep);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;font-size:2.4rem;margin-bottom:1rem}
+.who ul{padding-left:1.2rem;margin:.4rem 0 1rem}.who li{margin-bottom:.4rem}
+.who .lived{font-size:1.15rem}
+.path{list-style:none;margin:0 0 1.2rem;padding:0}
+.path li{display:grid;grid-template-columns:8rem minmax(0,1fr);gap:.2rem 1.5rem;padding:.8rem 0;border-top:1px solid var(--line);font-family:var(--sans);font-weight:400;font-size:1.05rem}
+.path .yr{font-family:var(--serif);font-weight:700}
+@media (max-width:900px){.who{grid-template-columns:1fr}.path li{grid-template-columns:1fr}}
 
-  /* top bar */
-  header.top .wrap { max-width:1320px; }
-  .mark small { display:block; font-family:var(--sans); font-size:.85rem; letter-spacing:.12em; text-transform:uppercase; font-weight:700; color:var(--sun); line-height:1.3; }
-  .mark { line-height:1.25; }
-  .menu-btn { display:none; font:inherit; font-weight:700; min-height:44px; padding:0 .9rem; border:2px solid var(--paper); border-radius:4px; background:transparent; color:var(--paper); cursor:pointer; }
-  @media (max-width:1100px){
-    header.top { position:static; }
-    header.top .wrap { justify-content:flex-start; gap:.6rem .6rem; padding-top:.9rem; padding-bottom:.9rem; }
-    .mark { flex:1 0 100%; }
-    .display { order:1; }
-    .js .menu-btn { display:inline-flex; align-items:center; order:2; }
-    nav { order:5; flex:1 0 100%; }
-    .js nav ul { display:none; flex-direction:column; }
-    .js nav ul.open { display:flex; }
-    .js nav a.cta { margin-top:.4rem; }
-    .panel { left:0; right:auto; }
-    .hero { padding-top:3rem; }
-    section { padding:4rem 0; }
-  }
+/* register */
+.contact{background:var(--deep);color:var(--deep-t);padding:5rem 0}
+.contact h2{max-width:16ch}
+.contact p{max-width:54ch}
+.contact .small{font-size:1.02rem;opacity:.92}
+.contact a{text-decoration-thickness:2px;text-underline-offset:4px}
+.eoi{max-width:46rem;margin:1.5rem 0}
+.eoi label,.eoi legend{display:block;font-weight:700;margin:1rem 0 .3rem;padding:0}
+.eoi .opt{font-weight:400}
+.eoi select,.eoi textarea{width:100%;font:inherit;min-height:48px;padding:.6rem .7rem;border:2px solid #fff;border-radius:8px;background:#fff;color:#14213d}
+.eoi .row2{display:grid;gap:0 1.2rem;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr))}
+.eoi fieldset{border:0;margin:0;padding:0}
+.eoi .tick{display:flex;align-items:center;gap:.7rem;font-weight:400;margin:.1rem 0;min-height:44px}
+.eoi .tick input{width:1.5rem;height:1.5rem;accent-color:#ffe14d;flex:none}
+.contact .btn{background:#fff;color:#14213d;border-color:#fff;margin:.6rem .8rem 0 0}
+.contact .btn.line{background:transparent;color:#fff}
+.contact :focus-visible{outline-color:#ffe14d}
+#e-msg{font-weight:700;min-height:1.7em;margin:.6rem 0 0}
+footer{background:var(--deep);color:var(--deep-t);font-size:1rem;padding:1.6rem 0 2.6rem;border-top:1px solid rgba(255,255,255,.25)}
+footer p{margin:.3rem 0;max-width:80ch}
+.stick{display:none}
+@media (max-width:760px){.stick{display:block;position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--bg);border-top:1px solid var(--line);padding:.6rem 1rem}.stick .btn{width:100%}body{padding-bottom:5rem}}
 
-  /* expression of interest form */
-  .eoi { max-width:46rem; margin:0 0 1.5rem; }
-  .eoi label, .eoi legend { display:block; font-weight:700; margin:1rem 0 .3rem; color:var(--paper); padding:0; }
-  .eoi .opt { font-weight:400; }
-  .eoi select, .eoi textarea { width:100%; font:inherit; min-height:48px; padding:.6rem .7rem; border:2px solid var(--paper); border-radius:4px; background:var(--paper); color:var(--ink); }
-  .eoi select:focus-visible, .eoi textarea:focus-visible, .eoi input:focus-visible { outline:4px solid var(--sun); outline-offset:3px; }
-  .eoi .row2 { display:grid; gap:0 1.2rem; grid-template-columns:repeat(auto-fit,minmax(13rem,1fr)); }
-  .eoi fieldset { border:0; margin:0; padding:0; }
-  .eoi .tick { display:flex; align-items:center; gap:.7rem; font-weight:400; margin:.1rem 0; min-height:44px; }
-  .eoi .tick input { width:1.5rem; height:1.5rem; accent-color:var(--sun); flex:none; }
-  .eoi button { font:inherit; font-weight:700; cursor:pointer; border:0; }
-  .eoi button.line { background:transparent; border:2px solid var(--paper); }
-  #e-msg { font-weight:700; color:var(--sun); min-height:1.7em; margin:.4rem 0 0; }
-  .contact a { color:var(--paper); text-decoration-color:var(--sun); text-decoration-thickness:3px; text-underline-offset:4px; }
+/* visual pass */
+:root{--ta-bg:#fff1b8;--ta:#5c4a00;--tb-bg:#ffdcec;--tb:#7a1247;--tc-bg:#eadcff;--tc:#4a1f8a;--td-bg:#dbe7ff;--td:#143a8a}
+html[data-theme="night"]{--ta-bg:#3a3212;--ta:#ffd84d;--tb-bg:#3d1a2f;--tb:#ff9ccb;--tc-bg:#2f1d42;--tc:#cda8ff;--td-bg:#16294f;--td:#a9c0ff}
+.vcards{display:grid;gap:1rem}
+.vcards.three3{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:1.5rem}
+.vc{display:flex;gap:1rem;background:var(--band);border-radius:16px;padding:1.3rem 1.4rem}
+.tint .vc{background:var(--card)}
+.vc.col{flex-direction:column;gap:.8rem}
+.vc h3{font-size:1.2rem;margin-bottom:.3rem}.vc p{margin:0;color:var(--soft)}
+.v0 .lt{background:var(--ta-bg);color:var(--ta)}.v1 .lt{background:var(--tb-bg);color:var(--tb)}.v2 .lt{background:var(--tc-bg);color:var(--tc)}.v3 .lt{background:var(--td-bg);color:var(--td)}
+#checks .folds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem 1rem;max-width:none;border-top:0;counter-reset:ck}
+#checks .folds li{counter-increment:ck;position:relative;background:var(--card);border:0;border-radius:16px;padding:.25rem 1.2rem .25rem 4.4rem}
+#checks .folds li::before{content:counter(ck);position:absolute;left:1rem;top:.75rem;width:2.6rem;height:2.6rem;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.25rem;background:var(--ta-bg);color:var(--ta)}
+#checks .folds li:nth-child(4n+2)::before{background:var(--tb-bg);color:var(--tb)}#checks .folds li:nth-child(4n+3)::before{background:var(--tc-bg);color:var(--tc)}#checks .folds li:nth-child(4n)::before{background:var(--td-bg);color:var(--td)}
+.ways{border-top:0;gap:1rem}
+.way,.way+.way{background:var(--band);border:0;border-radius:16px;padding:1.6rem}
+.way:nth-child(1){border-top:8px solid var(--ta-bg)}.way:nth-child(2){border-top:8px solid var(--tb-bg)}.way:nth-child(3){border-top:8px solid var(--tc-bg)}
+.way .keep{background:var(--card);border-left:5px solid var(--hl);border-radius:0 10px 10px 0;padding:.7rem .9rem;font-weight:600}
+.way .btn{margin-top:auto}
+.steps{gap:1rem}
+.steps li{border-top:0;background:var(--card);border-radius:16px;padding:1.3rem}
+.steps li::before{width:3rem;height:3rem;border-radius:14px;display:flex;align-items:center;justify-content:center;font-family:var(--sans);font-size:1.5rem;background:var(--ta-bg);color:var(--ta);margin-bottom:.8rem}
+.steps li:nth-child(2)::before{background:var(--tb-bg);color:var(--tb)}.steps li:nth-child(3)::before{background:var(--tc-bg);color:var(--tc)}.steps li:nth-child(4)::before{background:var(--td-bg);color:var(--td)}
+.qas{border-top:0;gap:.8rem 1rem;align-items:start}
+details.qa{background:var(--band);border:2px solid transparent;border-radius:16px;padding:0;border-bottom:2px solid transparent}
+details.qa[open]{border-color:var(--pen)}
+details.qa summary{list-style:none;cursor:pointer;padding:1.1rem 3rem 1.1rem 1.3rem;position:relative;min-height:52px}
+details.qa summary::-webkit-details-marker{display:none}
+details.qa summary::after{content:"";position:absolute;right:1.3rem;top:1.45rem;width:.6rem;height:.6rem;border-right:3px solid var(--pen);border-bottom:3px solid var(--pen);transform:rotate(45deg)}
+details.qa[open] summary::after{transform:rotate(-135deg);top:1.7rem}
+details.qa h3{margin:0;font-size:1.15rem}
+details.qa p{padding:0 1.3rem 1.2rem;margin:0}
+.money{background:var(--band);border-left:6px solid var(--hl);border-radius:0 14px 14px 0;padding:1rem 1.3rem}
+@media (max-width:900px){.vcards.three3,#checks .folds{grid-template-columns:1fr}}
 
-  .who { display:grid; gap:1.5rem; grid-template-columns:repeat(auto-fit,minmax(19rem,1fr)); margin-top:1.5rem; }
-  .who .keep { margin:0; }
-  .who ul { padding-left:1.2rem; margin:.3rem 0 0; }
-  .who li { margin-bottom:.5rem; }
-
-  /* display panel */
-  .display { position:relative; }
-  .display summary { list-style:none; cursor:pointer; display:inline-flex; align-items:center; min-height:44px; padding:0 .9rem; border:2px solid var(--paper); border-radius:4px; font-weight:700; }
-  .display summary::-webkit-details-marker { display:none; }
-  .display summary:focus-visible { outline:4px solid var(--sun); outline-offset:3px; }
-  .panel { position:absolute; right:0; top:calc(100% + .6rem); width:min(22rem,86vw); background:var(--paper); color:var(--ink); border:2px solid var(--ink); box-shadow:0 20px 40px -20px rgba(0,0,0,.6); padding:1.1rem 1.2rem 1.3rem; z-index:30; }
-  .panel fieldset { border:0; margin:0 0 1rem; padding:0; }
-  .panel fieldset:last-of-type { margin-bottom:.4rem; }
-  .panel legend { font-size:.85rem; letter-spacing:.1em; text-transform:uppercase; font-weight:700; margin-bottom:.4rem; padding:0; }
-  .panel .row { display:flex; flex-wrap:wrap; gap:.5rem; }
-  .panel button { font:inherit; font-size:1rem; min-height:44px; padding:.3rem .9rem; border:2px solid var(--ink); background:var(--paper); color:var(--ink); border-radius:4px; cursor:pointer; }
-  .panel button[aria-pressed="true"] { background:var(--ink); color:var(--paper); }
-  .panel button[aria-pressed="true"]::before { content:"\2713\00a0"; }
-  .panel .hint { font-size:.95rem; color:var(--mid); margin:.4rem 0 0; }
-
-  /* my path */
-  .path { list-style:none; margin:0 0 3rem; padding:0; border-top:2px solid var(--ink); max-width:76ch; }
-  .path li { display:grid; grid-template-columns:9rem minmax(0,1fr); gap:.3rem 2rem; padding:1.3rem 0; border-bottom:1px solid var(--line); align-items:baseline; }
-  .path .yr { font-family:var(--serif); font-size:1.6rem; font-weight:600; line-height:1.1; }
-  .path b { font-family:var(--serif); font-size:1.25rem; font-weight:600; }
-  .path p { margin:.2rem 0 0; color:var(--mid); }
-  @media (max-width:600px){ .path li { grid-template-columns:1fr; } }
-
-  /* reader settings */
-  html[data-size="2"] { font-size:112.5%; }
-  html[data-size="3"] { font-size:125%; }
-  html[data-space="wide"] body { line-height:2; letter-spacing:.03em; word-spacing:.12em; }
-  html[data-font="easy"] body, html[data-font="easy"] h1, html[data-font="easy"] h2, html[data-font="easy"] h3, html[data-font="easy"] blockquote, html[data-font="easy"] .mark, html[data-font="easy"] .big, html[data-font="easy"] .yr, html[data-font="easy"] .path b { font-family:"Atkinson Hyperlegible",Verdana,Tahoma,"Trebuchet MS",sans-serif; letter-spacing:.01em; }
-  html[data-motion="off"] { scroll-behavior:auto; }
-  html[data-motion="off"] * { transition:none !important; animation:none !important; }
-
-  /* night view */
-  html[data-theme="night"] body { background:#0b0b0c; color:#ffffff; }
-  html[data-theme="night"] main > section { border-top:1px solid #3a3a3a; }
-  html[data-theme="night"] { --line:#4a4a4a; --mid:#ebeae4; }
-  html[data-theme="night"] .soft { background:#1c1c1e; }
-  html[data-theme="night"] .keep { background:#2a2a2d; }
-  html[data-theme="night"] .plain { background:#0b0b0c; border-color:#f2f1ec; }
-  html[data-theme="night"] .services, html[data-theme="night"] .hidden-list, html[data-theme="night"] .free, html[data-theme="night"] .path { border-top-color:#f2f1ec; }
-  html[data-theme="night"] .num::before { background:var(--sun); }
-  html[data-theme="night"] .band, html[data-theme="night"] .band p, html[data-theme="night"] .draft, html[data-theme="night"] .why .big mark { color:#0b0b0c; }
-  html[data-theme="night"] a:focus-visible, html[data-theme="night"] button:focus-visible { box-shadow:0 0 0 7px #f2f1ec; }
-  html[data-theme="night"] .panel { background:#151516; color:#f2f1ec; border-color:#f2f1ec; }
-  html[data-theme="night"] .panel button { background:#151516; color:#f2f1ec; border-color:#f2f1ec; }
-  html[data-theme="night"] .panel button[aria-pressed="true"] { background:#f2f1ec; color:#0b0b0c; }
+.finder{background:var(--band);border-radius:16px;padding:1.6rem;max-width:52rem}
+.frow{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem}
+.finder label{display:block;font-weight:700;margin-bottom:.3rem}
+.finder select{width:100%;font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:999px;padding:.6rem 1.1rem;min-height:52px}
+.fout{background:var(--card);border-radius:14px;padding:1.2rem 1.4rem;margin:1.2rem 0 1rem;border-left:6px solid var(--hl)}
+.fout p{margin:0 0 .6rem}.fout p:last-child{margin:0}
+.fout .k{font-size:.95rem;font-weight:700;color:var(--soft);margin:0 0 .1rem}
+.finder .aside{margin:0}
+.alinks{display:flex;flex-wrap:nowrap;gap:1.4rem;white-space:nowrap}
+@media (max-width:420px){.alinks{gap:1rem}.alinks .link{font-size:1rem}}
 </style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="What&#x27;s Next: Year 12 to university or TAFE, for neurodivergent students and families">
+<meta property="og:description" content="Plain-language transition advice for neurodivergent students finishing Year 12, and their parents and carers, anywhere in Australia. University, TAFE or another road. From A$49.">
+<meta property="og:locale" content="en_AU">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Who is What's Next for?", "acceptedAnswer": {"@type": "Answer", "text": "Neurodivergent students finishing Year 12, and their parents and carers, anywhere in Australia. That includes students who are autistic, dyslexic or have ADHD, and students heading to university, TAFE or another road."}}, {"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "A group session is A$49 a seat. A one-to-one session is A$180. A degree fit report is A$350 and includes one session. Nothing is charged until you agree in writing. If money is tight, tell us."}}, {"@type": "Question", "name": "What happens after I register?", "acceptedAnswer": {"@type": "Answer", "text": "You send one email. We reply in writing with the next step and the cost. Nothing is booked or charged until you agree in writing."}}, {"@type": "Question", "name": "Does my teen have to talk or be on camera?", "acceptedAnswer": {"@type": "Answer", "text": "No. The camera is optional, and they can type or talk. In a group they write their challenge down first, and it is read out without a name."}}, {"@type": "Question", "name": "Can you get my child into a course?", "acceptedAnswer": {"@type": "Answer", "text": "No. Nobody can promise an offer, an entry score or a grade, and we do not. We show how each course is assessed, how you get in and what support looks like, so the choice is an informed one."}}, {"@type": "Question", "name": "The ATAR was lower than we hoped. Are there other ways in?", "acceptedAnswer": {"@type": "Answer", "text": "An ATAR is one way in. For each course, we list every entry path the institution publishes, with a link to the source."}}, {"@type": "Question", "name": "Is this careers counselling, therapy or legal advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is education and transition advice, built from public information. It is not psychology, diagnosis, therapy, legal or financial advice, and it does not replace your school careers adviser or the admissions centre."}}, {"@type": "Question", "name": "Who gives consent if my child is under 18?", "acceptedAnswer": {"@type": "Answer", "text": "A parent or carer does. For anyone under 18, the parent or carer registers, agrees in writing and sends us the course outlines. If a student under 18 emails us first, we ask for a parent or carer, and nothing starts until they email to say they agree. Please do not send medical reports or diagnosis details."}}]}, {"@context": "https://schema.org", "@type": "ProfessionalService", "name": "What's Next", "description": "Plain-language transition advice for neurodivergent students finishing Year 12, and their parents and carers, anywhere in Australia. University, TAFE or another road. From A$49.", "areaServed": {"@type": "Country", "name": "Australia"}, "email": "aaron@simplifii.com.au", "parentOrganization": {"@type": "Organization", "name": "Simplifii Pty Ltd"}, "priceRange": "A$49 to A$350", "founder": [{"@type": "Person", "name": "Aaron Saint-James"}, {"@type": "Person", "name": "Dr Tyler Payne"}]}]</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
-
-<header class="top">
-  <div class="wrap">
-    <div class="mark"><small>Aaron Saint-James and Dr Tyler Payne</small>What's Next</div>
-    <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-list">Menu</button>
-    <nav aria-label="Main">
-      <ul id="nav-list">
-        <li><a href="#checks">What we check</a></li>
-        <li><a href="#ways">Ways to get help</a></li>
-        <li><a href="#group">Group sessions</a></li>
-        <li><a href="#free">Free help</a></li>
-        <li><a href="#about">My path</a></li>
-        <li><a class="cta" href="#register">Register interest</a></li>
-      </ul>
-    </nav>
-    <details class="display" id="display">
+<header class="top"><div class="wrap">
+  <a class="logo" href="#main" aria-label="What's Next, home"><svg viewBox="0 0 40 48" width="30" height="36" aria-hidden="true" focusable="false"><path d="M4 0h22l14 14v30a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4z" fill="var(--logo)"/><path d="M26 0l14 14H30a4 4 0 0 1-4-4z" fill="#ffd400"/><path d="M14 21l9 8-9 8" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>What's Next</span></a>
+  <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-list">Menu</button>
+  <nav aria-label="Main"><ul id="nav-list">
+    <li><a href="#checks">What we check</a></li>
+    <li><a href="#ways">Prices</a></li>
+    <li><a href="#rights">Your rights</a></li>
+    <li><a href="#free">Free help</a></li>
+    <li><a href="#who">Who we are</a></li>
+    <li><a class="cta" href="#register">Register interest</a></li>
+  </ul></nav>
+  <details class="display" id="display">
       <summary>Display</summary>
       <div class="panel">
         <fieldset><legend>View</legend><div class="row">
@@ -238,273 +308,209 @@
         <p class="hint">Your choices are saved on this device only.</p>
       </div>
     </details>
-  </div>
-</header>
+</div></header>
 
 <main id="main">
-
-<div class="hero">
-  <div class="wrap">
-    <p class="eyebrow">For neurodivergent students and their families</p>
-    <h1>Work out what's next, <em>together</em>.</h1>
-    <div class="intro">
-      <p>Structure, strategy and clarity for the step after school: university, TAFE or another road. From someone who took the long way and finished.</p>
-      <div>
-        <a class="btn sun" href="#register">Register your interest</a>
-        <a class="btn line" href="#ways">See the three ways</a>
-      </div>
-    </div>
-    <div class="facts">
-      <div><b>All of Australia</b>Online, for every state and territory. NSW results are due Wednesday 16 December 2026 (source: UAC). Other states have their own dates: see Free help.</div>
-      <div><b>3 ways</b>A written report, a one-to-one session, or a small group. Pick what suits your energy.</div>
-      <div><b>No promises</b>Nobody can promise an offer or a mark. You get clear information so the choice is yours.</div>
-    </div>
+<div class="hero"><div class="wrap grid">
+  <div>
+    <h1>Work out what's next, together.</h1>
+    <p class="aim">For neurodivergent students finishing Year 12, and their parents and carers, anywhere in Australia. University, TAFE or another road. Our aim: no student falls through the cracks, or is forgotten by the system.</p>
+    <div class="acts"><a class="btn" href="#register">Register your interest</a><span class="alinks"><a class="link" href="#ways">See prices</a><a class="link" href="#free">Start with the free checklist</a></span></div>
+    <p class="by">With Aaron Saint-James and Dr Tyler Payne.</p>
   </div>
-</div>
+  <figure class="sheet">
+    <p class="ttl">What a course outline says, and what it means</p>
+    <p class="fine">"Assessment 2 is a <mark>hurdle requirement</mark>."</p>
+    <p class="note">Fail this one task and you can fail the whole subject, whatever your other marks.</p>
+    <p class="fine">"Adjustments must be <mark>in place before the exam period</mark>."</p>
+    <p class="note">Register with the disability service early. School support does not carry over.</p>
+    <p class="fine">"Withdrawal <mark>after the census date</mark> incurs fees."</p>
+    <p class="note">There is one day each term when dropping a subject stops being free. Put it in your calendar.</p>
+    <figcaption>A made-up example. Every institution words its rules differently, and we read the real ones with you.</figcaption>
+  </figure>
+</div></div>
 
-<section aria-labelledby="hidden-h">
-  <div class="wrap">
-    <p class="num">01</p>
-    <h2 id="hidden-h">The part of university nobody explains.</h2>
-    <p class="lead">An ATAR is one number. It tells you nothing about what a degree asks of you each week. These are the questions that decide whether a course works with you or against you.</p>
-    <ul class="hidden-list">
-      <li><b>How is it assessed?</b> Exams, essays, group work, presentations, placements. Every degree has a different mix, and it is published if you know where to look.</li>
-      <li><b>How do you get in?</b> The ATAR is one route. There are access schemes, pathway courses and other doors, each with its own forms and dates.</li>
-      <li><b>How do you set up support?</b> Support at school does not register you at university. You contact the university's disability service yourself, and it is worth doing before the term starts.</li>
-      <li><b>What does a week look like?</b> Contact hours, travel, labs, online or on campus. The timetable matters as much as the subject.</li>
-    </ul>
+<section class="tint" id="parents" aria-labelledby="parents-h"><div class="wrap">
+  <h2 id="parents-h">For parents and carers.</h2>
+  <p class="lead">You are probably the one reading this first. Here is what you are paying for, and what stays in your teen's hands.</p>
+  <div class="vcards three3"><div class="vc col v0"><span class="lt" aria-hidden="true">✓</span><div><h3>What you get</h3><p>A written plan in plain words, with a link to the source for every fact. You can read it together, in your own time.</p></div></div><div class="vc col v1"><span class="lt" aria-hidden="true">$</span><div><h3>What it costs</h3><p>From A$49. Nothing is charged until you agree in writing, and you see the cost before you commit.</p></div></div><div class="vc col v2"><span class="lt" aria-hidden="true">★</span><div><h3>What your teen keeps</h3><p>The choice of how to take part: writing, call or group, camera on or off. The decision about what comes next is always theirs.</p></div></div></div>
+  <p class="aside">Under 18? You register, agree in writing and send us the course outlines. <a class="link" href="#questions">Read the common questions</a></p>
+</div></section>
+
+<section aria-labelledby="stand-h"><div class="wrap stand">
+  <div>
+    <h2 id="stand-h">What we stand for.</h2>
+    <p class="lead" style="margin:0">Tertiary study runs on rules that nobody teaches. Students who already fit pick them up. Everyone else pays for not knowing. We write them down.</p>
   </div>
-</section>
+  <div class="vcards"><div class="vc v0"><span class="lt" aria-hidden="true">M</span><div><h3>Make the hidden rules visible</h3><p>The unspoken expectations of university and TAFE, in plain words, with a link to where each one is published.</p></div></div><div class="vc v1"><span class="lt" aria-hidden="true">C</span><div><h3>Carry some of the load</h3><p>Planning, sequencing and remembering are real work. We keep the dates, the steps and what comes first in writing, so you hold less in your head.</p></div></div><div class="vc v2"><span class="lt" aria-hidden="true">G</span><div><h3>Guide the change</h3><p>After school, the student organises what the school used to. We walk that shift with you, one step at a time.</p></div></div><div class="vc v3"><span class="lt" aria-hidden="true">K</span><div><h3>Know where you stand</h3><p>What you can ask for, and who to contact when it is not working. General information, not legal advice.</p></div></div></div>
+</div></section>
 
-<section class="soft" id="checks" aria-labelledby="checks-h">
-  <div class="wrap">
-    <p class="num">02</p>
-    <h2 id="checks-h">What we look out for, for you.</h2>
-    <p class="lead">Universities call it the hidden curriculum: the rules everyone is expected to know and nobody teaches. This is the list we check, course by course, from what each institution publishes.</p>
-    <ul class="hidden-list">
-      <li><b>The assessment mix.</b> How much is exams, essays, group work, presentations or placement.</li>
-      <li><b>Must-pass and must-attend rules.</b> Tasks or classes you have to pass or attend, whatever your other marks are.</li>
-      <li><b>The real weekly load.</b> Contact hours, labs, placements and travel.</li>
-      <li><b>The heavy weeks.</b> When several tasks fall due together, so fatigue and burnout can be planned for, not just survived.</li>
-      <li><b>Ways to lighten the load.</b> Whether part-time study, recorded lectures or online classes are offered, and what each one changes.</li>
-      <li><b>Dates that cost money or options.</b> Preference deadlines, and the last day to drop a subject without paying for it.</li>
-      <li><b>Every door in.</b> Access schemes, pathway courses and TAFE routes, and the forms and evidence each one asks for.</li>
-      <li><b>Support set-up.</b> How to register with the disability service, what evidence it asks for, and how early to start.</li>
-      <li><b>The unwritten rules.</b> How to ask for an extension, what special consideration is, and what a marking rubric is really asking.</li>
-    </ul>
-    <div class="two" style="margin-top:3rem">
-      <div class="plain">
-        <h3>Our assurance</h3>
-        <ul>
-          <li>Every fact comes with a link to its source.</li>
-          <li>If something is not published, we say so. We do not guess.</li>
-          <li>No promise of an offer, a score or a grade.</li>
-          <li>No institution pays to be recommended.</li>
-        </ul>
-      </div>
-      <div class="plain">
-        <h3>Your say</h3>
-        <ul>
-          <li>Prices are on this page. Nothing is charged until you agree in writing.</li>
-          <li>You choose how you take part: writing, call or group.</li>
-          <li>A parent or carer consents for anyone under 18.</li>
-          <li>The decision is always yours.</li>
-        </ul>
-      </div>
-    </div>
+<section class="tint" id="checks" aria-labelledby="checks-h"><div class="wrap">
+  <h2 id="checks-h">What we check, course by course.</h2>
+  <p class="lead">Nine things, read from what each institution publishes. Open any line.</p>
+  <ul class="folds"><li><details><summary>The assessment mix</summary><p>How much is exams, essays, group work, presentations or placement.</p></details></li><li><details><summary>Must-pass and must-attend rules</summary><p>Tasks or classes you have to pass or attend, whatever your other marks are.</p></details></li><li><details><summary>The real weekly load</summary><p>Contact hours, labs, placements and travel.</p></details></li><li><details><summary>The heavy weeks</summary><p>When several tasks fall due together, so fatigue and burnout can be planned for, not just survived.</p></details></li><li><details><summary>Ways to lighten the load</summary><p>Whether part-time study, recorded lectures or online classes are offered, and what each one changes.</p></details></li><li><details><summary>Dates that cost money or options</summary><p>Preference deadlines, and the last day to drop a subject without paying for it.</p></details></li><li><details><summary>Every door in</summary><p>Access schemes, pathway courses and TAFE routes, and the forms and evidence each one asks for.</p></details></li><li><details><summary>Support set-up</summary><p>How to register with the disability service, what evidence it asks for, and how early to start.</p></details></li><li><details><summary>The unwritten rules</summary><p>How to ask for an extension, what special consideration is, and what a marking rubric is really asking.</p></details></li></ul>
+  <div class="pair">
+    <div><h3>Our assurance</h3><ul><li>Every fact comes with a link to its source.</li><li>If something is not published, we say so. We do not guess.</li><li>No promise of an offer, a score or a grade.</li><li>No institution pays to be recommended.</li></ul></div>
+    <div><h3>Your say</h3><ul><li>Nothing is charged until you agree in writing.</li><li>You choose how you take part: writing, call or group.</li><li>A parent or carer consents for anyone under 18.</li><li>The decision is always yours.</li></ul></div>
   </div>
-</section>
+</div></section>
 
-<section id="ways" aria-labelledby="ways-h">
-  <div class="wrap">
-    <p class="num">03</p>
-    <h2 id="ways-h">Three ways to get help.</h2>
-    <p class="lead">Each one uses public information only: what universities, TAFE and admissions centres publish themselves. Prices are in Australian dollars. There is a free option and a fair seat, so cost is not the barrier.</p>
-    <div class="services">
-      <div class="service">
-        <div class="n" aria-hidden="true">1</div>
-        <div>
-          <p class="meta">Written. Read it in your own time.</p>
-          <h3>Degree fit report</h3>
-          <p class="price">A$350, with one session included</p>
-          <p>You tell us how you work best and which courses you are weighing up. You get a written report that sets the courses side by side: how each is assessed, how you get in, and what support looks like.</p>
-        </div>
-        <div class="keep"><b>You keep</b>A plain-language report with a link to the source for every fact, so you can check it yourself.</div>
-      </div>
-      <div class="service">
-        <div class="n" aria-hidden="true">2</div>
-        <div>
-          <p class="meta">Video call. Camera optional.</p>
-          <h3>One-to-one session</h3>
-          <p class="price">A$180</p>
-          <p>A conversation about your options, your questions and your next step. You can send your questions in writing first, so nothing depends on thinking fast in the moment.</p>
-        </div>
-        <div class="keep"><b>You keep</b>A short written summary of what was covered and the one next action, sent after the call.</div>
-      </div>
-      <div class="service">
-        <div class="n" aria-hidden="true">3</div>
-        <div>
-          <p class="meta">Small group. Online.</p>
-          <h3>Group session: you are not the only one</h3>
-          <p class="price">A$49 a seat</p>
-          <p>You write your challenge down before the session. In the room, you hear what other students are facing and how they are working through it.</p>
-        </div>
-        <div class="keep"><b>You keep</b>Your own next step, and the knowledge that other people are working through the same thing.</div>
-      </div>
-    </div>
-    <div class="two" style="margin-top:3rem">
-      <div class="plain">
-        <h3>Free</h3>
-        <p style="margin:0">The checklist above and the free help links on this page cost nothing. Use them first.</p>
-      </div>
-      <div class="plain">
-        <h3>If money is tight, tell us</h3>
-        <p style="margin:0">Times are hard, and harder still right now. I know it, because I grew up in a home where money decided what was possible. If you are in financial hardship, please do not hesitate to reach out. Email and say so. We will find a way to make it work, and you will not be asked to prove anything. Every group also keeps a fair seat.</p>
-      </div>
-    </div>
+<section id="spoons" aria-labelledby="spoons-h"><div class="wrap">
+  <h2 id="spoons-h">The same subject, two very different weeks.</h2>
+  <p class="lead">A spoon is one unit of energy. Say this student has 12 a day. Class, labs, group work and travel each cost some.</p>
+  <div class="spoons">
+    <div class="sp"><h3>Course A</h3><p class="how">Two days on campus, lectures recorded, 30 minutes of travel.</p><ul><li><span class="day">Mon</span><span class="dots" aria-hidden="true"><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d e"></span><span class="d e"></span><span class="d e"></span></span><span class="cnt">9 of 12</span></li><li><span class="day">Tue</span><span class="dots" aria-hidden="true"><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d e"></span><span class="d e"></span><span class="d e"></span><span class="d e"></span><span class="d e"></span><span class="d e"></span><span class="d e"></span><span class="d e"></span></span><span class="cnt">4 of 12</span></li><li><span class="day">Wed</span><span class="dots" aria-hidden="true"><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d e"></span><span class="d e"></span></span><span class="cnt">10 of 12</span></li><li><span class="day">Thu</span><span class="dots" aria-hidden="true"><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d e"></span><span class="d e"></span><span class="d e"></span><span class="d e"></span><span class="d e"></span><span class="d e"></span><span class="d e"></span><span class="d e"></span></span><span class="cnt">4 of 12</span></li><li><span class="day">Fri</span><span class="dots" aria-hidden="true"><span class="d"></span><span class="d"></span><span class="d"></span><span class="d e"></span><span class="d e"></span><span class="d e"></span><span class="d e"></span><span class="d e"></span><span class="d e"></span><span class="d e"></span><span class="d e"></span><span class="d e"></span></span><span class="cnt">3 of 12</span></li></ul><p class="sum"><strong>30 spoons for the week.</strong> Fits inside every day.</p></div>
+    <div class="sp"><h3>Course B</h3><p class="how">Four days on campus, weekly lab and group work, an hour of travel.</p><ul><li><span class="day">Mon</span><span class="dots" aria-hidden="true"><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d o"></span><span class="d o"></span></span><span class="cnt">14 of 12, <strong>over by 2</strong></span></li><li><span class="day">Tue</span><span class="dots" aria-hidden="true"><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d e"></span><span class="d e"></span><span class="d e"></span></span><span class="cnt">9 of 12</span></li><li><span class="day">Wed</span><span class="dots" aria-hidden="true"><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d o"></span><span class="d o"></span><span class="d o"></span></span><span class="cnt">15 of 12, <strong>over by 3</strong></span></li><li><span class="day">Thu</span><span class="dots" aria-hidden="true"><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d e"></span><span class="d e"></span><span class="d e"></span><span class="d e"></span></span><span class="cnt">8 of 12</span></li><li><span class="day">Fri</span><span class="dots" aria-hidden="true"><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d e"></span><span class="d e"></span></span><span class="cnt">10 of 12</span></li></ul><p class="sum"><strong>56 spoons for the week.</strong> 2 days run over.</p></div>
   </div>
-</section>
+  <p class="aside">Made-up courses and a made-up student: your numbers will be your own. Spoon theory comes from Christine Miserandino, and is a way of talking about energy, not a medical measure. A degree fit report does this with your real courses.</p>
+</div></section>
 
-<div class="band">
-  <div class="wrap">
-    <blockquote>A degree is not hard or easy. It fits how you work, or it fights you.</blockquote>
-    <p>Two courses can ask for a similar entry score and still ask very different things of you each week. The assessment mix and the weekly structure are published. We help you read them.</p>
+<section id="ways" aria-labelledby="ways-h"><div class="wrap">
+  <h2 id="ways-h">Three ways to get help.</h2>
+  <p class="lead">Pick what suits your energy. Prices are in Australian dollars.</p>
+  <div class="ways">
+    <div class="way"><p class="how">Small group, online</p><h3>Group session</h3><p class="price">A$49<small>a seat</small></p><p>You write your challenge down first. In the room, you hear what other students are facing.</p><p class="keep">You keep: your own next step, in writing.</p><a class="btn ghost" href="#register">Register for a group</a></div>
+    <div class="way"><p class="how">Video call, camera optional</p><h3>One-to-one session</h3><p class="price">A$180</p><p>Your options, your questions, your next step. Send questions in writing first if that is easier.</p><p class="keep">You keep: a written summary and one next action.</p><a class="btn ghost" href="#register">Register for a session</a></div>
+    <div class="way"><p class="how">Written, read in your own time</p><h3>Degree fit report</h3><p class="price">A$350<small>one session included</small></p><p>The courses you are weighing up, side by side: how each is assessed, how you get in, what support looks like.</p><p class="keep">You keep: a plain-language report with a source for every fact.</p><a class="btn ghost" href="#register">Register for a report</a></div>
   </div>
-</div>
+  <p class="money"><strong>If money is tight, tell us.</strong> Email and say so. We will find a way to make it work, and you will not be asked to prove anything. Every group keeps a fair seat.</p>
+</div></section>
 
-<section class="dark" id="group" aria-labelledby="group-h">
-  <div class="wrap">
-    <p class="num">04</p>
-    <h2 id="group-h">How a group session works.</h2>
-    <p class="lead">Built so you can take part without having to perform.</p>
-    <ol class="steps">
-      <li><h3>Write it first</h3><p>Before the session you send your challenge in writing. No one has to explain themselves on the spot.</p></li>
-      <li><h3>Join your way</h3><p>Camera on or off. Real name, first name or a nickname. Type or talk. All of these are fine.</p></li>
-      <li><h3>Hear other people</h3><p>The challenges are read out without names. You find out which ones are shared.</p></li>
-      <li><h3>Leave with one step</h3><p>Each person finishes with one clear next action, written down and sent to them.</p></li>
+<section class="tint" id="group" aria-labelledby="group-h"><div class="wrap">
+  <h2 id="group-h">How a group session works.</h2>
+  <p class="lead">Built so you can take part without having to perform.</p>
+  <ol class="steps">
+    <li><h3>Write it first</h3><p>You send your challenge in writing before the session.</p></li>
+    <li><h3>Join your way</h3><p>Camera on or off. Any name. Type or talk.</p></li>
+    <li><h3>Hear other people</h3><p>Challenges are read out without names.</p></li>
+    <li><h3>Leave with one step</h3><p>One clear next action, sent to you in writing.</p></li>
+  </ol>
+  <p class="aside">Some sessions are recorded so there is a transcript, for accessibility. You are told before you book, and you can always choose one that is not recorded. Common questions may become a public FAQ, with every name and detail removed.</p>
+</div></section>
+
+<section id="rights" aria-labelledby="rights-h"><div class="wrap">
+  <h2 id="rights-h">Where you stand, and how to get through the admissions centre.</h2>
+  <p class="lead">What the official pages say, in plain words, with the link to each one. General information, not legal advice.</p>
+  <div class="year" role="group" aria-labelledby="year-h">
+    <h3 id="year-h">The next three months, on one line</h3>
+    <ol>
+      <li><span class="when">16 December</span>ATARs released</li>
+      <li class="miss"><span class="when">A few days before each round</span><mark>Last chance to change preferences</mark></li>
+      <li><span class="when">23 December</span>Offers released</li>
+      <li><span class="when">January and February</span>More offer rounds. Accept with the institution.</li>
+      <li class="miss"><span class="when">Before term starts</span><mark>Register with the disability service</mark></li>
+      <li><span class="when">Week 1</span>Classes start</li>
+      <li class="miss"><span class="when">Early in term</span><mark>Census date: last day to drop a subject without fees</mark></li>
     </ol>
-    <p class="note"><b>About recording.</b> If a session is going to be recorded, you are told before you book. Faces and names are removed from anything that is kept. You can always choose a session that is not recorded.</p>
+    <p class="aside">Highlighted: the three that families most often miss. December dates are UAC's for NSW and ACT, 2026. The rest are set by each institution.</p>
   </div>
-</section>
-
-<section id="free" aria-labelledby="free-h">
-  <div class="wrap">
-    <p class="num">05</p>
-    <h2 id="free-h">Use the free help first.</h2>
-    <p class="lead">Much of what you need is published at no cost. Start here. Come to us if you want someone to help you read it against how you work.</p>
-    <ul class="free">
-      <li><a href="whats-next-checklist.pdf" download>The What's Next checklist (PDF, 2 pages)</a>: 27 questions most students only learn to ask in second year, with tick boxes you can fill in on screen or print. One copy for each course.</li>
-      <li><a href="https://www.uac.edu.au/key-dates">UAC key dates</a>: results, offer rounds and the deadlines for changing your preferences (NSW and ACT).</li>
-      <li><a href="https://www.uac.edu.au/eas">UAC Educational Access Scheme</a>: how long-term disadvantage, including disability or illness, can be taken into account in NSW and the ACT. Other states run their own schemes through the centres below.</li>
-      <li><a href="https://www.vtac.edu.au/dates">VTAC dates</a>: the same key dates for Victoria.</li>
-      <li><a href="https://www.qtac.edu.au/">QTAC</a>: applications, dates and offers for Queensland.</li>
-      <li><a href="https://www.satac.edu.au/key-dates">SATAC key dates</a>: South Australia and the Northern Territory.</li>
-      <li><a href="https://www.tisc.edu.au/">TISC</a>: Western Australia.</li>
-      <li>Tasmania: check with the University of Tasmania and TasTAFE directly.</li>
-      <li><a href="https://www.nsw.gov.au/education-and-training/nesa/hsc/disability-provisions">NESA disability provisions</a> (NSW): the exam adjustments you may already have, which can support other applications.</li>
-    </ul>
+  <div class="rights">
+    <div><h3>Your rights as a student with disability</h3><ul class="folds"><li><details><summary>The law covers university and TAFE</summary><p>The Disability Discrimination Act and the Disability Standards for Education apply to TAFEs and universities, not only schools. Providers are required to consult you and to make reasonable adjustments. The Department of Education has plain-language and Easy Read guides for students. <a class="link" href="https://www.education.gov.au/disability-standards-education-2005/information-resources-students-disability-and-their-caregivers">Guides for students and carers</a></p></details></li><li><details><summary>Start with your own provider</summary><p>Every university and TAFE has a disability service and a complaints process. The Department of Education suggests trying to sort a problem out there first. <a class="link" href="https://www.education.gov.au/swd/resources/fact-sheet-3-making-complaint-under-dda-and-dse">Making a complaint: fact sheet</a></p></details></li><li><details><summary>University: the National Student Ombudsman</summary><p>It takes complaints about higher education providers. There is no time limit. You are encouraged to raise it with your provider first, but you do not have to. It does not consider a grade, or VET courses. Phone 1300 395 775. <a class="link" href="https://www.nso.gov.au/complaints">National Student Ombudsman: complaints</a></p></details></li><li><details><summary>TAFE and other training</summary><p>The National Student Ombudsman does not cover VET courses. The National Training Complaints Hotline can refer your complaint to the right authority, which differs by state. <a class="link" href="https://www.dewr.gov.au/national-training-complaints-hotline">National Training Complaints Hotline</a></p></details></li><li><details><summary>Discrimination: the Australian Human Rights Commission</summary><p>Making a complaint costs nothing and you do not need a lawyer. If you are unsure, its information service is on 1300 656 419. <a class="link" href="https://humanrights.gov.au/complaints">Australian Human Rights Commission: complaints</a></p></details></li></ul></div>
+    <div><h3>Getting through UAC (NSW and ACT)</h3><ul class="folds"><li><details><summary>Your preferences</summary><p>You can list up to five courses. Put them in the order you most want to study them. UAC says your chance is not decreased because a course is lower on your list. <a class="link" href="https://www.uac.edu.au/future-applicants/how-to-apply-for-uni/selecting-your-course-preferences">UAC: selecting your preferences</a></p></details></li><li><details><summary>The dates still ahead</summary><p>ATARs are released on Wednesday 16 December 2026. December Round 2 offers are released on 23 December, with more rounds in January and February. The deadline to change preferences sits a few days before each round. <a class="link" href="https://www.uac.edu.au/key-dates">UAC key dates</a></p></details></li><li><details><summary>The Educational Access Scheme</summary><p>For long-term disadvantage, with a health and disability category. UAC says it does not change your ATAR or guarantee an offer. Documents are needed well before each offer round, so check the dates early. <a class="link" href="https://www.uac.edu.au/future-applicants/scholarships-and-schemes/educational-access-schemes">UAC: Educational Access Schemes</a></p></details></li><li><details><summary>Telling UAC about a disability</summary><p>UAC says any information you give will not affect your application, and is seen only by disability services staff. <a class="link" href="https://uac.edu.au/current-applicants/if-you-have-a-disability">UAC: if you have a disability</a></p></details></li><li><details><summary>When an offer arrives</summary><p>You accept it with the institution, not with UAC. UAC says accepting an offer does not stop you from receiving another offer in a later round. <a class="link" href="https://www.uac.edu.au/current-applicants/undergraduate-applications-and-offers">UAC: applications and offers</a></p></details></li></ul><p class="aside" style="margin-top:1rem">In another state? The other admissions centres are under <a class="link" href="#free">Free help</a>.</p></div>
   </div>
-</section>
+  <p class="aside">Checked against these pages on 10 December 2026. Rules and dates change: the linked page is always the authority.</p>
+</div></section>
 
-<section class="soft" aria-labelledby="is-h">
-  <div class="wrap">
-    <p class="num">06</p>
-    <h2 id="is-h">What this is, and what it is not.</h2>
-    <div class="two">
-      <div class="plain">
-        <h3>It is</h3>
-        <ul>
-          <li>Education and transition advice, built from public information.</li>
-          <li>Run by someone with lived experience of the system.</li>
-          <li>For the student. A parent or carer registers and consents for anyone under 18.</li>
-        </ul>
-      </div>
-      <div class="plain">
-        <h3>It is not</h3>
-        <ul>
-          <li>A promise of an offer, an entry score or a grade.</li>
-          <li>Psychology, diagnosis, therapy, legal or financial advice.</li>
-          <li>A replacement for your school careers adviser or the admissions centre.</li>
-        </ul>
-      </div>
+<section id="finder" aria-labelledby="finder-h"><div class="wrap">
+  <h2 id="finder-h">Find your course, in the official place.</h2>
+  <p class="lead">Pick your state and the kind of study. We send you to the official site, and tell you what to look for there.</p>
+  <div class="finder">
+    <div class="frow">
+      <div><label for="f-st">Your state or territory</label><select id="f-st"><option value="">Choose one</option><option>NSW</option><option>ACT</option><option>Victoria</option><option>Queensland</option><option>South Australia</option><option>Northern Territory</option><option>Western Australia</option><option>Tasmania</option></select></div>
+      <div><label for="f-ty">Kind of study</label><select id="f-ty"><option value="">Choose one</option><option value="uni">University</option><option value="tafe">TAFE</option></select></div>
+    </div>
+    <div class="fout" id="f-out" role="status" aria-live="polite"><p>Choose both boxes to see where to look.</p></div>
+    <p class="aside">We do not hold course lists. The official site is always the authority.</p>
+  </div>
+</div></section>
+
+<section id="free" aria-labelledby="free-h"><div class="wrap">
+  <h2 id="free-h">Use the free help first.</h2>
+  <p class="lead">Much of what you need costs nothing. Start here.</p>
+  <ul class="links">
+    <li><a class="link" href="whats-next-checklist.pdf" download>The What's Next checklist (PDF, 2 pages)</a><br>27 questions most students only learn to ask in second year. Tick the boxes on screen or print it.</li>
+    <li><a class="link" href="https://www.unsw.edu.au/edi/widening-participation/student-equity/uni-ready-toolkit">Uni Ready Toolkit</a><br>A free toolkit for the move from school to university, made with students. Led by UNSW with the University of Sydney and the University of Newcastle.</li>
+    <li><a class="link" href="https://www.unsw.edu.au/edi/diversity-inclusion/disability-inclusion/disability-innovation-institute/diversified">Diversified</a><br>A collective of neurodivergent students and staff at UNSW, which Aaron co-founded. Free resources on neuro-inclusive learning.</li>
+    <li><a class="link" href="https://student-navigator-hub-fcbf3f47.base44.app/">Diversified Student Inclusion Hub</a><br>A free hub by students, for students, which Aaron built with Diversified. Made for UNSW students, with support links for universities across Australia.</li>
+    <li><a class="link" href="https://www.uac.edu.au/key-dates">UAC key dates</a><br>NSW and ACT: results, offer rounds and preference deadlines.</li>
+    <li><a class="link" href="https://www.uac.edu.au/eas">UAC Educational Access Scheme</a><br>NSW and ACT: how long-term disadvantage, including disability or illness, can be taken into account.</li>
+    <li><details class="fold"><summary>Admissions centres in other states</summary><ul>
+      <li><a class="link" href="https://www.vtac.edu.au/dates">VTAC dates</a>: Victoria.</li>
+      <li><a class="link" href="https://www.qtac.edu.au/">QTAC</a>: Queensland.</li>
+      <li><a class="link" href="https://www.satac.edu.au/key-dates">SATAC key dates</a>: South Australia and the Northern Territory.</li>
+      <li><a class="link" href="https://www.tisc.edu.au/">TISC</a>: Western Australia.</li>
+      <li>Tasmania: check with the University of Tasmania and TasTAFE directly.</li></ul></details></li>
+    <li><a class="link" href="https://www.nsw.gov.au/education-and-training/nesa/hsc/disability-provisions">NESA disability provisions</a><br>NSW: the exam adjustments you may already have.</li>
+  </ul>
+</div></section>
+
+<section class="tint" id="who" aria-labelledby="who-h"><div class="wrap">
+  <h2 id="who-h">Who we are.</h2>
+  <p class="lead">Two people who have both been students in this system. One of us has also taught in it and run courses. Together we are building towards a more neuroinclusive future for all.</p>
+  <div class="who">
+    <div>
+      <img src="aaron-portrait.jpg" alt="Aaron Saint-James" width="320" height="400">
+      <h3>Aaron Saint-James</h3>
+      <p class="lived">Autistic, dyslexic and ADHD, with chronic health conditions. First in my family to go to university, by way of TAFE and twelve years of work.</p>
+      <p><strong>Working towards:</strong> education policy reform, so inclusion is built in from the start.<br><strong>Specialist in:</strong> Universal Design for Learning. <a class="link" href="https://udlguidelines.cast.org/">See the UDL Guidelines 3.0</a></p>
+      <ul>
+        <li>Six years at UNSW: student leader, researcher, neuroinclusive project officer and consultant, tutor.</li>
+        <li>Co-founder of Diversified.</li>
+        <li>Master of Research in inclusive education, on Universal Design for Learning in universities. Moving to a PhD in 2027.</li>
+        <li>ADCET Accessibility in Action Award (2026). Student Voice Changemaker Award (2026).</li>
+        <li>Current NSW Working With Children Check.</li>
+      </ul>
+      
+      <p style="color:var(--soft);font-size:1.02rem">I work at UNSW. This service is separate from that work and uses published information only, for every institution. I am also the founder of <a class="link" href="https://www.simplifii.com.au">Simplifii</a>, a study tool in development. You will never be asked to use it.</p>
+      <p><a class="link" href="https://www.linkedin.com/in/aaron-saint-james-b577471a5">Aaron on LinkedIn</a><br><a class="link" href="https://aaron-saint-james-systems-change-dbb00c27.base44.app/">Aaron's own page</a></p>
+    </div>
+    <div>
+      <div class="mono" aria-hidden="true">TP</div>
+      <h3>Dr Tyler Payne</h3>
+      <p class="lived">Academic, educator and researcher across vocational and higher education.</p>
+      <p><strong>Working towards:</strong> workplace reform for neuroinclusion.<br><strong>Specialist in:</strong> neuro-affirming course design, through the NEURO Framework.</p>
+      <ul>
+        <li>PhD, RMIT University (2022). Former course convenor.</li>
+        <li>Has taught mature-aged learners in vocational education.</li>
+        <li>ISS Institute and Victorian Skills Authority Fellow: report published 2025.</li>
+        <li>Researcher in digital inclusion, neurodiversity and ethical AI policy.</li>
+        <li>Author of the NEURO Framework. <a class="link" href="https://doi.org/10.6084/m9.figshare.34704225">Read it</a></li>
+      </ul>
     </div>
   </div>
-</section>
-
-<section id="about" aria-labelledby="about-h">
-  <div class="wrap">
-    <p class="num">07</p>
-    <h2 id="about-h">It took me twelve years to get to university.</h2>
-    <p class="lead">I finished school in 2008 and started my degree in 2020. This is the path in between, and what I carry with me.</p>
-    <ol class="path">
-      <li><span class="yr">2008</span><div><b>Higher School Certificate</b><p>Kincumber High School. University was not the next step for me.</p></div></li>
-      <li><span class="yr">2011</span><div><b>Certificate IV in Commercial Cookery, TAFE</b><p>My first qualification after school.</p></div></li>
-      <li><span class="yr">2015 to 2018</span><div><b>Head chef and corporate catering manager</b><p>Years of work before study came back into view.</p></div></li>
-      <li><span class="yr">2019</span><div><b>Tertiary Preparation Certificate, TAFE</b><p>A TAFE course built for people heading to university by another road.</p></div></li>
-      <li><span class="yr">2020 to 2025</span><div><b>Bachelor of Science (Molecular Biology), UNSW Sydney</b><p>First in my family to go to university, from a lower-income background, as a mature-age student.</p></div></li>
-      <li><span class="yr">2026</span><div><b>Master of Research (Inclusive Education), UNSW Sydney</b><p>Started this year. In progress.</p></div></li>
-    </ol>
-    <div class="why">
-      <div>
-        <p class="big">I am autistic, dyslexic and have ADHD. I am diagnosed, and medicated. <mark>I did not stop.</mark></p>
-        <p>I also live with chronic fatigue, chronic pain, fibromyalgia, irritable bowel syndrome and coeliac disease, and with anxiety, depression and complex PTSD (C-PTSD).</p>
-        <p>I have lived experience of all of this, and I still manage study and work.</p>
-        <p>What I find hard: dense reading, brain fog, and a processing speed that changes from one day to the next.</p>
-      </div>
-      <div>
-        <ul>
-          <li>Co-founder of <a href="https://www.unsw.edu.au/edi/diversity-inclusion/disability-inclusion/disability-innovation-institute/diversified">Diversified</a>, a student-led neurodiversity project.</li>
-          <li>Six years at UNSW: student, student leader, research officer, lived-experience researcher, neuroinclusive project officer and consultant, and tutor.</li>
-          <li>Founder of Simplifii Pty Ltd.</li>
-          <li>Current NSW Working With Children Check.</li>
-        </ul>
-        <p><b>Plain disclosure.</b> I work at UNSW. This service is separate from that work. Advice here uses published information only, for every university, and no institution pays to be recommended.</p>
-        <p><b>Simplifii.</b> I am also the founder of <a href="https://www.simplifii.com.au">Simplifii</a>, a study support tool still in development. It is separate from this service. You will never be asked to use it or buy it.</p>
-      </div>
+  <div class="roads">
+    <h3>Two roads to the same degree</h3>
+    <div class="roadgrid">
+      <div><p class="how">The road the system expects</p><ol class="road straight"><li><b>School</b></li><li><b>University</b></li><li class="end"><b>Degree</b><span>About three years.</span></li></ol></div>
+      <div><p class="how">The road Aaron took</p><ol class="road bendy">
+        <li><b>2008</b><span>Finished school. University was not the next step.</span></li>
+        <li><b>2011</b><span>Certificate IV in Commercial Cookery, TAFE.</span></li>
+        <li><b>2015 to 2018</b><span>Head chef and corporate catering manager.</span></li>
+        <li><b>2019</b><span>Tertiary Preparation Certificate, TAFE.</span></li>
+        <li><b>2020</b><span>Started a Bachelor of Science at UNSW Sydney.</span></li>
+        <li class="end"><b>2025</b><span>Degree. Seventeen years after school.</span></li>
+        <li><b>2026</b><span>Master of Research (Inclusive Education). In progress.</span></li>
+        <li><b>2027</b><span>PhD, planned to begin.</span></li>
+      </ol></div>
     </div>
+    <p class="aside">Both roads are real. Neither one is the wrong one.</p>
   </div>
-</section>
-
-<section class="soft" id="tyler" aria-labelledby="tyler-h">
-  <div class="wrap">
-    <p class="num">08</p>
-    <h2 id="tyler-h">Who we are: we have lived it, and we have worked in it.</h2>
-    <p>Two people, two roads. Aaron knows the student side and the university road. Tyler knows the staff side and the TAFE road. You get both.</p>
-    <div class="who">
-      <div class="keep">
-        <h3>Aaron Saint-James</h3>
-        <p><strong>Lived.</strong> Autistic, dyslexic and ADHD, with chronic health conditions. First in my family to go to university, from a lower-income home, by way of TAFE and twelve years of work. I have been the student this service is for.</p>
-        <p><strong>Professional.</strong></p>
-        <ul>
-          <li>Six years at UNSW as a student leader, research officer, lived-experience researcher, neuroinclusive project officer and consultant, and tutor.</li>
-          <li>Co-founder of Diversified. Master of Research candidate in inclusive education.</li>
-          <li>ADCET Accessibility in Action Award: Individual (2026), and with the Diversified team (2023).</li>
-          <li>Student Voice Changemaker Award, Student Voice Australasia (2026).</li>
-          <li>ADCET Expert Advisory Committee. Higher Education Neurodiversity Network committee.</li>
-        </ul>
-      </div>
-      <div class="keep">
-        <h3>Dr Tyler Payne</h3>
-        <p><strong>Professional.</strong></p>
-        <ul>
-          <li>Academic, educator and researcher across vocational and higher education. PhD, RMIT University (2022).</li>
-          <li>Former course convenor. Has taught mature-aged learners in vocational education.</li>
-          <li>ISS Institute and Victorian Skills Authority Fellow: report published 2025.</li>
-          <li>Researcher in digital inclusion, neurodiversity and ethical AI policy.</li>
-          <li>Author of the NEURO Framework. <a href="https://doi.org/10.6084/m9.figshare.34704225">doi.org/10.6084/m9.figshare.34704225</a></li>
-        </ul>
-      </div>
-    </div>
+  <div class="pair">
+    <div><h3>This is</h3><ul><li>Education and transition advice, built from public information.</li><li>For the student. A parent or carer consents for anyone under 18.</li></ul></div>
+    <div><h3>This is not</h3><ul><li>A promise of an offer, an entry score or a grade.</li><li>Psychology, diagnosis, therapy, legal or financial advice.</li><li>A replacement for your school careers adviser or the admissions centre.</li></ul></div>
   </div>
-</section>
+</div></section>
 
-<section class="contact" id="register" aria-labelledby="register-h">
-  <div class="wrap">
-    <p class="eyebrow">Opening soon</p>
-    <h2 id="register-h">Register your interest.</h2>
-    <p>Four quick answers, then one email. You will get the next step in writing before you commit to anything. If cost is the barrier, say so.</p>
-    <p><b>Your child's future and happiness matter more than any price.</b> Let us work on the next step together.</p>
-    <form id="eoi" class="eoi" novalidate>
+<section id="questions" aria-labelledby="questions-h"><div class="wrap">
+  <h2 id="questions-h">Common questions from parents and carers.</h2>
+  <p class="lead">Tap a question to open the answer.</p>
+  <div class="qas"><details class="qa"><summary><h3>Who is What's Next for?</h3></summary><p>Neurodivergent students finishing Year 12, and their parents and carers, anywhere in Australia. That includes students who are autistic, dyslexic or have ADHD, and students heading to university, TAFE or another road.</p></details><details class="qa"><summary><h3>What does it cost?</h3></summary><p>A group session is A$49 a seat. A one-to-one session is A$180. A degree fit report is A$350 and includes one session. Nothing is charged until you agree in writing. If money is tight, tell us.</p></details><details class="qa"><summary><h3>What happens after I register?</h3></summary><p>You send one email. We reply in writing with the next step and the cost. Nothing is booked or charged until you agree in writing.</p></details><details class="qa"><summary><h3>Does my teen have to talk or be on camera?</h3></summary><p>No. The camera is optional, and they can type or talk. In a group they write their challenge down first, and it is read out without a name.</p></details><details class="qa"><summary><h3>Can you get my child into a course?</h3></summary><p>No. Nobody can promise an offer, an entry score or a grade, and we do not. We show how each course is assessed, how you get in and what support looks like, so the choice is an informed one.</p></details><details class="qa"><summary><h3>The ATAR was lower than we hoped. Are there other ways in?</h3></summary><p>An ATAR is one way in. For each course, we list every entry path the institution publishes, with a link to the source.</p></details><details class="qa"><summary><h3>Is this careers counselling, therapy or legal advice?</h3></summary><p>No. It is education and transition advice, built from public information. It is not psychology, diagnosis, therapy, legal or financial advice, and it does not replace your school careers adviser or the admissions centre.</p></details><details class="qa"><summary><h3>Who gives consent if my child is under 18?</h3></summary><p>A parent or carer does. For anyone under 18, the parent or carer registers, agrees in writing and sends us the course outlines. If a student under 18 emails us first, we ask for a parent or carer, and nothing starts until they email to say they agree. Please do not send medical reports or diagnosis details.</p></details></div>
+</div></section>
+
+<section class="contact" id="register" aria-labelledby="register-h"><div class="wrap">
+  <h2 id="register-h">Register your interest.</h2>
+  <p>Four quick answers, then one email. You get the next step in writing before you commit to anything.</p>
+  <form id="eoi" class="eoi" novalidate>
       <div class="row2">
         <div><label for="e-who">I am a</label><select id="e-who"><option>Parent or carer</option><option>Student aged 18 or over</option></select></div>
         <div><label for="e-year">The student is in</label><select id="e-year"><option>Year 12 this year</option><option>Year 11</option><option>Finished school earlier</option></select></div>
@@ -515,31 +521,27 @@
         <label class="tick"><input type="checkbox" value="One-to-one session (A$180)"> One-to-one session (A$180)</label>
         <label class="tick"><input type="checkbox" value="Degree fit report with a session (A$350)"> Degree fit report with a session (A$350)</label>
         <label class="tick"><input type="checkbox" value="Longer-term support"> Longer-term support</label>
+        <label class="tick"><input type="checkbox" value="I would use a degree mapper, planner and course scheduler tool (not built yet)"> A degree mapper, planner and course scheduler tool. It is not built yet: tick this if you would use it</label>
         <label class="tick"><input type="checkbox" value="Cost is a barrier for us: please tell me about a fair seat"> Cost is a barrier for us: tell me about a fair seat</label>
       </fieldset>
       <label for="e-help">One thing you would like help with <span class="opt">(optional)</span></label>
       <textarea id="e-help" rows="3"></textarea>
       <p class="small">Please do not include medical or diagnosis details.</p>
-      <button type="button" class="btn sun" id="e-gmail">Send with Gmail</button>
+      <button type="button" class="btn" id="e-gmail">Send with Gmail</button>
       <button type="button" class="btn line" id="e-send">Use my email app</button>
       <button type="button" class="btn line" id="e-copy">Copy my answers</button>
       <p id="e-msg" role="status" aria-live="polite"></p>
     </form>
-    <p class="small">Nothing is saved by this page. A button opens Gmail, or your own email app, with your answers written in, and you press send. Prefer a blank email? <a href="mailto:aaron@simplifii.com.au?subject=Year%2012%20transition%20advice%3A%20register%20interest&body=Hello%20Aaron%2C%0A%0AI%20am%20a%3A%20(parent%20or%20carer%20%2F%20student%20aged%2018%20or%20over)%0A%0AThe%20student%20is%20in%3A%20(Year%2012%20in%202026%20%2F%20Year%2011%20%2F%20other)%0A%0AState%20or%20territory%3A%0A%0AI%20am%20interested%20in%3A%20(degree%20fit%20report%20%2F%20one-to-one%20session%20%2F%20group%20session)%0A%0AOne%20thing%20we%20would%20like%20help%20with%3A%0A%0A(Please%20do%20not%20send%20medical%20reports%20or%20diagnosis%20details%20by%20email.)%0A">Use this link</a>.</p>
-    <p class="small">Under 18? Please ask a parent or carer to send the email. Please do not send medical reports or diagnosis details. We only need the few lines above.</p>
-    <p class="small">What happens to your email: it is used only to reply to you. It is not shared or added to a mailing list. Ask at any time and it is deleted.</p>
-  </div>
-</section>
-
+  <p class="small">Nothing is saved by this page. A button opens Gmail, or your own email app, with your answers written in, and you press send. Or email <a href="mailto:aaron@simplifii.com.au">aaron@simplifii.com.au</a>.</p>
+  <p class="small">Under 18? Please ask a parent or carer to send the email. If you email us yourself, we will ask for a parent or carer before anything starts. Please do not send medical reports or diagnosis details.</p>
+  <p class="small">Your email is used only to reply to you. It is not shared or added to a mailing list. Ask at any time and it is deleted.</p>
+</div></section>
 </main>
-
-<footer>
-  <div class="wrap">
-    <p>Simplifii Pty Ltd, ABN 52 696 711 887. General education information only. Dates and rules are set by the admissions centres and can change: always check the linked source.</p>
-    <p>We acknowledge the Traditional Custodians of the lands on which we live and work, and pay respect to Elders past and present.</p>
-  </div>
-</footer>
-
+<footer><div class="wrap">
+  <p>Simplifii Pty Ltd, ABN 52 696 711 887. General education information only. Dates and rules are set by the admissions centres and institutions and can change: always check the linked source.</p>
+  <p>We acknowledge the Traditional Custodians of the lands on which we live and work, and pay respect to Elders past and present.</p>
+</div></footer>
+<div class="stick"><a class="btn" href="#register">Register your interest</a></div>
 <script>
 (function () {
   var KEY = 'transition-display';
@@ -618,5 +620,16 @@
   apply();
 })();
 </script>
-</body>
-</html>
+<script>
+(function(){var D={"uni": {"NSW": ["UAC course search", "https://uac.edu.au/course-search/"], "ACT": ["UAC course search", "https://uac.edu.au/course-search/"], "Victoria": ["VTAC", "https://vtac.edu.au/"], "Queensland": ["QTAC", "https://www.qtac.edu.au/"], "South Australia": ["SATAC", "https://www.satac.edu.au/"], "Northern Territory": ["SATAC", "https://www.satac.edu.au/"], "Western Australia": ["TISC", "https://www.tisc.edu.au/"], "Tasmania": null}, "tafe": {"NSW": ["TAFE NSW", "https://www.tafensw.edu.au/"], "ACT": null, "Victoria": ["TAFE Victoria", "https://www.vic.gov.au/tafe"], "Queensland": ["TAFE Queensland", "https://tafeqld.edu.au/"], "South Australia": ["TAFE SA", "https://www.tafesa.edu.au/"], "Northern Territory": null, "Western Australia": null, "Tasmania": null}};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
+var st=document.getElementById('f-st'),ty=document.getElementById('f-ty'),out=document.getElementById('f-out');
+if(!st||!ty||!out){console.warn('[finder] boxes not found');return}
+function go(){out.textContent='';if(!st.value||!ty.value){out.appendChild(el('p','','Choose both boxes to see where to look.'));return}
+var r=D[ty.value][st.value];
+if(!r){out.appendChild(el('p','','We have not checked the official link for this one yet, so we are not showing a guess. Email us and we will send it.'));return}
+out.appendChild(el('p','k','Go to'));var p=el('p'),l=el('a','btn',r[0]);l.href=r[1];l.rel='noopener';p.appendChild(l);out.appendChild(p);
+out.appendChild(el('p','k','Then look for'));out.appendChild(el('p','',ty.value==='uni'?'The course page, then the handbook and the outline for each first-year subject. Use the checklist on each one.':'The course page, then the units, how each is assessed, and any work placement. Use the checklist on each one.'))}
+st.addEventListener('change',go);ty.addEventListener('change',go)})();
+</script>
+</body></html>
