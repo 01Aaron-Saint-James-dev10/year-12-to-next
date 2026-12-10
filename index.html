@@ -127,6 +127,21 @@
     section { padding:4rem 0; }
   }
 
+  /* expression of interest form */
+  .eoi { max-width:46rem; margin:0 0 1.5rem; }
+  .eoi label, .eoi legend { display:block; font-weight:700; margin:1rem 0 .3rem; color:var(--paper); padding:0; }
+  .eoi .opt { font-weight:400; }
+  .eoi select, .eoi textarea { width:100%; font:inherit; min-height:48px; padding:.6rem .7rem; border:2px solid var(--paper); border-radius:4px; background:var(--paper); color:var(--ink); }
+  .eoi select:focus-visible, .eoi textarea:focus-visible, .eoi input:focus-visible { outline:4px solid var(--sun); outline-offset:3px; }
+  .eoi .row2 { display:grid; gap:0 1.2rem; grid-template-columns:repeat(auto-fit,minmax(13rem,1fr)); }
+  .eoi fieldset { border:0; margin:0; padding:0; }
+  .eoi .tick { display:flex; align-items:center; gap:.7rem; font-weight:400; margin:.1rem 0; min-height:44px; }
+  .eoi .tick input { width:1.5rem; height:1.5rem; accent-color:var(--sun); flex:none; }
+  .eoi button { font:inherit; font-weight:700; cursor:pointer; border:0; }
+  .eoi button.line { background:transparent; border:2px solid var(--paper); }
+  #e-msg { font-weight:700; color:var(--sun); min-height:1.7em; margin:.4rem 0 0; }
+  .contact a { color:var(--paper); text-decoration-color:var(--sun); text-decoration-thickness:3px; text-underline-offset:4px; }
+
   /* display panel */
   .display { position:relative; }
   .display summary { list-style:none; cursor:pointer; display:inline-flex; align-items:center; min-height:44px; padding:0 .9rem; border:2px solid var(--paper); border-radius:4px; font-weight:700; }
@@ -445,9 +460,29 @@
   <div class="wrap">
     <p class="eyebrow">Opening soon</p>
     <h2 id="register-h">Register your interest.</h2>
-    <p>Send one email. Say which of the three ways interests you and what year the student is in. You will get the next step in writing before you commit to anything. If cost is the barrier, say so.</p>
+    <p>Four quick answers, then one email. You will get the next step in writing before you commit to anything. If cost is the barrier, say so.</p>
     <p><b>Your child's future and happiness matter more than any price.</b> Let us work on the next step together.</p>
-    <a class="btn sun" href="mailto:aaron@simplifii.com.au?subject=Year%2012%20transition%20advice%3A%20register%20interest&body=Hello%20Aaron%2C%0A%0AI%20am%20a%3A%20(parent%20or%20carer%20%2F%20student%20aged%2018%20or%20over)%0A%0AThe%20student%20is%20in%3A%20(Year%2012%20in%202026%20%2F%20Year%2011%20%2F%20other)%0A%0AState%20or%20territory%3A%0A%0AI%20am%20interested%20in%3A%20(degree%20fit%20report%20%2F%20one-to-one%20session%20%2F%20group%20session)%0A%0AOne%20thing%20we%20would%20like%20help%20with%3A%0A%0A(Please%20do%20not%20send%20medical%20reports%20or%20diagnosis%20details%20by%20email.)%0A">Email to register interest</a>
+    <form id="eoi" class="eoi" novalidate>
+      <div class="row2">
+        <div><label for="e-who">I am a</label><select id="e-who"><option>Parent or carer</option><option>Student aged 18 or over</option></select></div>
+        <div><label for="e-year">The student is in</label><select id="e-year"><option>Year 12 this year</option><option>Year 11</option><option>Finished school earlier</option></select></div>
+        <div><label for="e-state">State or territory</label><select id="e-state"><option>NSW</option><option>ACT</option><option>VIC</option><option>QLD</option><option>SA</option><option>WA</option><option>TAS</option><option>NT</option></select></div>
+      </div>
+      <fieldset><legend>I am interested in (tick any)</legend>
+        <label class="tick"><input type="checkbox" value="Group session (A$49)"> Group session (A$49)</label>
+        <label class="tick"><input type="checkbox" value="One-to-one session (A$180)"> One-to-one session (A$180)</label>
+        <label class="tick"><input type="checkbox" value="Degree fit report with a session (A$350)"> Degree fit report with a session (A$350)</label>
+        <label class="tick"><input type="checkbox" value="Longer-term support"> Longer-term support</label>
+        <label class="tick"><input type="checkbox" value="Cost is a barrier for us: please tell me about a fair seat"> Cost is a barrier for us: tell me about a fair seat</label>
+      </fieldset>
+      <label for="e-help">One thing you would like help with <span class="opt">(optional)</span></label>
+      <textarea id="e-help" rows="3"></textarea>
+      <p class="small">Please do not include medical or diagnosis details.</p>
+      <button type="button" class="btn sun" id="e-send">Email my interest</button>
+      <button type="button" class="btn line" id="e-copy">Copy my answers</button>
+      <p id="e-msg" role="status" aria-live="polite"></p>
+    </form>
+    <p class="small">Nothing is saved by this page. The button opens your own email app with your answers written in, and you press send. Prefer a blank email? <a href="mailto:aaron@simplifii.com.au?subject=Year%2012%20transition%20advice%3A%20register%20interest&body=Hello%20Aaron%2C%0A%0AI%20am%20a%3A%20(parent%20or%20carer%20%2F%20student%20aged%2018%20or%20over)%0A%0AThe%20student%20is%20in%3A%20(Year%2012%20in%202026%20%2F%20Year%2011%20%2F%20other)%0A%0AState%20or%20territory%3A%0A%0AI%20am%20interested%20in%3A%20(degree%20fit%20report%20%2F%20one-to-one%20session%20%2F%20group%20session)%0A%0AOne%20thing%20we%20would%20like%20help%20with%3A%0A%0A(Please%20do%20not%20send%20medical%20reports%20or%20diagnosis%20details%20by%20email.)%0A">Use this link</a>.</p>
     <p class="small">Under 18? Please ask a parent or carer to send the email. Please do not send medical reports or diagnosis details. We only need the few lines above.</p>
     <p class="small">What happens to your email: it is used only to reply to you. It is not shared or added to a mailing list. Ask at any time and it is deleted.</p>
   </div>
@@ -501,6 +536,31 @@
   });
   navList.addEventListener('click', function (e) {
     if (e.target.closest('a')) { navList.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); }
+  });
+  var eMsg = document.getElementById('e-msg');
+  function eoiText() {
+    var L = ["Hello Aaron,", "", "I would like to register interest in What's Next.", ""];
+    L.push('I am a: ' + document.getElementById('e-who').value);
+    L.push('The student is in: ' + document.getElementById('e-year').value);
+    L.push('State or territory: ' + document.getElementById('e-state').value);
+    var picks = [];
+    document.querySelectorAll('#eoi input[type=checkbox]:checked').forEach(function (c) { picks.push('- ' + c.value); });
+    L.push('', 'Interested in:'); L.push(picks.length ? picks.join('\n') : '- Not sure yet');
+    var h = document.getElementById('e-help').value.trim();
+    if (h) { L.push('', 'One thing we would like help with:', h); }
+    return L.join('\n');
+  }
+  document.getElementById('e-send').addEventListener('click', function () {
+    window.location.href = 'mailto:aaron@simplifii.com.au?subject=' + encodeURIComponent("What's Next: register interest") + '&body=' + encodeURIComponent(eoiText());
+    eMsg.textContent = 'Your email app should open with your answers. Press send there. If nothing opened, use Copy my answers.';
+  });
+  document.getElementById('e-copy').addEventListener('click', function () {
+    navigator.clipboard.writeText(eoiText()).then(function () {
+      eMsg.textContent = 'Copied. Paste it into an email to aaron@simplifii.com.au.';
+    }).catch(function (err) {
+      console.warn('[eoi] copy failed', err);
+      eMsg.textContent = 'Copy did not work on this device. Please email aaron@simplifii.com.au.';
+    });
   });
   var box = document.getElementById('display');
   document.addEventListener('keydown', function (e) {
