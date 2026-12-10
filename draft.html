@@ -214,6 +214,41 @@ footer{background:var(--deep);color:var(--deep-t);font-size:1rem;padding:1.6rem 
 footer p{margin:.3rem 0;max-width:80ch}
 .stick{display:none}
 @media (max-width:760px){.stick{display:block;position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--bg);border-top:1px solid var(--line);padding:.6rem 1rem}.stick .btn{width:100%}body{padding-bottom:5rem}}
+
+/* visual pass */
+:root{--ta-bg:#fff1b8;--ta:#5c4a00;--tb-bg:#ffdcec;--tb:#7a1247;--tc-bg:#eadcff;--tc:#4a1f8a;--td-bg:#dbe7ff;--td:#143a8a}
+html[data-theme="night"]{--ta-bg:#3a3212;--ta:#ffd84d;--tb-bg:#3d1a2f;--tb:#ff9ccb;--tc-bg:#2f1d42;--tc:#cda8ff;--td-bg:#16294f;--td:#a9c0ff}
+.vcards{display:grid;gap:1rem}
+.vcards.three3{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:1.5rem}
+.vc{display:flex;gap:1rem;background:var(--band);border-radius:16px;padding:1.3rem 1.4rem}
+.tint .vc{background:var(--card)}
+.vc.col{flex-direction:column;gap:.8rem}
+.vc h3{font-size:1.2rem;margin-bottom:.3rem}.vc p{margin:0;color:var(--soft)}
+.v0 .lt{background:var(--ta-bg);color:var(--ta)}.v1 .lt{background:var(--tb-bg);color:var(--tb)}.v2 .lt{background:var(--tc-bg);color:var(--tc)}.v3 .lt{background:var(--td-bg);color:var(--td)}
+#checks .folds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem 1rem;max-width:none;border-top:0;counter-reset:ck}
+#checks .folds li{counter-increment:ck;position:relative;background:var(--card);border:0;border-radius:16px;padding:.25rem 1.2rem .25rem 4.4rem}
+#checks .folds li::before{content:counter(ck);position:absolute;left:1rem;top:.75rem;width:2.6rem;height:2.6rem;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.25rem;background:var(--ta-bg);color:var(--ta)}
+#checks .folds li:nth-child(4n+2)::before{background:var(--tb-bg);color:var(--tb)}#checks .folds li:nth-child(4n+3)::before{background:var(--tc-bg);color:var(--tc)}#checks .folds li:nth-child(4n)::before{background:var(--td-bg);color:var(--td)}
+.ways{border-top:0;gap:1rem}
+.way,.way+.way{background:var(--band);border:0;border-radius:16px;padding:1.6rem}
+.way:nth-child(1){border-top:8px solid var(--ta-bg)}.way:nth-child(2){border-top:8px solid var(--tb-bg)}.way:nth-child(3){border-top:8px solid var(--tc-bg)}
+.way .keep{background:var(--card);border-left:5px solid var(--hl);border-radius:0 10px 10px 0;padding:.7rem .9rem;font-weight:600}
+.way .btn{margin-top:auto}
+.steps{gap:1rem}
+.steps li{border-top:0;background:var(--card);border-radius:16px;padding:1.3rem}
+.steps li::before{width:3rem;height:3rem;border-radius:14px;display:flex;align-items:center;justify-content:center;font-family:var(--sans);font-size:1.5rem;background:var(--ta-bg);color:var(--ta);margin-bottom:.8rem}
+.steps li:nth-child(2)::before{background:var(--tb-bg);color:var(--tb)}.steps li:nth-child(3)::before{background:var(--tc-bg);color:var(--tc)}.steps li:nth-child(4)::before{background:var(--td-bg);color:var(--td)}
+.qas{border-top:0;gap:.8rem 1rem;align-items:start}
+details.qa{background:var(--band);border:2px solid transparent;border-radius:16px;padding:0;border-bottom:2px solid transparent}
+details.qa[open]{border-color:var(--pen)}
+details.qa summary{list-style:none;cursor:pointer;padding:1.1rem 3rem 1.1rem 1.3rem;position:relative;min-height:52px}
+details.qa summary::-webkit-details-marker{display:none}
+details.qa summary::after{content:"";position:absolute;right:1.3rem;top:1.45rem;width:.6rem;height:.6rem;border-right:3px solid var(--pen);border-bottom:3px solid var(--pen);transform:rotate(45deg)}
+details.qa[open] summary::after{transform:rotate(-135deg);top:1.7rem}
+details.qa h3{margin:0;font-size:1.15rem}
+details.qa p{padding:0 1.3rem 1.2rem;margin:0}
+.money{background:var(--band);border-left:6px solid var(--hl);border-radius:0 14px 14px 0;padding:1rem 1.3rem}
+@media (max-width:900px){.vcards.three3,#checks .folds{grid-template-columns:1fr}}
 </style>
 <meta property="og:type" content="website">
 <meta property="og:title" content="What&#x27;s Next: Year 12 to university or TAFE, for neurodivergent students and families">
@@ -282,11 +317,7 @@ footer p{margin:.3rem 0;max-width:80ch}
 <section class="tint" id="parents" aria-labelledby="parents-h"><div class="wrap">
   <h2 id="parents-h">For parents and carers.</h2>
   <p class="lead">You are probably the one reading this first. Here is what you are paying for, and what stays in your teen's hands.</p>
-  <dl class="three">
-    <div><dt>What you get</dt><dd>A written plan in plain words, with a link to the source for every fact. You can read it together, in your own time.</dd></div>
-    <div><dt>What it costs</dt><dd>From A$49. Nothing is charged until you agree in writing, and you see the cost before you commit.</dd></div>
-    <div><dt>What your teen keeps</dt><dd>The choice of how to take part: writing, call or group, camera on or off. The decision about what comes next is always theirs.</dd></div>
-  </dl>
+  <div class="vcards three3"><div class="vc col v0"><span class="lt" aria-hidden="true">✓</span><div><h3>What you get</h3><p>A written plan in plain words, with a link to the source for every fact. You can read it together, in your own time.</p></div></div><div class="vc col v1"><span class="lt" aria-hidden="true">$</span><div><h3>What it costs</h3><p>From A$49. Nothing is charged until you agree in writing, and you see the cost before you commit.</p></div></div><div class="vc col v2"><span class="lt" aria-hidden="true">★</span><div><h3>What your teen keeps</h3><p>The choice of how to take part: writing, call or group, camera on or off. The decision about what comes next is always theirs.</p></div></div></div>
   <p class="aside">Under 18? You register, agree in writing and send us the course outlines. <a class="link" href="#questions">Read the common questions</a></p>
 </div></section>
 
@@ -295,12 +326,7 @@ footer p{margin:.3rem 0;max-width:80ch}
     <h2 id="stand-h">What we stand for.</h2>
     <p class="lead" style="margin:0">Tertiary study runs on rules that nobody teaches. Students who already fit pick them up. Everyone else pays for not knowing. We write them down.</p>
   </div>
-  <dl>
-    <dt>Make the hidden rules visible</dt><dd>The unspoken expectations of university and TAFE, in plain words, with a link to where each one is published.</dd>
-    <dt>Carry some of the load</dt><dd>Planning, sequencing and remembering are real work. We keep the dates, the steps and what comes first in writing, so you hold less in your head.</dd>
-    <dt>Guide the change</dt><dd>After school, the student organises what the school used to. We walk that shift with you, one step at a time.</dd>
-    <dt>Know where you stand</dt><dd>What you can ask for, and who to contact when it is not working. General information, not legal advice.</dd>
-  </dl>
+  <div class="vcards"><div class="vc v0"><span class="lt" aria-hidden="true">M</span><div><h3>Make the hidden rules visible</h3><p>The unspoken expectations of university and TAFE, in plain words, with a link to where each one is published.</p></div></div><div class="vc v1"><span class="lt" aria-hidden="true">C</span><div><h3>Carry some of the load</h3><p>Planning, sequencing and remembering are real work. We keep the dates, the steps and what comes first in writing, so you hold less in your head.</p></div></div><div class="vc v2"><span class="lt" aria-hidden="true">G</span><div><h3>Guide the change</h3><p>After school, the student organises what the school used to. We walk that shift with you, one step at a time.</p></div></div><div class="vc v3"><span class="lt" aria-hidden="true">K</span><div><h3>Know where you stand</h3><p>What you can ask for, and who to contact when it is not working. General information, not legal advice.</p></div></div></div>
 </div></section>
 
 <section class="tint" id="checks" aria-labelledby="checks-h"><div class="wrap">
@@ -447,7 +473,8 @@ footer p{margin:.3rem 0;max-width:80ch}
 
 <section id="questions" aria-labelledby="questions-h"><div class="wrap">
   <h2 id="questions-h">Common questions from parents and carers.</h2>
-  <div class="qas"><div class="qa"><h3>Who is What's Next for?</h3><p>Neurodivergent students finishing Year 12, and their parents and carers, anywhere in Australia. That includes students who are autistic, dyslexic or have ADHD, and students heading to university, TAFE or another road.</p></div><div class="qa"><h3>What does it cost?</h3><p>A group session is A$49 a seat. A one-to-one session is A$180. A degree fit report is A$350 and includes one session. Nothing is charged until you agree in writing. If money is tight, tell us.</p></div><div class="qa"><h3>What happens after I register?</h3><p>You send one email. We reply in writing with the next step and the cost. Nothing is booked or charged until you agree in writing.</p></div><div class="qa"><h3>Does my teen have to talk or be on camera?</h3><p>No. The camera is optional, and they can type or talk. In a group they write their challenge down first, and it is read out without a name.</p></div><div class="qa"><h3>Can you get my child into a course?</h3><p>No. Nobody can promise an offer, an entry score or a grade, and we do not. We show how each course is assessed, how you get in and what support looks like, so the choice is an informed one.</p></div><div class="qa"><h3>The ATAR was lower than we hoped. Are there other ways in?</h3><p>An ATAR is one way in. For each course, we list every entry path the institution publishes, with a link to the source.</p></div><div class="qa"><h3>Is this careers counselling, therapy or legal advice?</h3><p>No. It is education and transition advice, built from public information. It is not psychology, diagnosis, therapy, legal or financial advice, and it does not replace your school careers adviser or the admissions centre.</p></div><div class="qa"><h3>Who gives consent if my child is under 18?</h3><p>A parent or carer does. For anyone under 18, the parent or carer registers, agrees in writing and sends us the course outlines. If a student under 18 emails us first, we ask for a parent or carer, and nothing starts until they email to say they agree. Please do not send medical reports or diagnosis details.</p></div></div>
+  <p class="lead">Tap a question to open the answer.</p>
+  <div class="qas"><details class="qa"><summary><h3>Who is What's Next for?</h3></summary><p>Neurodivergent students finishing Year 12, and their parents and carers, anywhere in Australia. That includes students who are autistic, dyslexic or have ADHD, and students heading to university, TAFE or another road.</p></details><details class="qa"><summary><h3>What does it cost?</h3></summary><p>A group session is A$49 a seat. A one-to-one session is A$180. A degree fit report is A$350 and includes one session. Nothing is charged until you agree in writing. If money is tight, tell us.</p></details><details class="qa"><summary><h3>What happens after I register?</h3></summary><p>You send one email. We reply in writing with the next step and the cost. Nothing is booked or charged until you agree in writing.</p></details><details class="qa"><summary><h3>Does my teen have to talk or be on camera?</h3></summary><p>No. The camera is optional, and they can type or talk. In a group they write their challenge down first, and it is read out without a name.</p></details><details class="qa"><summary><h3>Can you get my child into a course?</h3></summary><p>No. Nobody can promise an offer, an entry score or a grade, and we do not. We show how each course is assessed, how you get in and what support looks like, so the choice is an informed one.</p></details><details class="qa"><summary><h3>The ATAR was lower than we hoped. Are there other ways in?</h3></summary><p>An ATAR is one way in. For each course, we list every entry path the institution publishes, with a link to the source.</p></details><details class="qa"><summary><h3>Is this careers counselling, therapy or legal advice?</h3></summary><p>No. It is education and transition advice, built from public information. It is not psychology, diagnosis, therapy, legal or financial advice, and it does not replace your school careers adviser or the admissions centre.</p></details><details class="qa"><summary><h3>Who gives consent if my child is under 18?</h3></summary><p>A parent or carer does. For anyone under 18, the parent or carer registers, agrees in writing and sends us the course outlines. If a student under 18 emails us first, we ask for a parent or carer, and nothing starts until they email to say they agree. Please do not send medical reports or diagnosis details.</p></details></div>
 </div></section>
 
 <section class="contact" id="register" aria-labelledby="register-h"><div class="wrap">
