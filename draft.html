@@ -249,6 +249,15 @@ details.qa h3{margin:0;font-size:1.15rem}
 details.qa p{padding:0 1.3rem 1.2rem;margin:0}
 .money{background:var(--band);border-left:6px solid var(--hl);border-radius:0 14px 14px 0;padding:1rem 1.3rem}
 @media (max-width:900px){.vcards.three3,#checks .folds{grid-template-columns:1fr}}
+
+.finder{background:var(--band);border-radius:16px;padding:1.6rem;max-width:52rem}
+.frow{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem}
+.finder label{display:block;font-weight:700;margin-bottom:.3rem}
+.finder select{width:100%;font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:999px;padding:.6rem 1.1rem;min-height:52px}
+.fout{background:var(--card);border-radius:14px;padding:1.2rem 1.4rem;margin:1.2rem 0 1rem;border-left:6px solid var(--hl)}
+.fout p{margin:0 0 .6rem}.fout p:last-child{margin:0}
+.fout .k{font-size:.95rem;font-weight:700;color:var(--soft);margin:0 0 .1rem}
+.finder .aside{margin:0}
 </style>
 <meta property="og:type" content="website">
 <meta property="og:title" content="What&#x27;s Next: Year 12 to university or TAFE, for neurodivergent students and families">
@@ -393,6 +402,19 @@ details.qa p{padding:0 1.3rem 1.2rem;margin:0}
     <div><h3>Getting through UAC (NSW and ACT)</h3><ul class="folds"><li><details><summary>Your preferences</summary><p>You can list up to five courses. Put them in the order you most want to study them. UAC says your chance is not decreased because a course is lower on your list. <a class="link" href="https://www.uac.edu.au/future-applicants/how-to-apply-for-uni/selecting-your-course-preferences">UAC: selecting your preferences</a></p></details></li><li><details><summary>The dates still ahead</summary><p>ATARs are released on Wednesday 16 December 2026. December Round 2 offers are released on 23 December, with more rounds in January and February. The deadline to change preferences sits a few days before each round. <a class="link" href="https://www.uac.edu.au/key-dates">UAC key dates</a></p></details></li><li><details><summary>The Educational Access Scheme</summary><p>For long-term disadvantage, with a health and disability category. UAC says it does not change your ATAR or guarantee an offer. Documents are needed well before each offer round, so check the dates early. <a class="link" href="https://www.uac.edu.au/future-applicants/scholarships-and-schemes/educational-access-schemes">UAC: Educational Access Schemes</a></p></details></li><li><details><summary>Telling UAC about a disability</summary><p>UAC says any information you give will not affect your application, and is seen only by disability services staff. <a class="link" href="https://uac.edu.au/current-applicants/if-you-have-a-disability">UAC: if you have a disability</a></p></details></li><li><details><summary>When an offer arrives</summary><p>You accept it with the institution, not with UAC. UAC says accepting an offer does not stop you from receiving another offer in a later round. <a class="link" href="https://www.uac.edu.au/current-applicants/undergraduate-applications-and-offers">UAC: applications and offers</a></p></details></li></ul><p class="aside" style="margin-top:1rem">In another state? The other admissions centres are under <a class="link" href="#free">Free help</a>.</p></div>
   </div>
   <p class="aside">Checked against these pages on 10 December 2026. Rules and dates change: the linked page is always the authority.</p>
+</div></section>
+
+<section id="finder" aria-labelledby="finder-h"><div class="wrap">
+  <h2 id="finder-h">Find your course, in the official place.</h2>
+  <p class="lead">Pick your state and the kind of study. We send you to the official site, and tell you what to look for there.</p>
+  <div class="finder">
+    <div class="frow">
+      <div><label for="f-st">Your state or territory</label><select id="f-st"><option value="">Choose one</option><option>NSW</option><option>ACT</option><option>Victoria</option><option>Queensland</option><option>South Australia</option><option>Northern Territory</option><option>Western Australia</option><option>Tasmania</option></select></div>
+      <div><label for="f-ty">Kind of study</label><select id="f-ty"><option value="">Choose one</option><option value="uni">University</option><option value="tafe">TAFE</option></select></div>
+    </div>
+    <div class="fout" id="f-out" role="status" aria-live="polite"><p>Choose both boxes to see where to look.</p></div>
+    <p class="aside">We do not hold course lists. The official site is always the authority.</p>
+  </div>
 </div></section>
 
 <section id="free" aria-labelledby="free-h"><div class="wrap">
@@ -589,5 +611,17 @@ details.qa p{padding:0 1.3rem 1.2rem;margin:0}
   });
   apply();
 })();
+</script>
+<script>
+(function(){var D={"uni": {"NSW": ["UAC course search", "https://uac.edu.au/course-search/"], "ACT": ["UAC course search", "https://uac.edu.au/course-search/"], "Victoria": ["VTAC", "https://vtac.edu.au/"], "Queensland": ["QTAC", "https://www.qtac.edu.au/"], "South Australia": ["SATAC", "https://www.satac.edu.au/"], "Northern Territory": ["SATAC", "https://www.satac.edu.au/"], "Western Australia": ["TISC", "https://www.tisc.edu.au/"], "Tasmania": null}, "tafe": {"NSW": ["TAFE NSW", "https://www.tafensw.edu.au/"], "ACT": null, "Victoria": ["TAFE Victoria", "https://www.vic.gov.au/tafe"], "Queensland": ["TAFE Queensland", "https://tafeqld.edu.au/"], "South Australia": ["TAFE SA", "https://www.tafesa.edu.au/"], "Northern Territory": null, "Western Australia": null, "Tasmania": null}};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
+var st=document.getElementById('f-st'),ty=document.getElementById('f-ty'),out=document.getElementById('f-out');
+if(!st||!ty||!out){console.warn('[finder] boxes not found');return}
+function go(){out.textContent='';if(!st.value||!ty.value){out.appendChild(el('p','','Choose both boxes to see where to look.'));return}
+var r=D[ty.value][st.value];
+if(!r){out.appendChild(el('p','','We have not checked the official link for this one yet, so we are not showing a guess. Email us and we will send it.'));return}
+out.appendChild(el('p','k','Go to'));var p=el('p'),l=el('a','btn',r[0]);l.href=r[1];l.rel='noopener';p.appendChild(l);out.appendChild(p);
+out.appendChild(el('p','k','Then look for'));out.appendChild(el('p','',ty.value==='uni'?'The course page, then the handbook and the outline for each first-year subject. Use the checklist on each one.':'The course page, then the units, how each is assessed, and any work placement. Use the checklist on each one.'))}
+st.addEventListener('change',go);ty.addEventListener('change',go)})();
 </script>
 </body></html>
