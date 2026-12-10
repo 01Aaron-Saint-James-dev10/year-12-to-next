@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="en-AU"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1"><title>What's Next: three finder options</title><style>
+:root{--ink:#14213d;--soft:#44506a;--pen:#1f4fd8;--hl:#ffe14d;--line:#d5dbe3;--band:#eef2f6;--serif:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:1.125rem;line-height:1.7;color:var(--ink);background:#fff}
+.bar{background:var(--hl);text-align:center;font-weight:700;padding:.45rem 1rem;font-size:1rem}
+.wrap{max-width:54rem;margin:0 auto;padding:2rem 1.4rem 5rem}h1,h2,h3{font-family:var(--serif);margin:0;letter-spacing:-.01em}h1{font-size:2.3rem;line-height:1.15;margin-bottom:.6rem}h2{font-size:1.7rem}h3{font-size:1.25rem}
+.opt{margin-top:3.5rem;border-top:3px solid var(--ink);padding-top:1.2rem}.opt>p{color:var(--soft);margin:.3rem 0 1.4rem;max-width:56ch}
+.fig{background:var(--band);border-radius:16px;padding:1.6rem}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem}
+label{display:block;font-weight:700;margin-bottom:.3rem}
+select,input[type=text]{width:100%;font:inherit;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:999px;padding:.6rem 1.1rem;min-height:52px}
+.out{background:#fff;border-radius:14px;padding:1.2rem 1.4rem;margin-top:1.2rem;border-left:6px solid var(--hl)}.out p{margin:0 0 .6rem}.out p:last-child{margin:0}
+.k{font-size:.95rem;font-weight:700;color:var(--soft);margin:0 0 .1rem!important}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:.5rem 1.4rem;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;text-decoration:none}
+.note{color:var(--soft);font-size:1rem;margin:1rem 0 0}
+.mock{opacity:.75}.mock select,.mock input,.drop{border-style:dashed}.drop{border:2px dashed var(--ink);border-radius:16px;padding:1.6rem;text-align:center;background:#fff;margin-top:1rem}
+.tag{display:inline-block;background:var(--ink);color:#fff;border-radius:999px;padding:.1rem .8rem;font-size:.95rem;font-weight:700;margin-bottom:.8rem}
+:focus-visible{outline:3px solid var(--pen);outline-offset:3px}
+</style></head><body><div class="bar">Three finder options. Draft for Aaron. Not public.</div><main class="wrap">
+<h1>Three ways to add a finder</h1><p>A and B work now: try them. C is a picture only.</p>
+
+<section class="opt" aria-labelledby="a-h"><h2 id="a-h">A. Find the official course search</h2><p>Pick your state and the kind of study. We send you to the official place, and tell you what to look for there.</p>
+<div class="fig"><div class="row"><div><label for="st">Your state or territory</label><select id="st"><option value="">Choose one</option><option>NSW and ACT</option><option>Victoria</option><option>Queensland</option><option>South Australia and NT</option><option>Western Australia</option><option>Tasmania</option></select></div><div><label for="ty">Kind of study</label><select id="ty"><option value="">Choose one</option><option value="uni">University</option><option value="tafe">TAFE</option></select></div></div>
+<div class="out" id="a-out" role="status" aria-live="polite"><p>Choose both boxes to see where to look.</p></div>
+<p class="note">We do not hold course lists. The official site is always the authority.</p></div></section>
+
+<section class="opt" aria-labelledby="b-h"><h2 id="b-h">B. Decode a course outline</h2><p>Pick a phrase you have seen in a course outline or handbook.</p>
+<div class="fig"><label for="tm">The phrase</label><select id="tm"><option value="">Choose one</option><option value="0">Hurdle requirement</option><option value="1">Census date</option><option value="2">Special consideration</option><option value="3">Extension</option><option value="4">Late penalty</option><option value="5">Reasonable adjustments</option><option value="6">Attendance requirement</option><option value="7">Peer assessment</option><option value="8">Full-time load</option><option value="9">Placement</option></select>
+<div class="out" id="b-out" role="status" aria-live="polite"><p>Choose a phrase to see what it means and what to ask.</p></div>
+<p class="note">General meanings only. Every institution words its rules differently, and we read the real ones with you.</p></div></section>
+
+<section class="opt" aria-labelledby="c-h"><h2 id="c-h">C. Search every course, or upload an outline</h2><p>This is the big version. It needs a server, a paid data source or AI, and privacy rules for under 18s.</p>
+<div class="fig mock"><span class="tag">Picture only: this does not work</span>
+<label for="cs">Search every course in Australia</label><input type="text" id="cs" disabled placeholder="for example: nursing, Brisbane">
+<div class="drop" aria-hidden="true"><strong>Drop a course outline here</strong><br>and get it back in plain words</div>
+<div class="out"><p class="k">What you would get (made-up example)</p><p>3 hurdle tasks found. 2 clash weeks. Census date found on page 4.</p></div></div></section>
+</main><script>
+(function(){var D={"uni": {"NSW and ACT": ["UAC course search", "https://uac.edu.au/course-search/"], "Victoria": ["VTAC", "https://vtac.edu.au/"], "Queensland": ["QTAC", "https://www.qtac.edu.au/"], "South Australia and NT": ["SATAC", "https://www.satac.edu.au/"], "Western Australia": ["TISC", "https://www.tisc.edu.au/"], "Tasmania": null}, "tafe": {"NSW and ACT": ["TAFE NSW", "https://www.tafensw.edu.au/"], "Victoria": ["TAFE Victoria", "https://www.vic.gov.au/tafe"], "Queensland": ["TAFE Queensland", "https://tafeqld.edu.au/"], "South Australia and NT": ["TAFE SA", "https://www.tafesa.edu.au/"], "Western Australia": null, "Tasmania": null}},T=[["Hurdle requirement", "A task you must pass to pass the subject, whatever your total mark.", "Which tasks are hurdles, and what happens if I miss one?"], ["Census date", "The last day to drop a subject before it costs money or goes on your record.", "What is the census date this term, and how do I withdraw?"], ["Special consideration", "A formal request for help when something outside your control affects a task or exam.", "What evidence is needed, and how soon must I apply?"], ["Extension", "Extra time on one task. It is usually a different process from special consideration.", "Who approves an extension, and how many days can I ask for?"], ["Late penalty", "Marks taken off for each day a task is late.", "How much is lost per day, and when is it worth nothing?"], ["Reasonable adjustments", "Changes to how you study or are assessed because of disability, set out in a plan.", "When can I register, and who sends my plan to teaching staff?"], ["Attendance requirement", "A minimum number of classes you must attend to pass.", "Which classes count, and what if I am unwell?"], ["Peer assessment", "Group members mark each other, and it can change your mark.", "How is it used, and what if the group breaks down?"], ["Full-time load", "The number of subjects that counts as full-time study.", "What is the smallest load that still counts as full-time for payments?"], ["Placement", "Supervised work in a real setting that is part of the course.", "How many hours, is it unpaid, and do my adjustments carry over?"]];
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
+var st=document.getElementById('st'),ty=document.getElementById('ty'),ao=document.getElementById('a-out');
+function a(){ao.textContent='';if(!st.value||!ty.value){ao.appendChild(el('p','','Choose both boxes to see where to look.'));return}
+var r=D[ty.value][st.value];
+if(!r){ao.appendChild(el('p','','We have not checked the official link for this one yet, so we are not showing a guess. Email us and we will send it.'));return}
+ao.appendChild(el('p','k','Go to'));var p=el('p'),l=el('a','btn',r[0]);l.href=r[1];l.rel='noopener';p.appendChild(l);ao.appendChild(p);
+ao.appendChild(el('p','k','Then look for'));ao.appendChild(el('p','',ty.value==='uni'?'The course page, then the handbook and the outline for each first-year subject. Use the checklist on each one.':'The course page, then the units, how each is assessed, and any work placement. Use the checklist on each one.'))}
+st.addEventListener('change',a);ty.addEventListener('change',a);
+var tm=document.getElementById('tm'),bo=document.getElementById('b-out');
+tm.addEventListener('change',function(){bo.textContent='';var r=T[tm.value];if(!r){bo.appendChild(el('p','','Choose a phrase to see what it means and what to ask.'));return}
+bo.appendChild(el('p','k','What it means'));bo.appendChild(el('p','',r[1]));bo.appendChild(el('p','k','What to ask'));var q=el('p','',r[2]);q.style.fontWeight='700';bo.appendChild(q)});
+})();</script></body></html>
