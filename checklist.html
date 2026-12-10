@@ -53,7 +53,7 @@ details[open] summary::after{transform:rotate(45deg)}
 .pill{display:inline-block;border:2px solid var(--line);border-radius:999px;padding:.1rem .8rem;font-weight:700;font-size:1rem}
 .foot{color:var(--soft);font-size:1rem;border-top:1px solid var(--line);padding-top:1.2rem}
 @media (max-width:520px){.body,summary{padding-left:0}}
-@media print{:root{--bg:#fff;--card:#fff;--ink:#000;--soft:#333;--line:#999;--a-bg:#eee;--a:#000;--b-bg:#eee;--b:#000;--c-bg:#eee;--c:#000;--ok-bg:#fff;--ok:#000}.prog,.row,summary{display:none}details>.body{display:block}details:not([open])>.body{display:block}.item{border:1px solid #999;break-inside:avoid}textarea{min-height:2.2rem}}
+@media print{:root{--bg:#fff;--card:#fff;--ink:#000;--soft:#333;--line:#999;--a-bg:#eee;--a:#000;--b-bg:#eee;--b:#000;--c-bg:#eee;--c:#000;--ok-bg:#fff;--ok:#000}.prog,.row,summary{display:none}.item{padding:.3rem .8rem}.tick{min-height:0}.body{padding:.1rem 0 .3rem 2.8rem}.body p{margin:0 0 .2rem}body{font-size:11pt;line-height:1.4}ul{gap:.35rem}.how,.tools .sub{display:none}.item{border:1px solid #999;break-inside:avoid}textarea{min-height:2.2rem}}
 </style></head><body><div class="wrap">
 <div class="tiles" aria-hidden="true"><span class="tile ta">1</span><span class="tile tb">2</span><span class="tile tc">3</span></div>
 <h1>What's Next checklist</h1>
@@ -113,6 +113,8 @@ document.getElementById('b-size').addEventListener('click',function(){st.size=st
 document.getElementById('b-look').addEventListener('click',function(){st.look=st.look==='light'?'':'light';save();paint()});
 document.getElementById('b-print').addEventListener('click',function(){window.print()});
 document.getElementById('b-clear').addEventListener('click',function(){if(window.confirm('Clear every tick and answer on this device?')){st={t:{},n:{},size:st.size,look:st.look};c.value='';document.querySelectorAll('textarea').forEach(function(t){t.value=''});save();paint()}});
+var was=[];window.addEventListener('beforeprint',function(){was=[];document.querySelectorAll('details').forEach(function(d){was.push(d.open);d.open=true})});
+window.addEventListener('afterprint',function(){document.querySelectorAll('details').forEach(function(d,i){d.open=!!was[i]})});
 paint();
 })();
 </script></body></html>
