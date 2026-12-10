@@ -1,12 +1,12 @@
 <!DOCTYPE html><html lang="en-AU"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What's Next checklist: 27 questions to ask before you choose a course</title>
 <style>
-:root{--bg:#17121f;--card:#211a2c;--ink:#efeaf5;--soft:#c3bad3;--line:#3a3148;--a-bg:#3a3212;--a:#ffd84d;--b-bg:#3d1a2f;--b:#ff9ccb;--c-bg:#2f1d42;--c:#cda8ff;--ok-bg:#17322f;--ok:#7fe0d4;--focus:#ffd84d}
-html[data-look="light"]{--bg:#fbfafc;--card:#ffffff;--ink:#1c1626;--soft:#4f465e;--line:#d9d3e3;--a-bg:#fff1b8;--a:#5c4a00;--b-bg:#ffdcec;--b:#7a1247;--c-bg:#eadcff;--c:#4a1f8a;--ok-bg:#d6f3ee;--ok:#0f4f48;--focus:#4a1f8a}
+:root{--bg:#ffffff;--card:#eef2f6;--ink:#14213d;--soft:#44506a;--line:#d5dbe3;--a-bg:#fff1b8;--a:#5c4a00;--b-bg:#ffdcec;--b:#7a1247;--c-bg:#eadcff;--c:#4a1f8a;--ok-bg:#e3f4ec;--ok:#14633f;--focus:#1f4fd8}
+html[data-look="light"]{--bg:#10151f;--card:#18202e;--ink:#f2f4f8;--soft:#c9d1df;--line:#3a4763;--a-bg:#3a3212;--a:#ffd84d;--b-bg:#3d1a2f;--b:#ff9ccb;--c-bg:#2f1d42;--c:#cda8ff;--ok-bg:#17322f;--ok:#7fe0d4;--focus:#a9c0ff}
 *{box-sizing:border-box}
 html[data-size="big"]{font-size:118%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:1.125rem;line-height:1.7}
-h1,h2{font-family:Lexend,"Atkinson Hyperlegible",system-ui,sans-serif;font-weight:700;margin:0;letter-spacing:-.01em}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:1.125rem;line-height:1.7}
+h1,h2{font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;font-weight:700;margin:0;letter-spacing:-.01em}
 .wrap{max-width:46rem;margin:0 auto;padding:2.2rem 1.4rem 5rem}
 :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
 .tiles{display:flex;gap:.5rem;margin-bottom:1rem}
@@ -21,7 +21,7 @@ h1{font-size:clamp(1.9rem,6vw,2.6rem);line-height:1.15;margin-bottom:.8rem}
 .tools label{font-weight:700;display:block;margin-bottom:.3rem}
 input[type=text],textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:.6rem .8rem;min-height:48px}
 .row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.9rem}
-button{font:inherit;font-weight:700;min-height:44px;padding:.4rem 1rem;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.wrap>h1{color:var(--ink)}button{font:inherit;font-weight:700;min-height:44px;padding:.4rem 1rem;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
 button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .prog{position:sticky;top:0;z-index:5;background:var(--bg);padding:.8rem 0;border-bottom:1px solid var(--line);margin-bottom:1.6rem}
 .prog p{margin:0 0 .4rem;font-weight:700}
@@ -42,7 +42,7 @@ ul{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}
 .tick input:checked+.box{background:var(--ok);border-color:var(--ok)}
 .tick input:checked+.box::after{content:"";width:.5rem;height:.95rem;border-right:4px solid var(--bg);border-bottom:4px solid var(--bg);transform:rotate(45deg) translate(-1px,-2px)}
 .tick input:focus-visible+.box{outline:3px solid var(--focus);outline-offset:3px}
-.ttl{font-family:Lexend,system-ui,sans-serif;font-weight:700;font-size:1.15rem;line-height:1.3}
+.ttl{font-family:Charter,"Bitstream Charter",Georgia,serif;font-weight:700;font-size:1.15rem;line-height:1.3}
 .no{color:var(--soft);font-weight:400}
 summary{cursor:pointer;color:var(--soft);font-size:1rem;min-height:44px;display:flex;align-items:center;list-style:none;padding-left:2.8rem}
 summary::-webkit-details-marker{display:none}
@@ -60,7 +60,7 @@ details[open] summary::after{transform:rotate(45deg)}
 <p class="intro">27 questions most students only learn to ask in second year. Find the answers before you choose.</p>
 <ol class="how"><li><b>1. Pick one course</b><span>Use a fresh copy for each course you are weighing up.</span></li><li><b>2. Open a question</b><span>It says what to find out and where to look.</span></li><li><b>3. Tick it</b><span>When you have found the answer. Any order. Stop any time.</span></li></ol>
 <div class="tools"><label for="course">The course this copy is for</label><input type="text" id="course" autocomplete="off">
-<div class="row" role="group" aria-label="Reading options"><button type="button" id="b-size" aria-pressed="false">Larger text</button><button type="button" id="b-look" aria-pressed="false">Light view</button><button type="button" id="b-print">Print</button><button type="button" id="b-clear">Start again</button></div>
+<div class="row" role="group" aria-label="Reading options"><button type="button" id="b-size" aria-pressed="false">Larger text</button><button type="button" id="b-look" aria-pressed="false">Night view</button><button type="button" id="b-print">Print</button><button type="button" id="b-clear">Start again</button></div>
 <p class="sub" style="margin-top:.7rem">Your ticks and answers are saved on this device only. Nothing is sent anywhere.</p></div>
 <div class="prog"><p id="count" role="status" aria-live="polite">0 of 27 found</p><div class="bar" aria-hidden="true"><span id="fill"></span></div></div>
 <section class="part a" aria-labelledby="p1"><div class="phead"><span class="tile" aria-hidden="true">1</span><div><h2 id="p1">The shape of the year</h2><p class="sub">What each week and term will ask of you. <span class="pc" data-part="a"></span></p></div></div><ul><li class="item"><label class="tick"><input type="checkbox" id="q1" data-q="1"><span class="box" aria-hidden="true"></span><span class="ttl"><span class="no">1.</span> Semesters or trimesters</span></label>
