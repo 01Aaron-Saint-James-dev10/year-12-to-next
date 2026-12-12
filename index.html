@@ -105,7 +105,7 @@ section.tint{background:var(--band)}
 .fold{border-top:2px solid var(--ink);border-bottom:1px solid var(--line);max-width:46rem;margin:0 0 2rem}
 .fold ul{margin:0 0 1.2rem;padding-left:1.2rem}
 
-.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:2rem 4rem;margin-top:3rem;max-width:60rem}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(18rem,100%),1fr));gap:2rem 4rem;margin-top:3rem;max-width:60rem}
 .pair ul{margin:.5rem 0 0;padding-left:1.2rem}.pair li{margin-bottom:.4rem}
 
 /* prices */
@@ -123,6 +123,30 @@ section.tint{background:var(--band)}
 .money{margin-top:2.5rem;max-width:46rem;border-left:3px solid var(--pen);padding-left:1.2rem}
 
 .rights{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3rem 4rem}.rights h3{margin-bottom:1rem}.rights .folds summary{font-size:1.12rem}.rights .folds .link{display:block;margin-top:.5rem}@media (max-width:900px){.rights{grid-template-columns:1fr}}
+.r2{border-top:6px solid var(--hl);border-bottom:1px solid var(--line);padding:3.5rem 0}
+.r2 .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:2.5rem 4rem;align-items:start}
+.r2 h2{font-size:clamp(1.8rem,1.2rem + 2vw,2.6rem);line-height:1.15;margin-bottom:1rem}
+.r2 .lead{margin-bottom:1.6rem}
+.r2 ul{margin:0;padding:0;list-style:none;max-width:56ch}
+.r2 li{padding:.7rem 0 .7rem 1.1rem;border-left:3px solid var(--pen);margin-bottom:.6rem;line-height:1.6}
+.r2 li b{display:block}
+.r2 .side{border:2px solid var(--ink);border-radius:14px;padding:1.4rem 1.5rem;background:var(--card)}
+.r2 .dates{list-style:none;margin:0 0 1.2rem;padding:0}
+.r2 .dates li{border-left:0;padding:.45rem 0;margin:0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:1rem}
+.r2 .dates .when{font-weight:700;white-space:nowrap}
+.r2 .price{font-family:var(--serif);font-weight:700;font-size:2.1rem;line-height:1.1;margin:.4rem 0 .2rem}
+.r2 .price small{display:block;font-family:var(--sans);font-weight:400;font-size:1rem;color:var(--soft);margin-top:.3rem}
+.r2 .keep{border-left:3px solid var(--pen);padding-left:.8rem;margin:1rem 0 1.3rem;font-size:1.02rem}
+.r2 .btn{width:100%;text-align:center}
+.r2 .btn+.btn{margin-top:.7rem}
+.r2 .fine a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.r2 .fine{font-size:.98rem;color:var(--soft);margin:1rem 0 0;line-height:1.6}
+.r2 .pick{display:block;font-weight:700;margin-bottom:.4rem}
+.r2 .pick-s{width:100%;min-height:48px;font:inherit;padding:.5rem .7rem;border:2px solid var(--ink);border-radius:10px;background:var(--bg);color:var(--ink);margin-bottom:.8rem}
+.r2 .pick-s:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+.r2 .dates li{flex-wrap:wrap}.r2 .dates .when{white-space:normal;min-width:8.5rem}
+.r2 .src{font-size:.95rem;color:var(--soft);margin:0 0 1rem}
+@media (max-width:900px){.r2{padding:2.8rem 0}.r2 .wrap{grid-template-columns:1fr}}
 
 .spoons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 3.5rem;border-top:2px solid var(--ink);padding-top:1.6rem}
 .sp ul{list-style:none;margin:1rem 0;padding:0}
@@ -130,7 +154,7 @@ section.tint{background:var(--band)}
 .sp .day{font-weight:700}
 .sp .dots{display:flex;flex-wrap:wrap;gap:.28rem}
 .sp .d{width:.8rem;height:.8rem;border-radius:50%;background:var(--ink);display:inline-block}
-.sp .d.e{background:transparent;border:2px solid var(--line)}
+.sp .d.e{background:transparent;border:2px solid var(--soft)}
 .sp .d.o{background:var(--hl);border:2px solid var(--ink)}
 .sp .cnt{white-space:nowrap;color:var(--soft)}.sp .cnt strong{color:var(--ink)}
 .sp .how{color:var(--soft);font-size:1rem;margin:.2rem 0 0}
@@ -174,7 +198,7 @@ section.tint{background:var(--band)}
 .acts{flex-wrap:wrap}
 @media (max-width:900px){.three,.qas{grid-template-columns:1fr}}
 /* steps */
-.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:2rem 2.5rem}
+.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr));gap:2rem 2.5rem}
 .steps li{counter-increment:s;border-top:2px solid var(--ink);padding-top:.9rem}
 .steps li::before{content:counter(s);font-family:var(--serif);font-weight:700;font-size:2rem;color:var(--pen);display:block;line-height:1.1;margin-bottom:.3rem}
 .steps p{margin:.3rem 0 0;color:var(--soft)}
@@ -205,7 +229,7 @@ section.tint{background:var(--band)}
 .eoi label,.eoi legend{display:block;font-weight:700;margin:1rem 0 .3rem;padding:0}
 .eoi .opt{font-weight:400}
 .eoi select,.eoi textarea{width:100%;font:inherit;min-height:48px;padding:.6rem .7rem;border:2px solid #fff;border-radius:8px;background:#fff;color:#14213d}
-.eoi .row2{display:grid;gap:0 1.2rem;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr))}
+.eoi .row2{display:grid;gap:0 1.2rem;grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr))}
 .eoi fieldset{border:0;margin:0;padding:0}
 .eoi .tick{display:flex;align-items:center;gap:.7rem;font-weight:400;margin:.1rem 0;min-height:44px}
 .eoi .tick input{width:1.5rem;height:1.5rem;accent-color:#ffe14d;flex:none}
@@ -248,13 +272,13 @@ details.qa summary{list-style:none;cursor:pointer;padding:1.1rem 3rem 1.1rem 1.3
 details.qa summary::-webkit-details-marker{display:none}
 details.qa summary::after{content:"";position:absolute;right:1.3rem;top:1.45rem;width:.6rem;height:.6rem;border-right:3px solid var(--pen);border-bottom:3px solid var(--pen);transform:rotate(45deg)}
 details.qa[open] summary::after{transform:rotate(-135deg);top:1.7rem}
-details.qa h3{margin:0;font-size:1.15rem}
+details.qa summary{font-family:var(--serif);font-weight:700;font-size:1.15rem;line-height:1.35}
 details.qa p{padding:0 1.3rem 1.2rem;margin:0}
 .money{background:var(--band);border-left:6px solid var(--hl);border-radius:0 14px 14px 0;padding:1rem 1.3rem}
-@media (max-width:900px){.vcards.three3,#checks .folds{grid-template-columns:1fr}}
+@media (max-width:900px){.vcards.three3,#checks .folds{grid-template-columns:minmax(0,1fr)}}
 
 .finder{background:var(--band);border-radius:16px;padding:1.6rem;max-width:52rem}
-.frow{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem}
+.frow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(14rem,100%),1fr));gap:1rem}
 .finder label{display:block;font-weight:700;margin-bottom:.3rem}
 .finder select{width:100%;font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:999px;padding:.6rem 1.1rem;min-height:52px}
 .fout{background:var(--card);border-radius:14px;padding:1.2rem 1.4rem;margin:1.2rem 0 1rem;border-left:6px solid var(--hl)}
@@ -263,6 +287,34 @@ details.qa p{padding:0 1.3rem 1.2rem;margin:0}
 .finder .aside{margin:0}
 .alinks{display:flex;flex-wrap:nowrap;gap:1.4rem;white-space:nowrap}
 @media (max-width:420px){.alinks{gap:1rem}.alinks .link{font-size:1rem}}
+
+/* round 3: accessibility and booking path (12 Dec 2026) */
+html{scroll-padding-top:6rem;scroll-padding-bottom:6rem}
+.top .wrap{flex-wrap:wrap}
+.top nav ul{flex-wrap:wrap;justify-content:flex-end;row-gap:.2rem}
+.top nav a{white-space:normal}
+.alinks{flex-wrap:wrap;white-space:normal;gap:.6rem 1.4rem}
+.display summary{border-color:var(--soft)}
+html[data-theme="night"]{--logo:#8aa4ff}
+.panel{max-width:calc(100vw - 1.5rem)}
+.panel .close{width:100%;margin-top:.8rem;font-weight:700}
+@media (max-width:1180px){.panel{position:fixed;left:.75rem;right:.75rem;bottom:.75rem;top:auto;width:auto;max-width:none;max-height:75vh;overflow-y:auto;box-shadow:0 -12px 40px rgba(0,0,0,.35)}}
+html[data-font="easy"] .sheet .ttl,html[data-font="easy"] .sheet .fine,html[data-font="easy"] .year .when,html[data-font="easy"] .road b,html[data-font="easy"] .path .yr,html[data-font="easy"] details.qa summary,html[data-font="easy"] .way .price{font-family:"Atkinson Hyperlegible",Verdana,Tahoma,sans-serif}
+html[data-space="wide"] h1,html[data-space="wide"] h2,html[data-space="wide"] h3{letter-spacing:.03em;word-spacing:.12em;line-height:1.45}
+.year .easy{display:block;font-weight:700;font-size:.95rem}
+.hero .students{font-size:1.05rem;color:var(--soft);max-width:40ch;margin:-1rem 0 1.8rem}
+.hero .dates-line{font-size:1rem;max-width:46ch;margin:1.4rem 0 0;padding-left:.8rem;border-left:4px solid var(--hl)}
+.trustbar{border-top:1px solid var(--line);background:var(--bg)}
+.trustbar ul{list-style:none;margin:0;padding:1rem 0;display:flex;flex-wrap:wrap;gap:.4rem 2.2rem;font-weight:600}
+.trustbar li::before{content:"\2713\00a0";color:var(--pen)}
+.r2 .money-near{font-size:1rem;margin:0 0 1rem}
+.r2 .money-near a{text-decoration:underline;text-underline-offset:3px}
+.r2 .calnote{font-size:.98rem;color:var(--soft);margin:0 0 .6rem}
+.r2 .fine+.fine{margin-top:.5rem}
+.r2 .dates li.past{color:var(--soft)}
+.way.free{grid-column:1/-1}
+.way.free .btn{align-self:flex-start}
+.way .payhow{font-size:.98rem;color:var(--soft);margin:0 0 1rem}
 </style>
 <meta property="og:image" content="https://whatsnext.simplifii.com.au/share.png">
 <meta property="og:image:width" content="1200">
@@ -273,12 +325,12 @@ details.qa p{padding:0 1.3rem 1.2rem;margin:0}
 <meta property="og:title" content="What&#x27;s Next: Year 12 to university or TAFE, for neurodivergent students and families">
 <meta property="og:description" content="Plain-language transition advice for neurodivergent students finishing Year 12, and their parents and carers, anywhere in Australia. University, TAFE or another road. From A$39.">
 <meta property="og:locale" content="en_AU">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Who is What's Next for?", "acceptedAnswer": {"@type": "Answer", "text": "Neurodivergent students finishing Year 12, and their parents and carers, anywhere in Australia. That includes students who are autistic, dyslexic or have ADHD, and students heading to university, TAFE or another road."}}, {"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "A personal map is A$39, one-off. A group session is A$49 a seat. A one-to-one session is A$180. A degree fit report is A$350 and includes one session. Nothing is charged until you agree in writing. If money is tight, tell us."}}, {"@type": "Question", "name": "What happens after I register?", "acceptedAnswer": {"@type": "Answer", "text": "You send one email. We reply in writing with the next step and the cost. Nothing is booked or charged until you agree in writing."}}, {"@type": "Question", "name": "Does my teen have to talk or be on camera?", "acceptedAnswer": {"@type": "Answer", "text": "No. The camera is optional, and they can type or talk. In a group they write their challenge down first, and it is read out without a name."}}, {"@type": "Question", "name": "Can you get my child into a course?", "acceptedAnswer": {"@type": "Answer", "text": "No. Nobody can promise an offer, an entry score or a grade, and we do not. We show how each course is assessed, how you get in and what support looks like, so the choice is an informed one."}}, {"@type": "Question", "name": "The ATAR was lower than we hoped. Are there other ways in?", "acceptedAnswer": {"@type": "Answer", "text": "An ATAR is one way in. For each course, we list every entry path the institution publishes, with a link to the source."}}, {"@type": "Question", "name": "Is this careers counselling, therapy or legal advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is education and transition advice, built from public information. It is not psychology, diagnosis, therapy, legal or financial advice, and it does not replace your school careers adviser or the admissions centre."}}, {"@type": "Question", "name": "Who gives consent if my child is under 18?", "acceptedAnswer": {"@type": "Answer", "text": "A parent or carer does. For anyone under 18, the parent or carer registers, agrees in writing and sends us the course outlines. If a student under 18 emails us first, we ask for a parent or carer, and nothing starts until they email to say they agree. Please do not send medical reports or diagnosis details."}}]}, {"@context": "https://schema.org", "@type": "ProfessionalService", "name": "What's Next", "description": "Plain-language transition advice for neurodivergent students finishing Year 12, and their parents and carers, anywhere in Australia. University, TAFE or another road. From A$39.", "areaServed": {"@type": "Country", "name": "Australia"}, "email": "aaron@simplifii.com.au", "parentOrganization": {"@type": "Organization", "name": "Simplifii Pty Ltd"}, "priceRange": "A$39 to A$350", "founder": [{"@type": "Person", "name": "Aaron Saint-James"}, {"@type": "Person", "name": "Dr Tyler Payne"}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Who is What's Next for?", "acceptedAnswer": {"@type": "Answer", "text": "Neurodivergent students finishing Year 12, and their parents and carers, anywhere in Australia. That includes students who are autistic, dyslexic or have ADHD, and students heading to university, TAFE or another road."}}, {"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "A personal map is A$39, one-off. A group session is A$49 a seat, for 90 minutes. A one-to-one session is A$180, for 60 minutes. A results call is A$180, for 30 minutes. These three are booked and paid online. A degree fit report is A$350 and includes one session. A 15-minute first call and the checklist are free. A map or a report is charged only after you agree in writing, by a secure Stripe link. If money is tight, tell us."}}, {"@type": "Question", "name": "What happens after I register?", "acceptedAnswer": {"@type": "Answer", "text": "You send one email. We reply in writing with the next step and the cost. Nothing is charged until you agree in writing. Booking a call online is different: you pick a time and pay when you book, and you can cancel at least 1 day before for a full refund."}}, {"@type": "Question", "name": "Does my teen have to talk or be on camera?", "acceptedAnswer": {"@type": "Answer", "text": "No. The camera is optional, and they can type or talk. In a group they write their challenge down first, and it is read out without a name."}}, {"@type": "Question", "name": "Can you get my child into a course?", "acceptedAnswer": {"@type": "Answer", "text": "No. Nobody can promise an offer, an entry score or a grade, and we do not. We show how each course is assessed, how you get in and what support looks like, so the choice is an informed one."}}, {"@type": "Question", "name": "The ATAR was lower than we hoped. Are there other ways in?", "acceptedAnswer": {"@type": "Answer", "text": "An ATAR is one way in. For each course, we list every entry path the institution publishes, with a link to the source."}}, {"@type": "Question", "name": "Is this careers counselling, therapy or legal advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is education and transition advice, built from public information. It is not psychology, diagnosis, therapy, legal or financial advice, and it does not replace your school careers adviser or the admissions centre."}}, {"@type": "Question", "name": "Who gives consent if my child is under 18?", "acceptedAnswer": {"@type": "Answer", "text": "A parent or carer does. For anyone under 18, the parent or carer registers or books the call, joins it, and sends us the course outlines. If a student under 18 emails us first, we ask for a parent or carer, and nothing starts until they email to say they agree. Please do not send medical reports or diagnosis details."}}]}, {"@context": "https://schema.org", "@type": "ProfessionalService", "name": "What's Next", "description": "Plain-language transition advice for neurodivergent students finishing Year 12, and their parents and carers, anywhere in Australia. University, TAFE or another road. From A$39.", "areaServed": {"@type": "Country", "name": "Australia"}, "email": "aaron@simplifii.com.au", "parentOrganization": {"@type": "Organization", "name": "Simplifii Pty Ltd"}, "priceRange": "A$39 to A$350", "founder": [{"@type": "Person", "name": "Aaron Saint-James"}, {"@type": "Person", "name": "Dr Tyler Payne"}]}]</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 <header class="top"><div class="wrap">
-  <a class="logo" href="#main" aria-label="What's Next, home"><svg viewBox="0 0 40 48" width="30" height="36" aria-hidden="true" focusable="false"><path d="M4 0h22l14 14v30a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4z" fill="var(--logo)"/><path d="M26 0l14 14H30a4 4 0 0 1-4-4z" fill="#ffd400"/><path d="M14 21l9 8-9 8" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>What's Next</span></a>
+  <a class="logo" href="#main" aria-label="What's Next, start of page"><svg viewBox="0 0 40 48" width="30" height="36" aria-hidden="true" focusable="false"><path d="M4 0h22l14 14v30a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4z" fill="var(--logo)"/><path d="M26 0l14 14H30a4 4 0 0 1-4-4z" fill="#ffd400"/><path d="M14 21l9 8-9 8" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>What's Next</span></a>
   <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-list">Menu</button>
   <nav aria-label="Main"><ul id="nav-list">
     <li><a href="#checks">What we check</a></li>
@@ -313,6 +365,7 @@ details.qa p{padding:0 1.3rem 1.2rem;margin:0}
           <button type="button" data-set="motion" data-val="off" aria-pressed="false">Off</button>
         </div></fieldset>
         <p class="hint">Your choices are saved on this device only.</p>
+        <button type="button" class="close" id="display-close">Close display options</button>
       </div>
     </details>
 </div></header>
@@ -321,8 +374,10 @@ details.qa p{padding:0 1.3rem 1.2rem;margin:0}
 <div class="hero"><div class="wrap grid">
   <div>
     <h1>Work out what's next, together.</h1>
-    <p class="aim">For neurodivergent students finishing Year 12, and their parents and carers, anywhere in Australia. University, TAFE or another road. Our aim: no student falls through the cracks, or is forgotten by the system.</p>
-    <div class="acts"><a class="btn" href="#register">Register your interest</a><span class="alinks"><a class="link" href="#ways">See prices</a><a class="link" href="#free">Start with the free checklist</a></span></div>
+    <p class="aim">For neurodivergent students finishing Year 12, and their parents and carers, anywhere in Australia. University, TAFE or another road. Every student's path is different. Whatever your starting point, we help you plan each step, from results day to your first term.</p>
+    <p class="students">Students, you can read this page yourself. Over 18? Book directly. Under 18? A parent or carer books and joins with you. Camera always optional.</p>
+    <div class="acts"><a class="btn" href="https://cal.com/whatsnext-au/discovery-call">Book a free 15-minute call</a><span class="alinks"><a class="link" href="#ways">See prices</a><a class="link" href="#free">Free checklist</a><a class="link" href="#register">Register your interest</a></span></div>
+    <p class="dates-line" data-until="2026-12-24T00:00:00+11:00"><strong>Key dates:</strong> ATARs out 16 December (NSW, ACT) and 18 December (Queensland). Victorian results came out on 10 December. December offers: 23 December (NSW, ACT, Victoria).</p>
     <p class="by">With Aaron Saint-James and Dr Tyler Payne.</p>
   </div>
   <figure class="sheet">
@@ -337,10 +392,50 @@ details.qa p{padding:0 1.3rem 1.2rem;margin:0}
   </figure>
 </div></div>
 
+<div class="trustbar"><div class="wrap"><ul><li>Every fact links to its source.</li><li>No institution pays to be recommended.</li><li>Nobody can promise an offer, and we do not.</li></ul></div></div>
+
+<section class="r2" id="round2" aria-labelledby="round2-h"><div class="wrap">
+  <div>
+    <h2 id="round2-h">December results: talk it through before the next offer round.</h2>
+    <p class="lead">A one-to-one video call for your teen and you, in the weeks results come out. We put the result beside the preference list, the other roads open to your teen, and the dates still ahead. You leave with the next step in writing.</p>
+    <ul>
+      <li><b>The preference list.</b>In NSW and the ACT, UAC says a lower place does not cut your chance, so the order can follow what your teen wants most.</li>
+      <li><b>What to change, and by when.</b>Preference changes close a few days before each offer round.</li>
+      <li><b>Access schemes and study support.</b>What to send, to whom, and how early.</li>
+      <li><b>The other roads.</b>TAFE, an apprenticeship, a gap year, a job, or a different way into the same course. We start from what your teen wants to do, and work back to the paths that lead there.</li>
+      <li><b>When an offer arrives.</b>What to accept, when, and with whom. In NSW and the ACT you accept with the uni or TAFE, not with UAC.</li>
+    </ul>
+  </div>
+  <div class="side">
+    <label class="pick" for="r2-state">Your state or territory</label>
+    <select id="r2-state" class="pick-s">
+      <option value="nsw">NSW and ACT (UAC)</option>
+      <option value="vic">Victoria (VTAC)</option>
+      <option value="qld">Queensland (QTAC)</option>
+      <option value="sa">South Australia and NT (SATAC)</option>
+      <option value="wa">Western Australia (TISC)</option>
+      <option value="tas">Tasmania</option>
+    </select>
+    <ul class="dates" id="r2-dates" aria-live="polite"></ul>
+    <p class="src" id="r2-src"></p>
+    <p class="how">Video call, camera optional</p>
+    <p class="price">A$180<small>30-minute call, paid when you book</small></p>
+    <p class="keep">You keep, in writing: what you talked through, the dates that apply to you, the other ways in, and your next step.</p>
+    <p class="money-near"><strong>Money tight?</strong> Book the free call, or <a href="#register" data-pick="Cost is a barrier for us: please tell me about a fair seat">tell us</a>. You will not be asked for proof.</p>
+    <p class="calnote">Both buttons open Cal.com, where you pick a time.</p>
+    <a class="btn" href="https://cal.com/whatsnext-au/results-call">Book a results call</a>
+    <a class="btn ghost" href="https://cal.com/whatsnext-au/discovery-call">Book a free 15-minute call</a>
+    <p class="fine"><strong>Paying:</strong> booking and payment are on Cal.com, with payment through Stripe. Under 18? A parent or carer books and joins the call.</p>
+    <p class="fine"><strong>Cancelling:</strong> cancel at least 1 day before for a full refund. Inside 1 day, you can reschedule instead. This does not affect your rights under Australian Consumer Law.</p>
+    <p class="fine"><strong>What we cannot promise:</strong> an offer. Nobody can, and we do not.</p>
+    <p class="fine">Not sure yet? Book the free call, or <a href="#register" data-pick="One-to-one session (A$180)">register your interest</a> by email. Dates were read on each admissions centre's own page on 12 December 2026. Rules and dates change: the linked page is always the authority.</p>
+  </div>
+</div></section>
+
 <section class="tint" id="parents" aria-labelledby="parents-h"><div class="wrap">
   <h2 id="parents-h">For parents and carers.</h2>
   <p class="lead">You are probably the one reading this first. Here is what you are paying for, and what stays in your teen's hands.</p>
-  <div class="vcards three3"><div class="vc col v0"><span class="lt" aria-hidden="true">✓</span><div><h3>What you get</h3><p>A written plan in plain words, with a link to the source for every fact. You can read it together, in your own time.</p></div></div><div class="vc col v1"><span class="lt" aria-hidden="true">$</span><div><h3>What it costs</h3><p>From A$39. Nothing is charged until you agree in writing, and you see the cost before you commit.</p></div></div><div class="vc col v2"><span class="lt" aria-hidden="true">★</span><div><h3>What your teen keeps</h3><p>The choice of how to take part: writing, call or group, camera on or off. The decision about what comes next is always theirs.</p></div></div></div>
+  <div class="vcards three3"><div class="vc col v0"><span class="lt" aria-hidden="true">✓</span><div><h3>What you get</h3><p>A written plan in plain words, with a link to the source for every fact. You can read it together, in your own time.</p></div></div><div class="vc col v1"><span class="lt" aria-hidden="true">$</span><div><h3>What it costs</h3><p>From A$39. You always see the cost before you pay. Calls and group seats are paid when you book them online. A map or a report is charged only after you agree in writing.</p></div></div><div class="vc col v2"><span class="lt" aria-hidden="true">★</span><div><h3>What your teen keeps</h3><p>The choice of how to take part: writing, call or group, camera on or off. The decision about what comes next is always theirs.</p></div></div></div>
   <p class="aside">Under 18? You register, agree in writing and send us the course outlines. <a class="link" href="#questions">Read the common questions</a></p>
 </div></section>
 
@@ -373,20 +468,21 @@ details.qa p{padding:0 1.3rem 1.2rem;margin:0}
 </div></section>
 
 <section id="ways" aria-labelledby="ways-h"><div class="wrap">
-  <h2 id="ways-h">Four ways to get help.</h2>
+  <h2 id="ways-h">Five ways to get help, starting free.</h2>
   <p class="lead">Pick what suits your energy. Prices are in Australian dollars.</p>
   <div class="ways">
-    <div class="way"><p class="how">A private link</p><h3>Personal map</h3><p class="price">A$39<small>one-off</small></p><p>The trail from Year 12 to your first term, with the support pages for your own uni or TAFE, checked and in the order you need them.</p><p class="keep">You keep: your own map, with every link checked before we send it.</p><a class="btn ghost" href="#register">Register for a map</a></div>
-    <div class="way"><p class="how">Small group, online</p><h3>Group session</h3><p class="price">A$49<small>a seat</small></p><p>You write your challenge down first. In the room, you hear what other students are facing.</p><p class="keep">You keep: your own next step, in writing.</p><a class="btn ghost" href="#register">Register for a group</a></div>
-    <div class="way"><p class="how">Video call, camera optional</p><h3>One-to-one session</h3><p class="price">A$180</p><p>Your options, your questions, your next step. Send questions in writing first if that is easier.</p><p class="keep">You keep: a written summary and one next action.</p><a class="btn ghost" href="#register">Register for a session</a></div>
-    <div class="way"><p class="how">Written, read in your own time</p><h3>Degree fit report</h3><p class="price">A$350<small>one session included</small></p><p>The courses you are weighing up, side by side: how each is assessed, how you get in, what support looks like.</p><p class="keep">You keep: a plain-language report with a source for every fact.</p><a class="btn ghost" href="#register">Register for a report</a></div>
+    <div class="way free"><p class="how">Video call, camera optional, or a PDF</p><h3>Free first step</h3><p class="price">Free</p><p>A 15-minute call to talk through which option, if any, fits. Or the 2-page checklist, to read a course yourself.</p><p class="keep">You keep: a clear next step, at no cost.</p><a class="btn" href="https://cal.com/whatsnext-au/discovery-call">Book a free 15-minute call</a></div>
+    <div class="way"><p class="how">A private link</p><h3>Personal map</h3><p class="price">A$39<small>one-off</small></p><p>The trail from Year 12 to your first term, with the support pages for your own uni or TAFE, checked and in the order you need them.</p><p class="keep">You keep: your own map, with every link checked before we send it.</p><p class="payhow">Register, and we reply with the timing. You pay by a secure Stripe link only after you agree.</p><a class="btn ghost" href="#register">Register for a map</a></div>
+    <div class="way"><p class="how">Small group, online, 90 minutes</p><h3>Group session</h3><p class="price">A$49<small>a seat, paid when you book</small></p><p>Up to 9 people. You write your challenge down first. Each person gets about 10 minutes, and you can listen to the others. Come and go as you need.</p><p class="keep">You keep: your own next step, in writing.</p><a class="btn ghost" href="https://cal.com/whatsnext-au/group-session">Book a group seat</a></div>
+    <div class="way"><p class="how">Video call, camera optional</p><h3>One-to-one session</h3><p class="price">A$180<small>60 minutes, paid when you book</small></p><p>Your options, your questions, your next step. Send questions in writing first if that is easier.</p><p class="keep">You keep, in writing: a summary of what you covered, and your next step.</p><a class="btn ghost" href="https://cal.com/whatsnext-au/one-to-one">Book a one-to-one session</a></div>
+    <div class="way"><p class="how">Written, read in your own time</p><h3>Degree fit report</h3><p class="price">A$350<small>one session included</small></p><p>The courses you are weighing up, side by side: how each is assessed, how you get in, what support looks like.</p><p class="keep">You keep: a plain-language report with a source for every fact.</p><p class="payhow">Register, and we reply with the timing. You pay by a secure Stripe link only after you agree.</p><a class="btn ghost" href="#register">Register for a report</a></div>
   </div>
-  <p class="money"><strong>If money is tight, tell us.</strong> Email and say so. We will find a way to make it work, and you will not be asked to prove anything. Every group keeps a fair seat.</p>
+  <p class="money"><strong>If money is tight, tell us.</strong> Email and say so. We will find a way to make it work, and you will not be asked to prove anything. Every group keeps one fair seat for a family who tells us money is tight.</p>
 </div></section>
 
 <section class="tint" id="group" aria-labelledby="group-h"><div class="wrap">
   <h2 id="group-h">How a group session works.</h2>
-  <p class="lead">Built so you can take part without having to perform.</p>
+  <p class="lead">Built so you can take part without having to perform. 90 minutes, up to 9 people, A$49 a seat, booked and paid online.</p>
   <ol class="steps">
     <li><h3>Write it first</h3><p>You send your challenge in writing before the session.</p></li>
     <li><h3>Join your way</h3><p>Camera on or off. Any name. Type or talk.</p></li>
@@ -402,21 +498,21 @@ details.qa p{padding:0 1.3rem 1.2rem;margin:0}
   <div class="year" role="group" aria-labelledby="year-h">
     <h3 id="year-h">The next three months, on one line</h3>
     <ol>
-      <li><span class="when">16 December</span>ATARs released</li>
-      <li class="miss"><span class="when">A few days before each round</span><mark>Last chance to change preferences</mark></li>
-      <li><span class="when">23 December</span>Offers released</li>
+      <li><span class="when">16 and 18 December</span>ATARs released: 16 December in NSW and the ACT, 18 December in Queensland</li>
+      <li class="miss"><span class="when">A few days before each round</span><span class="easy">Easy to miss:</span> <mark>Last chance to change preferences</mark></li>
+      <li><span class="when">23 December</span>December offers in NSW, the ACT and Victoria</li>
       <li><span class="when">January and February</span>More offer rounds. Accept with the institution.</li>
-      <li class="miss"><span class="when">Before term starts</span><mark>Register with the disability service</mark></li>
+      <li class="miss"><span class="when">Before term starts</span><span class="easy">Easy to miss:</span> <mark>Register with the disability service</mark></li>
       <li><span class="when">Week 1</span>Classes start</li>
-      <li class="miss"><span class="when">Early in term</span><mark>Census date: last day to drop a subject without fees</mark></li>
+      <li class="miss"><span class="when">Early in term</span><span class="easy">Easy to miss:</span> <mark>Census date: last day to drop a subject without fees</mark></li>
     </ol>
-    <p class="aside">Highlighted: the three that families most often miss. December dates are UAC's for NSW and ACT, 2026. The rest are set by each institution.</p>
+    <p class="aside">Marked &ldquo;Easy to miss&rdquo;: three dates that are easy to overlook. December dates come from UAC (NSW and the ACT), VTAC (Victoria) and QTAC (Queensland), read on 12 December 2026. Other states are in the box near the top of the page. The rest are set by each institution.</p>
   </div>
   <div class="rights">
     <div><h3>Your rights as a student with disability</h3><ul class="folds"><li><details><summary>The law covers university and TAFE</summary><p>The Disability Discrimination Act and the Disability Standards for Education apply to TAFEs and universities, not only schools. Providers are required to consult you and to make reasonable adjustments. The Department of Education has plain-language and Easy Read guides for students. <a class="link" href="https://www.education.gov.au/disability-standards-education-2005/information-resources-students-disability-and-their-caregivers">Guides for students and carers</a></p></details></li><li><details><summary>Start with your own provider</summary><p>Every university and TAFE has a disability service and a complaints process. The Department of Education suggests trying to sort a problem out there first. <a class="link" href="https://www.education.gov.au/swd/resources/fact-sheet-3-making-complaint-under-dda-and-dse">Making a complaint: fact sheet</a></p></details></li><li><details><summary>University: the National Student Ombudsman</summary><p>It takes complaints about higher education providers. There is no time limit. You are encouraged to raise it with your provider first, but you do not have to. It does not consider a grade, or VET courses. Phone 1300 395 775. <a class="link" href="https://www.nso.gov.au/complaints">National Student Ombudsman: complaints</a></p></details></li><li><details><summary>TAFE and other training</summary><p>The National Student Ombudsman does not cover VET courses. The National Training Complaints Hotline can refer your complaint to the right authority, which differs by state. <a class="link" href="https://www.dewr.gov.au/national-training-complaints-hotline">National Training Complaints Hotline</a></p></details></li><li><details><summary>Discrimination: the Australian Human Rights Commission</summary><p>Making a complaint costs nothing and you do not need a lawyer. If you are unsure, its information service is on 1300 656 419. <a class="link" href="https://humanrights.gov.au/complaints">Australian Human Rights Commission: complaints</a></p></details></li></ul></div>
-    <div><h3>Getting through UAC (NSW and ACT)</h3><ul class="folds"><li><details><summary>Your preferences</summary><p>You can list up to five courses. Put them in the order you most want to study them. UAC says your chance is not decreased because a course is lower on your list. <a class="link" href="https://www.uac.edu.au/future-applicants/how-to-apply-for-uni/selecting-your-course-preferences">UAC: selecting your preferences</a></p></details></li><li><details><summary>The dates still ahead</summary><p>ATARs are released on Wednesday 16 December 2026. December Round 2 offers are released on 23 December, with more rounds in January and February. The deadline to change preferences sits a few days before each round. <a class="link" href="https://www.uac.edu.au/key-dates">UAC key dates</a></p></details></li><li><details><summary>The Educational Access Scheme</summary><p>For long-term disadvantage, with a health and disability category. UAC says it does not change your ATAR or guarantee an offer. Documents are needed well before each offer round, so check the dates early. <a class="link" href="https://www.uac.edu.au/future-applicants/scholarships-and-schemes/educational-access-schemes">UAC: Educational Access Schemes</a></p></details></li><li><details><summary>Telling UAC about a disability</summary><p>UAC says any information you give will not affect your application, and is seen only by disability services staff. <a class="link" href="https://uac.edu.au/current-applicants/if-you-have-a-disability">UAC: if you have a disability</a></p></details></li><li><details><summary>When an offer arrives</summary><p>You accept it with the institution, not with UAC. UAC says accepting an offer does not stop you from receiving another offer in a later round. <a class="link" href="https://www.uac.edu.au/current-applicants/undergraduate-applications-and-offers">UAC: applications and offers</a></p></details></li></ul><p class="aside" style="margin-top:1rem">In another state? The other admissions centres are under <a class="link" href="#free">Free help</a>.</p></div>
+    <div><h3>Getting through UAC (NSW and ACT)</h3><ul class="folds"><li><details><summary>Your preferences</summary><p>You can list up to five courses. Put them in the order you most want to study them. UAC says your chance is not decreased because a course is lower on your list. <a class="link" href="https://uac.edu.au/future-applicants/how-to-apply-for-uni/selecting-your-course-preferences">UAC: selecting your preferences</a></p></details></li><li><details><summary>The dates still ahead</summary><p>ATARs are released on Wednesday 16 December 2026. December Round 2 offers are released on 23 December, with more rounds in January and February. The deadline to change preferences sits a few days before each round. <a class="link" href="https://uac.edu.au/key-dates">UAC key dates</a></p></details></li><li><details><summary>The Educational Access Scheme</summary><p>For long-term disadvantage, with a health and disability category. UAC says it does not change your ATAR or guarantee an offer. Documents are needed well before each offer round, so check the dates early. <a class="link" href="https://uac.edu.au/future-applicants/scholarships-and-schemes/educational-access-schemes">UAC: Educational Access Schemes</a></p></details></li><li><details><summary>Telling UAC about a disability</summary><p>UAC says any information you give will not affect your application, and is seen only by disability services staff. <a class="link" href="https://uac.edu.au/current-applicants/if-you-have-a-disability">UAC: if you have a disability</a></p></details></li><li><details><summary>When an offer arrives</summary><p>You accept it with the institution, not with UAC. UAC says accepting an offer does not stop you from receiving another offer in a later round. <a class="link" href="https://uac.edu.au/current-applicants/undergraduate-applications-and-offers">UAC: applications and offers</a></p></details></li></ul><p class="aside" style="margin-top:1rem">In another state? The other admissions centres are under <a class="link" href="#free">Free help</a>.</p></div>
   </div>
-  <p class="aside">Checked against these pages on 10 December 2026. Rules and dates change: the linked page is always the authority.</p>
+  <p class="aside">The rights and UAC links in this section were checked on 10 December 2026. The December dates above were read on 12 December 2026. Rules and dates change: the linked page is always the authority.</p>
 </div></section>
 
 <section id="finder" aria-labelledby="finder-h"><div class="wrap">
@@ -436,19 +532,19 @@ details.qa p{padding:0 1.3rem 1.2rem;margin:0}
   <h2 id="free-h">Use the free help first.</h2>
   <p class="lead">Much of what you need costs nothing. Start here.</p>
   <ul class="links">
-    <li><a class="link" href="whats-next-checklist.pdf" download>The What's Next checklist (PDF, 2 pages)</a><br>27 questions most students only learn to ask in second year. Tick the boxes on screen or print it.</li>
+    <li><a class="link" href="whats-next-checklist.pdf" download>The What's Next checklist (PDF, 2 pages)</a><br>27 questions worth asking before you choose a course. Tick the boxes on screen or print it.</li>
     <li><a class="link" href="https://www.unsw.edu.au/edi/widening-participation/student-equity/uni-ready-toolkit">Uni Ready Toolkit</a><br>A free toolkit for the move from school to university, made with students. Led by UNSW with the University of Sydney and the University of Newcastle.</li>
     <li><a class="link" href="https://www.unsw.edu.au/edi/diversity-inclusion/disability-inclusion/disability-innovation-institute/diversified">Diversified</a><br>A collective of neurodivergent students and staff at UNSW, which Aaron co-founded. Free resources on neuro-inclusive learning.</li>
     <li><a class="link" href="https://student-navigator-hub-fcbf3f47.base44.app/">Diversified Student Inclusion Hub</a><br>A free hub by students, for students, which Aaron built with Diversified. Made for UNSW students, with support links for universities across Australia.</li>
-    <li><a class="link" href="https://www.uac.edu.au/key-dates">UAC key dates</a><br>NSW and ACT: results, offer rounds and preference deadlines.</li>
-    <li><a class="link" href="https://www.uac.edu.au/eas">UAC Educational Access Scheme</a><br>NSW and ACT: how long-term disadvantage, including disability or illness, can be taken into account.</li>
+    <li><a class="link" href="https://uac.edu.au/key-dates">UAC key dates</a><br>NSW and ACT: results, offer rounds and preference deadlines.</li>
+    <li><a class="link" href="https://uac.edu.au/future-applicants/scholarships-and-schemes/educational-access-schemes">UAC Educational Access Scheme</a><br>NSW and ACT: how long-term disadvantage, including disability or illness, can be taken into account.</li>
     <li><details class="fold"><summary>Admissions centres in other states</summary><ul>
-      <li><a class="link" href="https://www.vtac.edu.au/dates">VTAC dates</a>: Victoria.</li>
+      <li><a class="link" href="https://vtac.edu.au/dates">VTAC dates</a>: Victoria.</li>
       <li><a class="link" href="https://www.qtac.edu.au/">QTAC</a>: Queensland.</li>
       <li><a class="link" href="https://www.satac.edu.au/key-dates">SATAC key dates</a>: South Australia and the Northern Territory.</li>
       <li><a class="link" href="https://www.tisc.edu.au/">TISC</a>: Western Australia.</li>
       <li>Tasmania: check with the University of Tasmania and TasTAFE directly.</li></ul></details></li>
-    <li><a class="link" href="https://www.nsw.gov.au/education-and-training/nesa/hsc/disability-provisions">NESA disability provisions</a><br>NSW: the exam adjustments you may already have.</li>
+    <li><a class="link" href="https://www.nsw.gov.au/education-and-training/nesa/hsc/exam-provisions">NESA disability provisions</a><br>NSW: the exam adjustments you may already have.</li>
   </ul>
 </div></section>
 
@@ -457,7 +553,7 @@ details.qa p{padding:0 1.3rem 1.2rem;margin:0}
   <p class="lead">Two people who have both been students in this system. One of us has also taught in it and run courses. Together we are building towards a more neuroinclusive future for all.</p>
   <div class="who">
     <div>
-      <img src="aaron-portrait.jpg" alt="Aaron Saint-James" width="320" height="400">
+      <img src="aaron-portrait.jpg" alt="" width="320" height="400">
       <h3>Aaron Saint-James</h3>
       <p class="lived">Autistic, dyslexic and ADHD, with chronic health conditions. First in my family to go to university, by way of TAFE and twelve years of work.</p>
       <p><strong>Working towards:</strong> education policy reform, so inclusion is built in from the start.<br><strong>Specialist in:</strong> Universal Design for Learning. <a class="link" href="https://udlguidelines.cast.org/">See the UDL Guidelines 3.0</a></p>
@@ -473,7 +569,7 @@ details.qa p{padding:0 1.3rem 1.2rem;margin:0}
       <p><a class="link" href="https://www.linkedin.com/in/aaron-saint-james-b577471a5">Aaron on LinkedIn</a><br><a class="link" href="https://aaron-saint-james-systems-change-dbb00c27.base44.app/">Aaron's own page</a></p>
     </div>
     <div>
-      <img src="tyler-portrait.jpg" alt="Dr Tyler Payne" width="320" height="320">
+      <img src="tyler-portrait.jpg" alt="" width="320" height="320">
       <h3>Dr Tyler Payne</h3>
       <p class="lived">Academic, educator and researcher across vocational and higher education.</p>
       <p><strong>Working towards:</strong> workplace reform for neuroinclusion.<br><strong>Specialist in:</strong> neuro-affirming course design, through the NEURO Framework.</p>
@@ -492,12 +588,12 @@ details.qa p{padding:0 1.3rem 1.2rem;margin:0}
     <div class="roadgrid">
       <div><p class="how">The road the system expects</p><ol class="road straight"><li><b>School</b></li><li><b>University</b></li><li class="end"><b>Degree</b><span>About three years.</span></li></ol></div>
       <div><p class="how">The road Aaron took</p><ol class="road bendy">
-        <li><b>2008</b><span>Finished school. University was not the next step.</span></li>
+        <li><b>2008</b><span>Left school halfway through Year 12. University was not the next step.</span></li>
         <li><b>2011</b><span>Certificate IV in Commercial Cookery, TAFE.</span></li>
         <li><b>2015 to 2018</b><span>Head chef and corporate catering manager.</span></li>
         <li><b>2019</b><span>Tertiary Preparation Certificate, TAFE.</span></li>
         <li><b>2020</b><span>Started a Bachelor of Science at UNSW Sydney.</span></li>
-        <li class="end"><b>2025</b><span>Degree. Seventeen years after school.</span></li>
+        <li class="end"><b>2025</b><span>Degree. Seventeen years after leaving school.</span></li>
         <li><b>2026</b><span>Master of Research (Inclusive Education). In progress.</span></li>
         <li><b>2027</b><span>PhD, planned to begin.</span></li>
       </ol></div>
@@ -513,7 +609,7 @@ details.qa p{padding:0 1.3rem 1.2rem;margin:0}
 <section id="questions" aria-labelledby="questions-h"><div class="wrap">
   <h2 id="questions-h">Common questions from parents and carers.</h2>
   <p class="lead">Tap a question to open the answer.</p>
-  <div class="qas"><details class="qa"><summary><h3>Who is What's Next for?</h3></summary><p>Neurodivergent students finishing Year 12, and their parents and carers, anywhere in Australia. That includes students who are autistic, dyslexic or have ADHD, and students heading to university, TAFE or another road.</p></details><details class="qa"><summary><h3>What does it cost?</h3></summary><p>A personal map is A$39, one-off. A group session is A$49 a seat. A one-to-one session is A$180. A degree fit report is A$350 and includes one session. Nothing is charged until you agree in writing. If money is tight, tell us.</p></details><details class="qa"><summary><h3>What happens after I register?</h3></summary><p>You send one email. We reply in writing with the next step and the cost. Nothing is booked or charged until you agree in writing.</p></details><details class="qa"><summary><h3>Does my teen have to talk or be on camera?</h3></summary><p>No. The camera is optional, and they can type or talk. In a group they write their challenge down first, and it is read out without a name.</p></details><details class="qa"><summary><h3>Can you get my child into a course?</h3></summary><p>No. Nobody can promise an offer, an entry score or a grade, and we do not. We show how each course is assessed, how you get in and what support looks like, so the choice is an informed one.</p></details><details class="qa"><summary><h3>The ATAR was lower than we hoped. Are there other ways in?</h3></summary><p>An ATAR is one way in. For each course, we list every entry path the institution publishes, with a link to the source.</p></details><details class="qa"><summary><h3>Is this careers counselling, therapy or legal advice?</h3></summary><p>No. It is education and transition advice, built from public information. It is not psychology, diagnosis, therapy, legal or financial advice, and it does not replace your school careers adviser or the admissions centre.</p></details><details class="qa"><summary><h3>Who gives consent if my child is under 18?</h3></summary><p>A parent or carer does. For anyone under 18, the parent or carer registers, agrees in writing and sends us the course outlines. If a student under 18 emails us first, we ask for a parent or carer, and nothing starts until they email to say they agree. Please do not send medical reports or diagnosis details.</p></details></div>
+  <div class="qas"><details class="qa"><summary>Who is What's Next for?</summary><p>Neurodivergent students finishing Year 12, and their parents and carers, anywhere in Australia. That includes students who are autistic, dyslexic or have ADHD, and students heading to university, TAFE or another road.</p></details><details class="qa"><summary>What does it cost?</summary><p>A personal map is A$39, one-off. A group session is A$49 a seat, for 90 minutes. A one-to-one session is A$180, for 60 minutes. A results call is A$180, for 30 minutes. These three are booked and paid online. A degree fit report is A$350 and includes one session. A 15-minute first call and the checklist are free. A map or a report is charged only after you agree in writing, by a secure Stripe link. If money is tight, tell us.</p></details><details class="qa"><summary>What happens after I register?</summary><p>You send one email. We reply in writing with the next step and the cost. Nothing is charged until you agree in writing. Booking a call online is different: you pick a time and pay when you book, and you can cancel at least 1 day before for a full refund.</p></details><details class="qa"><summary>Does my teen have to talk or be on camera?</summary><p>No. The camera is optional, and they can type or talk. In a group they write their challenge down first, and it is read out without a name.</p></details><details class="qa"><summary>Can you get my child into a course?</summary><p>No. Nobody can promise an offer, an entry score or a grade, and we do not. We show how each course is assessed, how you get in and what support looks like, so the choice is an informed one.</p></details><details class="qa"><summary>The ATAR was lower than we hoped. Are there other ways in?</summary><p>An ATAR is one way in. For each course, we list every entry path the institution publishes, with a link to the source.</p></details><details class="qa"><summary>Is this careers counselling, therapy or legal advice?</summary><p>No. It is education and transition advice, built from public information. It is not psychology, diagnosis, therapy, legal or financial advice, and it does not replace your school careers adviser or the admissions centre.</p></details><details class="qa"><summary>Who gives consent if my child is under 18?</summary><p>A parent or carer does. For anyone under 18, the parent or carer registers or books the call, joins it, and sends us the course outlines. If a student under 18 emails us first, we ask for a parent or carer, and nothing starts until they email to say they agree. Please do not send medical reports or diagnosis details.</p></details></div>
 </div></section>
 
 <section class="contact" id="register" aria-labelledby="register-h"><div class="wrap">
@@ -521,9 +617,9 @@ details.qa p{padding:0 1.3rem 1.2rem;margin:0}
   <p>Four quick answers, then one email. You get the next step in writing before you commit to anything.</p>
   <form id="eoi" class="eoi" novalidate>
       <div class="row2">
-        <div><label for="e-who">I am a</label><select id="e-who"><option>Parent or carer</option><option>Student aged 18 or over</option></select></div>
-        <div><label for="e-year">The student is in</label><select id="e-year"><option>Year 12 this year</option><option>Year 11</option><option>Finished school earlier</option></select></div>
-        <div><label for="e-state">State or territory</label><select id="e-state"><option>NSW</option><option>ACT</option><option>VIC</option><option>QLD</option><option>SA</option><option>WA</option><option>TAS</option><option>NT</option></select></div>
+        <div><label for="e-who">I am a</label><select id="e-who"><option value="">Choose one</option><option>Parent or carer</option><option>Student aged 18 or over</option></select></div>
+        <div><label for="e-year">The student is in</label><select id="e-year"><option value="">Choose one</option><option>Year 12 this year</option><option>Year 11</option><option>Finished school earlier</option></select></div>
+        <div><label for="e-state">State or territory</label><select id="e-state"><option value="">Choose one</option><option>NSW</option><option>ACT</option><option>VIC</option><option>QLD</option><option>SA</option><option>WA</option><option>TAS</option><option>NT</option></select></div>
       </div>
       <fieldset><legend>I am interested in (tick any)</legend>
         <label class="tick"><input type="checkbox" value="Personal map (A$39)"> Personal map (A$39)</label>
@@ -551,7 +647,7 @@ details.qa p{padding:0 1.3rem 1.2rem;margin:0}
   <p>Simplifii Pty Ltd, ABN 52 696 711 887. General education information only. Dates and rules are set by the admissions centres and institutions and can change: always check the linked source.</p>
   <p>We acknowledge the Traditional Custodians of the lands on which we live and work, and pay respect to Elders past and present.</p>
 </div></footer>
-<div class="stick"><a class="btn" href="#register">Register your interest</a></div>
+<div class="stick"><a class="btn" href="https://cal.com/whatsnext-au/discovery-call">Book a free 15-minute call</a></div>
 <script>
 (function () {
   var KEY = 'transition-display';
@@ -567,11 +663,11 @@ details.qa p{padding:0 1.3rem 1.2rem;margin:0}
   function get(name) { return state[name] || defaults[name]; }
   function apply() {
     Object.keys(defaults).forEach(function (name) { root.setAttribute('data-' + name, get(name)); });
-    document.querySelectorAll('.panel button').forEach(function (btn) {
+    document.querySelectorAll('.panel button[data-set]').forEach(function (btn) {
       btn.setAttribute('aria-pressed', String(get(btn.getAttribute('data-set')) === btn.getAttribute('data-val')));
     });
   }
-  document.querySelectorAll('.panel button').forEach(function (btn) {
+  document.querySelectorAll('.panel button[data-set]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       state[btn.getAttribute('data-set')] = btn.getAttribute('data-val');
       try {
@@ -595,9 +691,10 @@ details.qa p{padding:0 1.3rem 1.2rem;margin:0}
   var eMsg = document.getElementById('e-msg');
   function eoiText() {
     var L = ["Hello Aaron,", "", "I would like to register interest in What's Next.", ""];
-    L.push('I am a: ' + document.getElementById('e-who').value);
-    L.push('The student is in: ' + document.getElementById('e-year').value);
-    L.push('State or territory: ' + document.getElementById('e-state').value);
+    function val(id) { return document.getElementById(id).value || 'Not said'; }
+    L.push('I am a: ' + val('e-who'));
+    L.push('The student is in: ' + val('e-year'));
+    L.push('State or territory: ' + val('e-state'));
     var picks = [];
     document.querySelectorAll('#eoi input[type=checkbox]:checked').forEach(function (c) { picks.push('- ' + c.value); });
     L.push('', 'Interested in:'); L.push(picks.length ? picks.join('\n') : '- Not sure yet');
@@ -624,14 +721,22 @@ details.qa p{padding:0 1.3rem 1.2rem;margin:0}
     });
   });
   var box = document.getElementById('display');
+  function closeBox(refocus) { box.open = false; if (refocus) { box.querySelector('summary').focus(); } }
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && box.open) { box.open = false; box.querySelector('summary').focus(); }
+    if (e.key !== 'Escape') { return; }
+    if (box.open) { closeBox(true); return; }
+    if (navList.classList.contains('open')) { navList.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.focus(); }
   });
+  document.getElementById('display-close').addEventListener('click', function () { closeBox(true); });
+  box.addEventListener('focusout', function (e) { if (box.open && e.relatedTarget && !box.contains(e.relatedTarget)) { closeBox(false); } });
+  document.addEventListener('click', function (e) { if (box.open && !box.contains(e.target)) { closeBox(false); } });
+  var dl = document.querySelector('.dates-line[data-until]');
+  if (dl && Date.now() > Date.parse(dl.getAttribute('data-until'))) { dl.hidden = true; }
   apply();
 })();
 </script>
 <script>
-(function(){var D={"uni": {"NSW": ["UAC course search", "https://uac.edu.au/course-search/"], "ACT": ["UAC course search", "https://uac.edu.au/course-search/"], "Victoria": ["VTAC", "https://vtac.edu.au/"], "Queensland": ["QTAC", "https://www.qtac.edu.au/"], "South Australia": ["SATAC", "https://www.satac.edu.au/"], "Northern Territory": ["SATAC", "https://www.satac.edu.au/"], "Western Australia": ["TISC", "https://www.tisc.edu.au/"], "Tasmania": null}, "tafe": {"NSW": ["TAFE NSW", "https://www.tafensw.edu.au/"], "ACT": null, "Victoria": ["TAFE Victoria", "https://www.vic.gov.au/tafe"], "Queensland": ["TAFE Queensland", "https://tafeqld.edu.au/"], "South Australia": ["TAFE SA", "https://www.tafesa.edu.au/"], "Northern Territory": null, "Western Australia": null, "Tasmania": null}};
+(function(){var D={"uni": {"NSW": ["UAC course search", "https://uac.edu.au/course-search/search/find-a-course-undergraduate"], "ACT": ["UAC course search", "https://uac.edu.au/course-search/search/find-a-course-undergraduate"], "Victoria": ["VTAC", "https://vtac.edu.au/"], "Queensland": ["QTAC", "https://www.qtac.edu.au/"], "South Australia": ["SATAC", "https://www.satac.edu.au/"], "Northern Territory": ["SATAC", "https://www.satac.edu.au/"], "Western Australia": ["TISC", "https://www.tisc.edu.au/"], "Tasmania": null}, "tafe": {"NSW": ["TAFE NSW", "https://www.tafensw.edu.au/"], "ACT": null, "Victoria": ["TAFE Victoria", "https://www.vic.gov.au/tafe"], "Queensland": ["TAFE Queensland", "https://tafeqld.edu.au/"], "South Australia": ["TAFE SA", "https://www.tafesa.edu.au/"], "Northern Territory": null, "Western Australia": null, "Tasmania": null}};
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
 var st=document.getElementById('f-st'),ty=document.getElementById('f-ty'),out=document.getElementById('f-out');
 if(!st||!ty||!out){console.warn('[finder] boxes not found');return}
@@ -641,5 +746,24 @@ if(!r){out.appendChild(el('p','','We have not checked the official link for this
 out.appendChild(el('p','k','Go to'));var p=el('p'),l=el('a','btn',r[0]);l.href=r[1];l.rel='noopener';p.appendChild(l);out.appendChild(p);
 out.appendChild(el('p','k','Then look for'));out.appendChild(el('p','',ty.value==='uni'?'The course page, then the handbook and the outline for each first-year subject. Use the checklist on each one.':'The course page, then the units, how each is assessed, and any work placement. Use the checklist on each one.'))}
 st.addEventListener('change',go);ty.addEventListener('change',go)})();
+</script>
+<script>
+document.querySelectorAll('a[data-pick]').forEach(function(a){a.addEventListener('click',function(){var v=a.getAttribute('data-pick');document.querySelectorAll('#register input[type=checkbox]').forEach(function(c){if(c.value===v){c.checked=true}})})});
+</script>
+<script>
+(function(){
+var D={
+nsw:{d:[["Wed 16 Dec, 9am","ATARs released","2026-12-16T09:00:00+11:00"],["Fri 18 Dec, 11:59pm","Last change of preferences for December Round 2","2026-12-18T23:59:00+11:00"],["Wed 23 Dec, 7:30am","December Round 2 offers","2026-12-23T07:30:00+11:00"],["Tue 29 Dec, 11:59pm","Last change of preferences for January Round 1","2026-12-29T23:59:00+11:00"],["Fri 8 Jan 2027","January Round 1 offers","2027-01-08T23:59:00+11:00"]],u:"https://uac.edu.au/key-dates",n:"UAC key dates"},
+vic:{d:[["Thu 10 Dec","VCE results and ATARs released","2026-12-10T07:00:00+11:00"],["Sat 12 Dec, 12 noon","Last change of preferences for the December round (VCE students)","2026-12-12T12:00:00+11:00"],["Wed 23 Dec, 10am","December offer round","2026-12-23T10:00:00+11:00"],["Thu 24 Dec, 12 noon","Last change of preferences for January round 1","2026-12-24T12:00:00+11:00"],["Tue 12 Jan 2027","January offer round 1","2027-01-12T23:59:00+11:00"]],u:"https://vtac.edu.au/dates",n:"VTAC key dates"},
+qld:{d:[["Fri 18 Dec, 9am","ATARs released","2026-12-18T09:00:00+10:00"]],u:"https://www.qtac.edu.au/key-info/#qtac-dates",n:"QTAC key dates: offer rounds are listed by each institution"},
+sa:{d:[["Wed 6 Jan 2027, 11:59pm","Last change of preferences for Semester 1","2027-01-06T23:59:00+10:30"],["Thu 14 Jan 2027","Mid January offer round","2027-01-14T23:59:00+10:30"]],u:"https://www.satac.edu.au/undergraduate-applications/key-dates",n:"SATAC key dates: we could not find the ATAR release date there"},
+wa:{d:[],u:"https://www.tisc.edu.au/",n:"TISC: we could not read its dates, so check them there"},
+tas:{d:[["Wed 16 Dec","TASC results released","2026-12-16T23:59:00+11:00"]],u:"https://www.tasc.tas.gov.au/students/years-11-and-12/your-results/",n:"TASC results page: check offer dates with the University of Tasmania"}};
+var sel=document.getElementById('r2-state'),ul=document.getElementById('r2-dates'),src=document.getElementById('r2-src');
+function show(){var x=D[sel.value];ul.innerHTML='';x.d.forEach(function(r){var li=document.createElement('li');var past=r[2]&&Date.now()>Date.parse(r[2]);if(past){li.className='past'}var a=document.createElement('span');a.className='when';a.textContent=r[0];var b=document.createElement('span');b.textContent=(past?'Passed: ':'')+r[1];li.appendChild(a);li.appendChild(b);ul.appendChild(li)});
+if(!x.d.length){var li=document.createElement('li');li.textContent='No dates shown: we only list dates we have read on the official page.';ul.appendChild(li)}
+src.innerHTML='';var t=document.createTextNode('Source: ');var l=document.createElement('a');l.className='link';l.style.display='inline';l.href=x.u;l.textContent=x.n;src.appendChild(t);src.appendChild(l)}
+sel.addEventListener('change',show);show();
+})();
 </script>
 </body></html>
