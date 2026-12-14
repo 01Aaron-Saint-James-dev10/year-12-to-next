@@ -1,0 +1,42 @@
+name: Daily site check
+# Checks the public What's Next site every morning.
+# If anything fails, the run fails and GitHub emails the account owner.
+on:
+  schedule:
+    - cron: "0 20 * * *"   # 7am AEDT (8pm UTC)
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check the site, the checklist PDF and every booking link
+        env:
+          SITE: https://whatsnext.simplifii.com.au
+        run: |
+          set -u
+          fail=0
+          ok()  { echo "PASS  $1"; }
+          bad() { echo "::error::FAIL  $1"; fail=1; }
+          get() { curl -sSL -m 30 --retry 2 --retry-delay 5 -A "whatsnext-site-check" "$@"; }
+
+          code=$(get -o home.html -w '%{http_code}' "$SITE/") || code=000
+          if [ "$code" = 200 ] && grep -q "What" home.html; then ok "home page ($code)"; else bad "home page returned $code"; fi
+          grep -q 'whats-next-checklist.pdf' home.html && ok "home page links the checklist" || bad "home page no longer links the checklist PDF"
+
+          code=$(get -o list.pdf -w '%{http_code}' "$SITE/whats-next-checklist.pdf") || code=000
+          size=$(wc -c < list.pdf 2>/dev/null || echo 0)
+          if [ "$code" = 200 ] && head -c 5 list.pdf | grep -q '%PDF' && [ "$size" -gt 50000 ]; then ok "checklist PDF ($code, $size bytes)"; else bad "checklist PDF returned $code, $size bytes, or is not a PDF"; fi
+
+          links=$(grep -oE 'https://(cal\.com|buy\.stripe\.com)/[^"'"'"' <>]+' home.html | sort -u)
+          n=$(printf '%s\n' "$links" | grep -c . || true)
+          if [ "$n" -ge 4 ]; then ok "$n booking or payment links found"; else bad "only $n booking or payment links found (expected 4 or more)"; fi
+          for u in $links; do
+            c=$(get -o /dev/null -w '%{http_code}' "$u") || c=000
+            if [ "$c" = 200 ]; then ok "$u ($c)"; else bad "$u returned $c"; fi
+          done
+
+          if [ "$fail" -ne 0 ]; then echo "Something on the site is broken. See the FAIL lines above."; exit 1; fi
+          echo "All checks passed."
