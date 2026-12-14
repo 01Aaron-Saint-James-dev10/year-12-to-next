@@ -237,6 +237,8 @@ section.tint{background:var(--band)}
 .contact .btn.line{background:transparent;color:#fff}
 .contact :focus-visible{outline-color:#ffe14d}
 #e-msg{font-weight:700;min-height:1.7em;margin:.6rem 0 0}
+.inapp{border:2px solid currentColor;border-radius:12px;padding:.8rem 1rem;margin:0 0 1rem}.inapp a{color:inherit}
+.stick.off{display:none!important}
 footer{background:var(--deep);color:var(--deep-t);font-size:1rem;padding:1.6rem 0 2.6rem;border-top:1px solid rgba(255,255,255,.25)}
 footer p{margin:.3rem 0;max-width:80ch}
 .stick{display:none}
@@ -533,7 +535,7 @@ html[data-space="wide"] h1,html[data-space="wide"] h2,html[data-space="wide"] h3
   <h2 id="free-h">Use the free help first.</h2>
   <p class="lead">Much of what you need costs nothing. Start here.</p>
   <ul class="links">
-    <li><a class="link" href="whats-next-checklist.pdf" download>The What's Next checklist (PDF, 2 pages)</a><br>27 questions worth asking before you choose a course. Tick the boxes on screen or print it.</li>
+    <li><a class="link" href="whats-next-checklist.pdf" download>The What's Next checklist (PDF, 2 pages)</a><br>27 questions worth asking before you choose a course. Print it and tick the boxes, or keep it on your phone as a list.</li>
     <li><a class="link" href="https://www.unsw.edu.au/edi/widening-participation/student-equity/uni-ready-toolkit">Uni Ready Toolkit</a><br>A free toolkit for the move from school to university, made with students. Led by UNSW with the University of Sydney and the University of Newcastle.</li>
     <li><a class="link" href="https://www.unsw.edu.au/edi/diversity-inclusion/disability-inclusion/disability-innovation-institute/diversified">Diversified</a><br>A collective of neurodivergent students and staff at UNSW, which Aaron co-founded. Free resources on neuro-inclusive learning.</li>
     <li><a class="link" href="https://uac.edu.au/key-dates">UAC key dates</a><br>NSW and ACT: results, offer rounds and preference deadlines.</li>
@@ -631,8 +633,10 @@ html[data-space="wide"] h1,html[data-space="wide"] h2,html[data-space="wide"] h3
         <label class="tick"><input type="checkbox" value="Cost is a barrier for us: please tell me about a fair seat"> Cost is a barrier for us: tell me about a fair seat</label>
       </fieldset>
       <label for="e-help">One thing you would like help with <span class="opt">(optional)</span></label>
-      <textarea id="e-help" rows="3"></textarea>
-      <p class="small">Please do not include medical or diagnosis details.</p>
+      <textarea id="e-help" rows="3" maxlength="600" aria-describedby="e-help-n"></textarea>
+      <p class="small" id="e-help-n">Up to 600 characters. Please do not include medical or diagnosis details.</p>
+      <p class="inapp" id="e-inapp" hidden>You are reading this inside Instagram or Facebook, where the email buttons often do not work. Tap the menu (three dots) and choose <b>Open in browser</b>, or email <a href="mailto:aaron@simplifii.com.au">aaron@simplifii.com.au</a>, or <a href="https://cal.com/whatsnext-au/discovery-call">book a free 15-minute call</a>.</p>
+      <noscript><p class="inapp">These buttons need JavaScript, which is turned off. Email <a href="mailto:aaron@simplifii.com.au">aaron@simplifii.com.au</a> with your answers, or <a href="https://cal.com/whatsnext-au/discovery-call">book a free 15-minute call</a>.</p></noscript>
       <button type="button" class="btn" id="e-gmail">Send with Gmail</button>
       <button type="button" class="btn line" id="e-send">Use my email app</button>
       <button type="button" class="btn line" id="e-copy">Copy my answers</button>
@@ -689,6 +693,8 @@ html[data-space="wide"] h1,html[data-space="wide"] h2,html[data-space="wide"] h3
     if (e.target.closest('a')) { navList.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); }
   });
   var eMsg = document.getElementById('e-msg');
+  function enc(t) { try { return encodeURIComponent(t); } catch (err) { console.warn('[eoi] odd character removed', err); return encodeURIComponent(t.replace(/[\uD800-\uDFFF]/g, '')); } }
+  if (/Instagram|FBAN|FBAV|FB_IAB|FBIOS/.test(navigator.userAgent)) { document.getElementById('e-inapp').hidden = false; }
   function eoiText() {
     var L = ["Hello Aaron,", "", "I would like to register interest in What's Next.", ""];
     function val(id) { return document.getElementById(id).value || 'Not said'; }
@@ -703,13 +709,17 @@ html[data-space="wide"] h1,html[data-space="wide"] h2,html[data-space="wide"] h3
     return L.join('\n');
   }
   document.getElementById('e-gmail').addEventListener('click', function () {
-    var url = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent('aaron@simplifii.com.au') + '&su=' + encodeURIComponent("What's Next: register interest") + '&body=' + encodeURIComponent(eoiText());
+    var url = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent('aaron@simplifii.com.au') + '&su=' + encodeURIComponent("What's Next: register interest") + '&body=' + enc(eoiText());
     var w = window.open(url, '_blank', 'noopener');
-    eMsg.textContent = 'Gmail should open in a new tab with your answers written in. Press Send there. If nothing opened, use Copy my answers.';
-    if (w === null) { console.warn('[eoi] the Gmail tab may have been blocked by the browser'); }
+    if (w === null) {
+      console.warn('[eoi] the Gmail tab was blocked by the browser');
+      eMsg.textContent = 'Your browser stopped the Gmail tab from opening. Use Copy my answers, or email aaron@simplifii.com.au.';
+    } else {
+      eMsg.textContent = 'Gmail should open in a new tab with your answers written in. Press Send there. If nothing opened, use Copy my answers.';
+    }
   });
   document.getElementById('e-send').addEventListener('click', function () {
-    window.location.href = 'mailto:aaron@simplifii.com.au?subject=' + encodeURIComponent("What's Next: register interest") + '&body=' + encodeURIComponent(eoiText());
+    window.location.href = 'mailto:aaron@simplifii.com.au?subject=' + encodeURIComponent("What's Next: register interest") + '&body=' + enc(eoiText());
     eMsg.textContent = 'Your email app should open with your answers. Press send there. If nothing opened, use Copy my answers.';
   });
   document.getElementById('e-copy').addEventListener('click', function () {
@@ -720,6 +730,9 @@ html[data-space="wide"] h1,html[data-space="wide"] h2,html[data-space="wide"] h3
       eMsg.textContent = 'Copy did not work on this device. Please email aaron@simplifii.com.au.';
     });
   });
+  var stick = document.querySelector('.stick'), reg = document.getElementById('register');
+  function stickCheck() { var r = reg.getBoundingClientRect(); stick.classList.toggle('off', r.top < innerHeight && r.bottom > 0); }
+  if (stick && reg) { addEventListener('scroll', stickCheck, { passive: true }); addEventListener('resize', stickCheck); stickCheck(); }
   var box = document.getElementById('display');
   function closeBox(refocus) { box.open = false; if (refocus) { box.querySelector('summary').focus(); } }
   document.addEventListener('keydown', function (e) {
