@@ -1120,13 +1120,13 @@ a.soon{color:inherit;text-decoration:none}a.soon:hover{background:var(--hl)}a.so
       <p class="fine">These are made by other people, apart from our checklist. We list them because they help.</p>
       </div></details>
     </div>
-    <div id="checklist" class="cl-box"><p><a class="btn" href="#register" data-pick="Please email me the checklist and the key dates for my state">Email me the checklist</a></p><p class="fine" style="margin:.7rem 0 0">27 questions worth asking before you choose a course. Four quick answers, and we email it to you with the key dates for your state. Any year level is welcome.</p></div>
+    <div id="checklist" class="cl-box"><p><a class="btn" href="#register" data-pick="Please email me the checklist and the key dates for my state">Email me the checklist</a></p><p class="fine" style="margin:.7rem 0 0">Two checklists, one for uni and one for TAFE or VET: the questions to ask before you choose a course, in the order you need them. A few quick answers, and we email yours with the key dates for your state. Any year level is welcome.</p></div>
   </div>
 </div></section>
 
 <section class="reg" id="register" aria-labelledby="register-h"><div class="wrap">
   <h2 id="register-h">Register your interest.</h2>
-  <p>Four quick answers and we email you the free checklist, with the key dates for your state. You get the next step in writing before you commit to anything.</p>
+  <p>A few quick answers and we email you the free checklist for uni, TAFE or both, with the key dates for your state. You get the next step in writing before you commit to anything.</p>
   <form id="eoi" class="eoi" novalidate>
       <div class="row2">
         <div><label for="e-name">First name</label><input id="e-name" type="text" autocomplete="given-name" maxlength="60" required></div>
@@ -1137,6 +1137,7 @@ a.soon{color:inherit;text-decoration:none}a.soon:hover{background:var(--hl)}a.so
         <div><label for="e-who">I am a</label><select id="e-who"><option value="">Choose one</option><option>Parent or carer</option><option>Student aged 18 or over</option></select></div>
         <div><label for="e-year">The student is in</label><select id="e-year"><option value="">Choose one</option><option>Year 12 this year</option><option>Year 11</option><option>Finished school earlier</option></select></div>
         <div><label for="e-state">State or territory</label><select id="e-state"><option value="">Choose one</option><option>NSW</option><option>ACT</option><option>VIC</option><option>QLD</option><option>SA</option><option>WA</option><option>TAS</option><option>NT</option></select></div>
+        <div><label for="e-path">Checklist for</label><select id="e-path"><option value="">Choose one</option><option value="uni">Uni</option><option value="tafe">TAFE or VET</option><option value="both">Both</option></select></div>
       </div>
       <fieldset><legend>I am interested in (tick any)</legend>
         <label class="tick"><input type="checkbox" value="Please email me the checklist and the key dates for my state" checked> Email me the free checklist and the key dates for my state</label>
@@ -1281,7 +1282,7 @@ sum.textContent=tot+' spoons for the week. '+(over===0?'Fits inside every day.':
   function source() { var q = location.search.replace(/^\?/, ''), r = document.referrer || ''; return (q ? q : '') + (r ? (q ? ' ' : '') + 'ref=' + r : ''); }
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
-    var checks = [['e-name', 'your first name'], ['e-email', 'your email'], ['e-who', 'who you are'], ['e-state', 'your state or territory']];
+    var checks = [['e-name', 'your first name'], ['e-email', 'your email'], ['e-who', 'who you are'], ['e-state', 'your state or territory'], ['e-path', 'uni, TAFE or both']];
     var missing = [], first = null;
     checks.forEach(function (c) {
       var el = field(c[0]), v = el.value.trim(), bad = !v || (c[0] === 'e-email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v));
@@ -1293,7 +1294,7 @@ sum.textContent=tot+' spoons for the week. '+(over===0?'Fits inside every day.':
     var picks = [];
     document.querySelectorAll('#eoi fieldset input[type=checkbox]:checked').forEach(function (c) { picks.push(c.value); });
     var payload = { name: field('e-name').value.trim(), email: field('e-email').value.trim(), who: field('e-who').value, year: field('e-year').value,
-      state: field('e-state').value, interests: picks, help: field('e-help').value.trim(), consent: true, website: field('e-web').value, source: source() };
+      state: field('e-state').value, path: field('e-path').value, interests: picks.concat(['Checklist: ' + field('e-path').selectedOptions[0].text]), help: field('e-help').value.trim(), consent: true, website: field('e-web').value, source: source() };
     btn.disabled = true; eMsg.textContent = 'Sending...';
     fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
       .then(function (r) { return r.json(); })
@@ -1303,10 +1304,13 @@ sum.textContent=tot+' spoons for the week. '+(over===0?'Fits inside every day.':
           eMsg.textContent = d.emailed === false
             ? 'Thanks, we have your answers. We will email you the checklist ourselves, within one working day.'
             : 'Done. The checklist is on its way to ' + payload.email + '. If it is not there in a few minutes, check your junk folder.';
+          var dl = { uni: [['Open the uni checklist now', 'checklists/whats-next-checklist-uni.pdf']], tafe: [['Open the TAFE and VET checklist now', 'checklists/whats-next-checklist-tafe-vet.pdf']] };
+          dl.both = dl.uni.concat(dl.tafe);
+          (dl[payload.path] || []).forEach(function (x) { var p = document.createElement('p'), a = document.createElement('a'); a.className = 'link'; a.href = x[1]; a.textContent = x[0]; p.appendChild(a); eMsg.appendChild(p); });
           btn.disabled = true;
         } else {
           console.warn('[eoi] sign-up refused', d && d.error);
-          var why = { name: 'please add your first name', email: 'please check your email address', who: 'please choose who you are', year: 'please choose the year level again', state: 'please choose your state or territory', consent: 'please tick the box to say we can keep your answers', too_long: 'the message is too long', server: 'our form had a problem at our end' }[d && d.error] || 'something went wrong';
+          var why = { name: 'please add your first name', email: 'please check your email address', who: 'please choose who you are', year: 'please choose the year level again', state: 'please choose your state or territory', consent: 'please tick the box to say we can keep your answers', too_long: 'the message is too long', path: 'please choose uni, TAFE or both', server: 'our form had a problem at our end' }[d && d.error] || 'something went wrong';
           eMsg.textContent = 'That did not go through: ' + why + '. Try again, or use "Prefer to email us yourself?" below.';
           btn.disabled = false;
         }
