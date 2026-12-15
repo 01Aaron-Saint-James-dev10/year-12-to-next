@@ -643,11 +643,12 @@ a.soon{color:inherit;text-decoration:none}a.soon:hover{background:var(--hl)}a.so
 .wn-badge svg{display:block}
 .pc .wn-ph{display:block;width:132px;height:132px;margin-bottom:.9rem}.pc .wn-ph img{margin-bottom:0}
 .reg{padding:3rem 0}.reg .eoi{max-width:760px}.reg .row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-bottom:1rem}
-.reg label{display:block;font-weight:700;margin:.6rem 0 .3rem}.reg select,.reg textarea{width:100%;font:inherit;padding:.6rem .7rem;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.reg label{display:block;font-weight:700;margin:.6rem 0 .3rem}.reg .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}.reg [aria-invalid=true]{border-color:#b3261e}.reg .alt{margin-top:1.2rem}.reg .alt summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}.reg .ok{font-weight:700}.reg select,.reg textarea,.reg input[type=text],.reg input[type=email]{width:100%;font:inherit;padding:.6rem .7rem;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
 .reg fieldset{border:2px solid var(--line);border-radius:12px;padding:.8rem 1rem;margin:1rem 0}.reg legend{font-weight:700;padding:0 .4rem}
 .reg label.tick{font-weight:400;display:flex;gap:.6rem;align-items:flex-start;margin:.45rem 0}.reg label.tick input{width:1.25rem;height:1.25rem;margin-top:.2rem;flex:none}
 .reg .optional{font-weight:400}.reg .inapp{background:var(--hl);color:#14213d;padding:.7rem 1rem;border-radius:10px}.reg .btn{margin:.4rem .5rem .4rem 0}
 .reg #e-msg{min-height:1.5em;font-weight:700}.cl-box{margin-top:1rem}
+.value .vs{display:flex;flex-wrap:wrap;gap:1rem;margin:1.2rem 0 1.4rem;padding:0;list-style:none}.value .vs li{flex:1 1 220px;border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.3rem}.value .vs b{display:block;font-size:2.4rem;line-height:1.1;color:var(--ink)}.value .vs span{color:var(--soft)}
 </style>
 </head>
 <body>
@@ -822,6 +823,17 @@ a.soon{color:inherit;text-decoration:none}a.soon:hover{background:var(--hl)}a.so
   <p class="aside">Made-up courses and a made-up student: your numbers will be your own. Spoon theory comes from Christine Miserandino, and is a way of talking about energy, not a medical measure. A degree fit report does this with your real courses.</p>
 </div>
   </details>
+</div></section>
+
+<section id="value" class="value" aria-labelledby="value-h"><div class="wrap">
+  <h2 id="value-h">What doing it alone can cost</h2>
+  <ul class="vs" aria-label="Time cost compared with a results call">
+    <li><b>A$833</b><span>about two work days at the average full-time wage</span></li>
+    <li><b>A$180</b><span>a 30-minute results call</span></li>
+  </ul>
+  <p class="lead">One parent told us she lost two work days working out her son's preferences. At the average full-time wage, two work days is about A$833 (ABS, May 2026). Our results call is 30 minutes and A$180, with someone who has been through these systems. Your time and costs will differ.</p>
+  <p class="fine">Source: Australian Bureau of Statistics, Average Weekly Earnings, May 2026: A$2,083.70 a week for full-time adults, seasonally adjusted. Two work days is two fifths of that.</p>
+  <p><a class="btn ghost" href="#prices">See the prices</a></p>
 </div></section>
 
 <section id="prices" aria-labelledby="prices-h"><div class="wrap">
@@ -1108,21 +1120,26 @@ a.soon{color:inherit;text-decoration:none}a.soon:hover{background:var(--hl)}a.so
       <p class="fine">These are made by other people, apart from our checklist. We list them because they help.</p>
       </div></details>
     </div>
-    <div id="checklist" class="cl-box"><p><a class="btn" href="whats-next-checklist.pdf" download>Get the checklist (PDF, 2 pages)</a></p><p class="fine" style="margin:.7rem 0 0">27 questions worth asking before you choose a course. Any year level is welcome. Prefer it by email? <a class="link" href="#register" data-pick="Please email me the checklist and the key dates for my state">Ask us to send it</a>, with the key dates for your state.</p></div>
+    <div id="checklist" class="cl-box"><p><a class="btn" href="#register" data-pick="Please email me the checklist and the key dates for my state">Email me the checklist</a></p><p class="fine" style="margin:.7rem 0 0">27 questions worth asking before you choose a course. Four quick answers, and we email it to you with the key dates for your state. Any year level is welcome.</p></div>
   </div>
 </div></section>
 
 <section class="reg" id="register" aria-labelledby="register-h"><div class="wrap">
   <h2 id="register-h">Register your interest.</h2>
-  <p>Four quick answers, then one email. You get the next step in writing before you commit to anything.</p>
+  <p>Four quick answers and we email you the free checklist, with the key dates for your state. You get the next step in writing before you commit to anything.</p>
   <form id="eoi" class="eoi" novalidate>
+      <div class="row2">
+        <div><label for="e-name">First name</label><input id="e-name" type="text" autocomplete="given-name" maxlength="60" required></div>
+        <div><label for="e-email">Email</label><input id="e-email" type="email" autocomplete="email" maxlength="120" required></div>
+      </div>
+      <div class="hp" aria-hidden="true"><label for="e-web">Leave this empty</label><input id="e-web" type="text" tabindex="-1" autocomplete="off"></div>
       <div class="row2">
         <div><label for="e-who">I am a</label><select id="e-who"><option value="">Choose one</option><option>Parent or carer</option><option>Student aged 18 or over</option></select></div>
         <div><label for="e-year">The student is in</label><select id="e-year"><option value="">Choose one</option><option>Year 12 this year</option><option>Year 11</option><option>Finished school earlier</option></select></div>
         <div><label for="e-state">State or territory</label><select id="e-state"><option value="">Choose one</option><option>NSW</option><option>ACT</option><option>VIC</option><option>QLD</option><option>SA</option><option>WA</option><option>TAS</option><option>NT</option></select></div>
       </div>
       <fieldset><legend>I am interested in (tick any)</legend>
-        <label class="tick"><input type="checkbox" value="Please email me the checklist and the key dates for my state"> Email me the free checklist and the key dates for my state</label>
+        <label class="tick"><input type="checkbox" value="Please email me the checklist and the key dates for my state" checked> Email me the free checklist and the key dates for my state</label>
         <label class="tick"><input type="checkbox" value="Group session (A$49)"> Group session (A$49)</label>
         <label class="tick"><input type="checkbox" value="Results call (A$180)"> Results call (A$180)</label>
         <label class="tick"><input type="checkbox" value="Offer round plan (A$390 or A$590)"> Offer round plan (A$390 or A$590)</label>
@@ -1133,16 +1150,21 @@ a.soon{color:inherit;text-decoration:none}a.soon:hover{background:var(--hl)}a.so
       <label for="e-help">One thing you would like help with <span class="optional">(optional)</span></label>
       <textarea id="e-help" rows="3" maxlength="600" aria-describedby="e-help-n"></textarea>
       <p class="fine" id="e-help-n">Up to 600 characters. Please do not include medical or diagnosis details.</p>
-      <p class="inapp" id="e-inapp" hidden>You are reading this inside Instagram or Facebook, where the email buttons often do not work. Tap the menu (three dots) and choose <b>Open in browser</b>, or email <a href="mailto:aaron@simplifii.com.au">aaron@simplifii.com.au</a>, or <a href="https://cal.com/whatsnext-au/discovery-call">book a free 15-minute call</a>.</p>
-      <noscript><p class="inapp">These buttons need JavaScript, which is turned off. Email <a href="mailto:aaron@simplifii.com.au">aaron@simplifii.com.au</a> with your answers, or <a href="https://cal.com/whatsnext-au/discovery-call">book a free 15-minute call</a>.</p></noscript>
-      <button type="button" class="btn" id="e-gmail">Send with Gmail</button>
+      <p class="inapp" id="e-inapp" hidden>You are reading this inside Instagram or Facebook. If the button below does not work here, Tap the menu (three dots) and choose <b>Open in browser</b>, or email <a href="mailto:aaron@simplifii.com.au">aaron@simplifii.com.au</a>, or <a href="https://cal.com/whatsnext-au/discovery-call">book a free 15-minute call</a>.</p>
+      <noscript><p class="inapp">This form needs JavaScript, which is turned off. Email <a href="mailto:aaron@simplifii.com.au">aaron@simplifii.com.au</a> with your answers, or <a href="https://cal.com/whatsnext-au/discovery-call">book a free 15-minute call</a>.</p></noscript>
+      <label class="tick"><input type="checkbox" id="e-consent" required> I am a parent or carer, or a student aged 18 or over, and I agree to What's Next keeping these answers to email me the checklist and reply to me.</label>
+      <p class="fine"><a class="link" href="privacy.html">How we look after your details</a></p>
+      <button type="submit" class="btn" id="e-submit">Send me the checklist</button>
+      <p id="e-msg" role="status" aria-live="polite"></p>
+      <details class="alt" id="e-alt"><summary>Prefer to email us yourself?</summary>
+      <button type="button" class="btn ghost" id="e-gmail">Send with Gmail</button>
       <button type="button" class="btn ghost" id="e-send">Use my email app</button>
       <button type="button" class="btn ghost" id="e-copy">Copy my answers</button>
-      <p id="e-msg" role="status" aria-live="polite"></p>
+      </details>
     </form>
-  <p class="fine">Nothing is saved by this page. A button opens Gmail, or your own email app, with your answers written in, and you press send. Or email <a href="mailto:aaron@simplifii.com.au">aaron@simplifii.com.au</a>.</p>
-  <p class="fine">Under 18? Please ask a parent or carer to send the email. If you email us yourself, we will ask for a parent or carer before anything starts. Please do not send medical reports or diagnosis details.</p>
-  <p class="fine">Your email is used only to reply to you. It is not shared or added to a mailing list. Ask at any time and it is deleted.</p>
+  <p class="fine">Your answers are saved in our own Google account so we can email you the checklist and reply. Only Aaron and Tyler see them. Or email <a href="mailto:aaron@simplifii.com.au">aaron@simplifii.com.au</a>.</p>
+  <p class="fine">Under 18? Please ask a parent or carer to fill this in. If you contact us yourself, we will ask for a parent or carer before anything starts. Please do not send medical reports or diagnosis details.</p>
+  <p class="fine">Your email is used only to send the checklist and reply to you. It is not shared or added to a mailing list. Ask at any time and it is deleted. <a class="link" href="privacy.html">Privacy</a></p>
 </div></section>
 
 <section id="questions" aria-labelledby="faq-h"><div class="wrap">
@@ -1218,11 +1240,13 @@ sum.textContent=tot+' spoons for the week. '+(over===0?'Fits inside every day.':
   function eoiText() {
     var L = ["Hello Aaron,", "", "I would like to register interest in What's Next.", ""];
     function val(id) { return document.getElementById(id).value || 'Not said'; }
+    L.push('Name: ' + val('e-name'));
+    L.push('Email: ' + val('e-email'));
     L.push('I am a: ' + val('e-who'));
     L.push('The student is in: ' + val('e-year'));
     L.push('State or territory: ' + val('e-state'));
     var picks = [];
-    document.querySelectorAll('#eoi input[type=checkbox]:checked').forEach(function (c) { picks.push('- ' + c.value); });
+    document.querySelectorAll('#eoi fieldset input[type=checkbox]:checked').forEach(function (c) { picks.push('- ' + c.value); });
     L.push('', 'Interested in:'); L.push(picks.length ? picks.join('\n') : '- Not sure yet');
     var h = document.getElementById('e-help').value.trim();
     if (h) { L.push('', 'One thing we would like help with:', h); }
@@ -1249,6 +1273,49 @@ sum.textContent=tot+' spoons for the week. '+(over===0?'Fits inside every day.':
       console.warn('[eoi] copy failed', err);
       eMsg.textContent = 'Copy did not work on this device. Please email aaron@simplifii.com.au.';
     });
+  });
+
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbxr9cGXCP7oy6QwbW_T7C-mlv9VeRX_TjUSdUlM_Y2D1bTX6ZbNch7YyLoNaS3i70PXYg/exec';
+  var form = document.getElementById('eoi'), btn = document.getElementById('e-submit');
+  function field(id) { return document.getElementById(id); }
+  function source() { var q = location.search.replace(/^\?/, ''), r = document.referrer || ''; return (q ? q : '') + (r ? (q ? ' ' : '') + 'ref=' + r : ''); }
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var checks = [['e-name', 'your first name'], ['e-email', 'your email'], ['e-who', 'who you are'], ['e-state', 'your state or territory']];
+    var missing = [], first = null;
+    checks.forEach(function (c) {
+      var el = field(c[0]), v = el.value.trim(), bad = !v || (c[0] === 'e-email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v));
+      el.setAttribute('aria-invalid', bad ? 'true' : 'false');
+      if (bad) { missing.push(c[1]); if (!first) { first = el; } }
+    });
+    if (!field('e-consent').checked) { missing.push('the tick to say we can keep your answers'); if (!first) { first = field('e-consent'); } }
+    if (missing.length) { eMsg.textContent = 'Please add ' + missing.join(', ') + '.'; first.focus(); return; }
+    var picks = [];
+    document.querySelectorAll('#eoi fieldset input[type=checkbox]:checked').forEach(function (c) { picks.push(c.value); });
+    var payload = { name: field('e-name').value.trim(), email: field('e-email').value.trim(), who: field('e-who').value, year: field('e-year').value,
+      state: field('e-state').value, interests: picks, help: field('e-help').value.trim(), consent: true, website: field('e-web').value, source: source() };
+    btn.disabled = true; eMsg.textContent = 'Sending...';
+    fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d && d.ok) {
+          eMsg.className = 'ok';
+          eMsg.textContent = d.emailed === false
+            ? 'Thanks, we have your answers. We will email you the checklist ourselves, within one working day.'
+            : 'Done. The checklist is on its way to ' + payload.email + '. If it is not there in a few minutes, check your junk folder.';
+          btn.disabled = true;
+        } else {
+          console.warn('[eoi] sign-up refused', d && d.error);
+          var why = { name: 'please add your first name', email: 'please check your email address', who: 'please choose who you are', year: 'please choose the year level again', state: 'please choose your state or territory', consent: 'please tick the box to say we can keep your answers', too_long: 'the message is too long', server: 'our form had a problem at our end' }[d && d.error] || 'something went wrong';
+          eMsg.textContent = 'That did not go through: ' + why + '. Try again, or use "Prefer to email us yourself?" below.';
+          btn.disabled = false;
+        }
+      })
+      .catch(function (err) {
+        console.warn('[eoi] sign-up failed', err);
+        eMsg.textContent = 'That did not send. Please use "Prefer to email us yourself?" below, or email aaron@simplifii.com.au.';
+        field('e-alt').open = true; btn.disabled = false;
+      });
   });
   document.querySelectorAll('a[data-pick]').forEach(function (a) { a.addEventListener('click', function () { var v = a.getAttribute('data-pick'); document.querySelectorAll('#eoi input[type=checkbox]').forEach(function (c) { if (c.value === v) { c.checked = true; } }); }); });
 })();
