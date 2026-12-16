@@ -1137,8 +1137,8 @@ a.soon{color:inherit;text-decoration:none}a.soon:hover{background:var(--hl)}a.so
         <div><label for="e-who">I am a</label><select id="e-who"><option value="">Choose one</option><option>Parent or carer</option><option>Student aged 18 or over</option></select></div>
         <div><label for="e-state">State or territory</label><select id="e-state"><option value="">Choose one</option><option>NSW</option><option>ACT</option><option>VIC</option><option>QLD</option><option>SA</option><option>WA</option><option>TAS</option><option>NT</option></select></div>
       </div>
-      <p class="inapp" id="e-inapp" hidden>You are reading this inside Instagram or Facebook. If the button below does not work here, Tap the menu (three dots) and choose <b>Open in browser</b>, or email <a href="mailto:aaron@simplifii.com.au">aaron@simplifii.com.au</a>, or <a href="https://cal.com/whatsnext-au/discovery-call">book a free 15-minute call</a>.</p>
-      <noscript><p class="inapp">This form needs JavaScript, which is turned off. Email <a href="mailto:aaron@simplifii.com.au">aaron@simplifii.com.au</a> with your answers, or <a href="https://cal.com/whatsnext-au/discovery-call">book a free 15-minute call</a>.</p></noscript>
+      <p class="inapp" id="e-inapp" hidden>You are reading this inside Instagram or Facebook. If the button below does not work here, Tap the menu (three dots) and choose <b>Open in browser</b>, or email <a href="mailto:whatsnext@simplifii.com.au">whatsnext@simplifii.com.au</a>, or <a href="https://cal.com/whatsnext-au/discovery-call">book a free 15-minute call</a>.</p>
+      <noscript><p class="inapp">This form needs JavaScript, which is turned off. Email <a href="mailto:whatsnext@simplifii.com.au">whatsnext@simplifii.com.au</a> with your answers, or <a href="https://cal.com/whatsnext-au/discovery-call">book a free 15-minute call</a>.</p></noscript>
       <button type="submit" class="btn" id="e-submit">Email me the checklist</button>
       <p class="fine" id="e-consent-line">By pressing the button, you confirm you are a parent or carer, or a student aged 18 or over, and you agree to What's Next keeping these answers to email you the checklist and reply to you. <a class="link" href="privacy.html">How we look after your details</a></p>
       <p id="e-msg" role="status" aria-live="polite"></p>
@@ -1148,7 +1148,7 @@ a.soon{color:inherit;text-decoration:none}a.soon:hover{background:var(--hl)}a.so
       <button type="button" class="btn ghost" id="e-copy">Copy my answers</button>
       </details>
     </form>
-  <p class="fine">Your answers are saved in our own Google account so we can email you the checklist and reply. Only Aaron and Tyler see them. Or email <a href="mailto:aaron@simplifii.com.au">aaron@simplifii.com.au</a>.</p>
+  <p class="fine">Your answers are saved in our own Google account so we can email you the checklist and reply. Only Aaron and Tyler see them. Or email <a href="mailto:whatsnext@simplifii.com.au">whatsnext@simplifii.com.au</a>.</p>
   <p class="fine">Under 18? Please ask a parent or carer to fill this in. If you contact us yourself, we will ask for a parent or carer before anything starts. Please do not send medical reports or diagnosis details.</p>
   <p class="fine">Your email is used only to send the checklist and reply to you. It is not shared or added to a mailing list. Ask at any time and it is deleted. <a class="link" href="privacy.html">Privacy</a></p>
 </div></section>
@@ -1234,25 +1234,25 @@ sum.textContent=tot+' spoons for the week. '+(over===0?'Fits inside every day.':
     return L.join('\n');
   }
   document.getElementById('e-gmail').addEventListener('click', function () {
-    var url = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent('aaron@simplifii.com.au') + '&su=' + encodeURIComponent("What's Next: register interest") + '&body=' + enc(eoiText());
+    var url = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent('whatsnext@simplifii.com.au') + '&su=' + encodeURIComponent("What's Next: register interest") + '&body=' + enc(eoiText());
     var w = window.open(url, '_blank', 'noopener');
     if (w === null) {
       console.warn('[eoi] the Gmail tab was blocked by the browser');
-      eMsg.textContent = 'Your browser stopped the Gmail tab from opening. Use Copy my answers, or email aaron@simplifii.com.au.';
+      eMsg.textContent = 'Your browser stopped the Gmail tab from opening. Use Copy my answers, or email whatsnext@simplifii.com.au.';
     } else {
       eMsg.textContent = 'Gmail should open in a new tab with your answers written in. Press Send there. If nothing opened, use Copy my answers.';
     }
   });
   document.getElementById('e-send').addEventListener('click', function () {
-    window.location.href = 'mailto:aaron@simplifii.com.au?subject=' + encodeURIComponent("What's Next: register interest") + '&body=' + enc(eoiText());
+    window.location.href = 'mailto:whatsnext@simplifii.com.au?subject=' + encodeURIComponent("What's Next: register interest") + '&body=' + enc(eoiText());
     eMsg.textContent = 'Your email app should open with your answers. Press send there. If nothing opened, use Copy my answers.';
   });
   document.getElementById('e-copy').addEventListener('click', function () {
     navigator.clipboard.writeText(eoiText()).then(function () {
-      eMsg.textContent = 'Copied. Paste it into an email to aaron@simplifii.com.au.';
+      eMsg.textContent = 'Copied. Paste it into an email to whatsnext@simplifii.com.au.';
     }).catch(function (err) {
       console.warn('[eoi] copy failed', err);
-      eMsg.textContent = 'Copy did not work on this device. Please email aaron@simplifii.com.au.';
+      eMsg.textContent = 'Copy did not work on this device. Please email whatsnext@simplifii.com.au.';
     });
   });
 
@@ -1294,7 +1294,7 @@ sum.textContent=tot+' spoons for the week. '+(over===0?'Fits inside every day.':
       })
       .catch(function (err) {
         console.warn('[eoi] sign-up failed', err);
-        eMsg.textContent = 'That did not send. Please use "Prefer to email us yourself?" below, or email aaron@simplifii.com.au.';
+        eMsg.textContent = 'That did not send. Please use "Prefer to email us yourself?" below, or email whatsnext@simplifii.com.au.';
         field('e-alt').open = true; btn.disabled = false;
       });
   });
