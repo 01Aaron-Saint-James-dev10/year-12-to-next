@@ -667,8 +667,8 @@ a.soon{color:inherit;text-decoration:none}a.soon:hover{background:var(--hl)}a.so
       <p class="lead" style="margin-top:1.2rem">Starting a new course can include administration and rules people are expected to understand. This can be hard to understand. As neurodivergent students and staff, our goal is to provide you one-to-one coaching and a structured path.</p>
       <p class="gap-line">We know how proactive you have to be in this system, so we start early: from results day, into first term, and throughout your entire educational journey. <a class="soon" href="#coming-next">Journey support: coming soon</a></p>
       <div class="ctas">
-        <a class="btn" href="https://cal.com/whatsnext-au/discovery-call">Book a free 15-minute call</a>
-        <a class="link" href="#compare">See how we compare</a>
+        <a class="btn" href="#register">Email me the free checklist</a>
+        <a class="link" href="https://cal.com/whatsnext-au/discovery-call">Or book a free 15-minute call</a>
       </div>
     </div>
     <div class="hero-side">
@@ -1126,7 +1126,7 @@ a.soon{color:inherit;text-decoration:none}a.soon:hover{background:var(--hl)}a.so
 
 <section class="reg" id="register" aria-labelledby="register-h"><div class="wrap">
   <h2 id="register-h">Register your interest.</h2>
-  <p>A few quick answers and we email you the free checklist for uni, TAFE or both, with the key dates for your state. You get the next step in writing before you commit to anything.</p>
+  <p>Four quick answers and we email you both free checklists, one for uni and one for TAFE, with the key dates for your state. Nothing else is asked, and nothing is charged.</p>
   <form id="eoi" class="eoi" novalidate>
       <div class="row2">
         <div><label for="e-name">First name</label><input id="e-name" type="text" autocomplete="given-name" maxlength="60" required></div>
@@ -1135,27 +1135,12 @@ a.soon{color:inherit;text-decoration:none}a.soon:hover{background:var(--hl)}a.so
       <div class="hp" aria-hidden="true"><label for="e-web">Leave this empty</label><input id="e-web" type="text" tabindex="-1" autocomplete="off"></div>
       <div class="row2">
         <div><label for="e-who">I am a</label><select id="e-who"><option value="">Choose one</option><option>Parent or carer</option><option>Student aged 18 or over</option></select></div>
-        <div><label for="e-year">The student is in</label><select id="e-year"><option value="">Choose one</option><option>Year 12 this year</option><option>Year 11</option><option>Finished school earlier</option></select></div>
         <div><label for="e-state">State or territory</label><select id="e-state"><option value="">Choose one</option><option>NSW</option><option>ACT</option><option>VIC</option><option>QLD</option><option>SA</option><option>WA</option><option>TAS</option><option>NT</option></select></div>
-        <div><label for="e-path">Checklist for</label><select id="e-path"><option value="">Choose one</option><option value="uni">Uni</option><option value="tafe">TAFE or VET</option><option value="both">Both</option></select></div>
       </div>
-      <fieldset><legend>I am interested in (tick any)</legend>
-        <label class="tick"><input type="checkbox" value="Please email me the checklist and the key dates for my state" checked> Email me the free checklist and the key dates for my state</label>
-        <label class="tick"><input type="checkbox" value="Group session (A$49)"> Group session (A$49)</label>
-        <label class="tick"><input type="checkbox" value="Results call (A$180)"> Results call (A$180)</label>
-        <label class="tick"><input type="checkbox" value="Offer round plan (A$390 or A$590)"> Offer round plan (A$390 or A$590)</label>
-        <label class="tick"><input type="checkbox" value="Degree fit report (A$690 or A$990)"> Degree fit report (A$690 or A$990)</label>
-        <label class="tick"><input type="checkbox" value="I would use a degree mapper, planner and course scheduler tool (not built yet)"> A degree mapper, planner and course scheduler tool. It is not built yet: tick this if you would use it</label>
-        <label class="tick"><input type="checkbox" value="Cost is a barrier for us: please tell me about a fair seat"> Cost is a barrier for us: tell me about a fair seat</label>
-      </fieldset>
-      <label for="e-help">One thing you would like help with <span class="optional">(optional)</span></label>
-      <textarea id="e-help" rows="3" maxlength="600" aria-describedby="e-help-n"></textarea>
-      <p class="fine" id="e-help-n">Up to 600 characters. Please do not include medical or diagnosis details.</p>
       <p class="inapp" id="e-inapp" hidden>You are reading this inside Instagram or Facebook. If the button below does not work here, Tap the menu (three dots) and choose <b>Open in browser</b>, or email <a href="mailto:aaron@simplifii.com.au">aaron@simplifii.com.au</a>, or <a href="https://cal.com/whatsnext-au/discovery-call">book a free 15-minute call</a>.</p>
       <noscript><p class="inapp">This form needs JavaScript, which is turned off. Email <a href="mailto:aaron@simplifii.com.au">aaron@simplifii.com.au</a> with your answers, or <a href="https://cal.com/whatsnext-au/discovery-call">book a free 15-minute call</a>.</p></noscript>
-      <label class="tick"><input type="checkbox" id="e-consent" required> I am a parent or carer, or a student aged 18 or over, and I agree to What's Next keeping these answers to email me the checklist and reply to me.</label>
-      <p class="fine"><a class="link" href="privacy.html">How we look after your details</a></p>
-      <button type="submit" class="btn" id="e-submit">Send me the checklist</button>
+      <button type="submit" class="btn" id="e-submit">Email me the checklist</button>
+      <p class="fine" id="e-consent-line">By pressing the button, you confirm you are a parent or carer, or a student aged 18 or over, and you agree to What's Next keeping these answers to email you the checklist and reply to you. <a class="link" href="privacy.html">How we look after your details</a></p>
       <p id="e-msg" role="status" aria-live="polite"></p>
       <details class="alt" id="e-alt"><summary>Prefer to email us yourself?</summary>
       <button type="button" class="btn ghost" id="e-gmail">Send with Gmail</button>
@@ -1181,7 +1166,7 @@ a.soon{color:inherit;text-decoration:none}a.soon:hover{background:var(--hl)}a.so
 </div></section>
 </main>
 
-<div class="sticky-cta"><a class="btn" href="https://cal.com/whatsnext-au/discovery-call">Book a free 15-minute call</a></div>
+<div class="sticky-cta"><a class="btn" href="#register">Email me the free checklist</a></div>
 <footer><div class="wrap">What's Next is run by Simplifii Pty Ltd, ABN 52 696 711 887. Education and transition advice. Not careers counselling under a protected title, not psychology, not diagnosis, not legal or financial advice.</div></footer>
 <script>
 (function(){
@@ -1244,13 +1229,8 @@ sum.textContent=tot+' spoons for the week. '+(over===0?'Fits inside every day.':
     L.push('Name: ' + val('e-name'));
     L.push('Email: ' + val('e-email'));
     L.push('I am a: ' + val('e-who'));
-    L.push('The student is in: ' + val('e-year'));
     L.push('State or territory: ' + val('e-state'));
-    var picks = [];
-    document.querySelectorAll('#eoi fieldset input[type=checkbox]:checked').forEach(function (c) { picks.push('- ' + c.value); });
-    L.push('', 'Interested in:'); L.push(picks.length ? picks.join('\n') : '- Not sure yet');
-    var h = document.getElementById('e-help').value.trim();
-    if (h) { L.push('', 'One thing we would like help with:', h); }
+    L.push('', 'Please email me both checklists (uni and TAFE) and the key dates for my state.');
     return L.join('\n');
   }
   document.getElementById('e-gmail').addEventListener('click', function () {
@@ -1282,19 +1262,16 @@ sum.textContent=tot+' spoons for the week. '+(over===0?'Fits inside every day.':
   function source() { var q = location.search.replace(/^\?/, ''), r = document.referrer || ''; return (q ? q : '') + (r ? (q ? ' ' : '') + 'ref=' + r : ''); }
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
-    var checks = [['e-name', 'your first name'], ['e-email', 'your email'], ['e-who', 'who you are'], ['e-state', 'your state or territory'], ['e-path', 'uni, TAFE or both']];
+    var checks = [['e-name', 'your first name'], ['e-email', 'your email'], ['e-who', 'who you are'], ['e-state', 'your state or territory']];
     var missing = [], first = null;
     checks.forEach(function (c) {
       var el = field(c[0]), v = el.value.trim(), bad = !v || (c[0] === 'e-email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v));
       el.setAttribute('aria-invalid', bad ? 'true' : 'false');
       if (bad) { missing.push(c[1]); if (!first) { first = el; } }
     });
-    if (!field('e-consent').checked) { missing.push('the tick to say we can keep your answers'); if (!first) { first = field('e-consent'); } }
     if (missing.length) { eMsg.textContent = 'Please add ' + missing.join(', ') + '.'; first.focus(); return; }
-    var picks = [];
-    document.querySelectorAll('#eoi fieldset input[type=checkbox]:checked').forEach(function (c) { picks.push(c.value); });
-    var payload = { name: field('e-name').value.trim(), email: field('e-email').value.trim(), who: field('e-who').value, year: field('e-year').value,
-      state: field('e-state').value, path: field('e-path').value, interests: picks.concat(['Checklist: ' + field('e-path').selectedOptions[0].text]), help: field('e-help').value.trim(), consent: true, website: field('e-web').value, source: source() };
+    var payload = { name: field('e-name').value.trim(), email: field('e-email').value.trim(), who: field('e-who').value, year: '',
+      state: field('e-state').value, path: 'both', interests: ['Please email me the checklist and the key dates for my state', 'Checklist: Both'], help: '', consent: true, website: field('e-web').value, source: source() };
     btn.disabled = true; eMsg.textContent = 'Sending...';
     fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
       .then(function (r) { return r.json(); })
