@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Unsubscribe: What's Next</title>
+<style>
+:root{--bg:#fff;--ink:#14213d;--soft:#44506a;--pen:#1f4fd8;--line:#d5dbe3;
+--serif:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);font-size:1.125rem;line-height:1.7;color:var(--ink);background:var(--bg)}
+a{color:inherit;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:var(--pen)}
+a:focus-visible{outline:3px solid var(--pen);outline-offset:3px;border-radius:4px}
+h1:focus{outline:none}
+.top{border-bottom:1px solid var(--line)}
+.wrap{max-width:46rem;margin:0 auto;padding:0 1.5rem}
+.top .wrap{display:flex;align-items:center;min-height:64px}
+.home{font-family:var(--serif);font-size:1.3rem;text-decoration:none}
+h1{font-family:var(--serif);font-weight:700;letter-spacing:-.01em;line-height:1.15;font-size:clamp(2rem,5vw,2.8rem);margin:2.4rem 0 .6rem}
+p{margin:0 0 1rem}
+footer{margin-top:3rem;border-top:1px solid var(--line);padding:1.4rem 0 3rem;color:var(--soft);font-size:1rem}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="home" href="./">What's Next</a></div></header>
+<main id="main"><div class="wrap" id="status" role="status" aria-live="polite">
+<h1 id="msg-h" tabindex="-1">Stopping your emails</h1>
+<p id="msg-p">One moment.</p>
+<noscript><p>This page needs JavaScript to finish. To stop our emails another way, reply "stop" to any email from us, or email <a href="mailto:whatsnext@simplifii.com.au">whatsnext@simplifii.com.au</a>.</p></noscript>
+</div></main>
+<footer><div class="wrap">What's Next is run by Simplifii Pty Ltd, ABN 52 696 711 887. <a href="privacy.html">How we look after your details</a></div></footer>
+<script>
+(function () {
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbxr9cGXCP7oy6QwbW_T7C-mlv9VeRX_TjUSdUlM_Y2D1bTX6ZbNch7YyLoNaS3i70PXYg/exec';
+  var h = document.getElementById('msg-h'), p = document.getElementById('msg-p');
+  function show(title, body) {
+    h.textContent = title; p.innerHTML = '';
+    body.forEach(function (part) {
+      if (typeof part === 'string') { p.appendChild(document.createTextNode(part)); return; }
+      var a = document.createElement('a'); a.href = part[1]; a.textContent = part[0]; p.appendChild(a);
+    });
+    h.focus();
+  }
+  var otherWay = ['Reply "stop" to any email from us, or email ', ['whatsnext@simplifii.com.au', 'mailto:whatsnext@simplifii.com.au'], ', and we will stop them.'];
+  var token = (new URLSearchParams(location.search).get('unsub') || '').toLowerCase();
+  if (!/^[a-f0-9]{32}$/.test(token)) { show('This link did not work.', otherWay); return; }
+  // credentials omit: no Google sign-in cookies are sent, so browsers signed in to several Google accounts still work
+  fetch(ENDPOINT + '?unsub=' + token + '&format=json', { credentials: 'omit' })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      if (d && d.ok && d.unsubscribed) { show("You're unsubscribed.", ["You won't get any more What's Next emails."]); }
+      else { console.warn('[unsubscribe] token not found'); show('This link did not work.', otherWay); }
+    })
+    .catch(function (err) {
+      console.warn('[unsubscribe] request failed', err);
+      show('That did not go through.', ['Please try the link again in a minute. ' ].concat(otherWay));
+    });
+})();
+</script>
+</body>
+</html>
